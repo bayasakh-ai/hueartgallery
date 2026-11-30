@@ -5,14 +5,103 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Content Manager - Hue Art Gallery</title>
     <meta name="robots" content="noindex" />
+
+    <!--
+      Home-screen app ("Hue Admin"). Only the manifest and icons: there is
+      no service worker, so the admin always loads fresh from the server.
+    -->
+    <link rel="manifest" href="/admin/manifest.webmanifest" />
+    <meta name="theme-color" content="#faf6f1" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/admin/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/admin/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Hue Admin" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <style>
+      /*
+        Phones (narrower than 800px). Decap is built for 800px and wider, so
+        undo its fixed minimum width and let the form fill the screen.
+        The selectors use the readable part of Decap's class names
+        (e.g. "css-1a2b3c-EditorContainer"), checked with Decap 3.17.3.
+      */
+      @media (max-width: 799px) {
+        [class*='-EditorContainer'],
+        [class*='-ToolbarContainer'] {
+          min-width: 0 !important;
+        }
+        /* Top bar: keep it one row; it scrolls sideways if it doesn't fit. */
+        [class*='-ToolbarContainer'] {
+          overflow-x: auto;
+        }
+        [class*='-AppHeaderSiteLink'] {
+          display: none !important;
+        }
+        /* Editor bar: drop the long "Writing in ... collection" title next
+           to the back arrow, keep the save status on one line. */
+        [class*='-BackCollection'] {
+          display: none !important;
+        }
+        [class*='-BackStatus'] {
+          white-space: nowrap;
+          margin-top: 0 !important;
+          font-size: 11px !important;
+        }
+        [class*='-ToolbarSectionBackLink'] {
+          flex: 0 0 auto !important;
+          padding: 0 10px !important;
+        }
+        [class*='-ToolbarSectionMain'] {
+          flex: 1 1 auto !important;
+          min-width: 0;
+          padding: 0 4px !important;
+        }
+        [class*='-ToolbarSectionMain'] [class*='-buttonMargin'] {
+          margin: 0 3px !important;
+        }
+        [class*='-ToolbarSectionMain'] button,
+        [class*='-ToolbarSectionMain'] [class*='DropdownButton'] {
+          padding-left: 10px !important;
+          padding-right: 10px !important;
+        }
+        /* The dropdown's arrow sits in its right padding. */
+        [class*='-ToolbarSectionMain'] [class*='DropdownButton'] {
+          padding-right: 28px !important;
+        }
+        /* In the editor bar only: the profile menu (also on the list
+           screen) and "View Live" don't fit next to Publish and Delete. */
+        [class*='-EditorContainer'] [class*='-ToolbarSectionMeta'],
+        [class*='-PreviewButtonContainer'] {
+          display: none !important;
+        }
+        /* Preview opened with the eye button: below the form, half each. */
+        .SplitPane.vertical {
+          flex-direction: column !important;
+        }
+        .SplitPane.vertical > .Pane {
+          width: 100% !important;
+          flex: 1 1 50% !important;
+          min-height: 0;
+        }
+        .SplitPane.vertical > .Resizer {
+          display: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <script>
-      // Show paintings, artists and exhibitions as photo cards by default
-      // (the list/grid buttons still work and are remembered).
       try {
+        // Show paintings, artists and exhibitions as photo cards by default
+        // (the list/grid buttons still work and are remembered).
         if (!localStorage.getItem('decap-cms.entries.viewStyle')) {
           localStorage.setItem('decap-cms.entries.viewStyle', 'VIEW_STYLE_GRID');
+        }
+        // On phones, open the editor without the preview half; the eye
+        // button above the form shows it.
+        if (window.matchMedia('(max-width: 799px)').matches) {
+          localStorage.setItem('cms.right-pane', 'none');
         }
       } catch (e) {}
     </script>

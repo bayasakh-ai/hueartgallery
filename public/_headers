@@ -1,0 +1,5 @@
+# Cloudflare reads this file (Netlify too). The admin page, its config and
+# its scripts must always load fresh, so the browser checks for a new copy
+# every time (there is no service worker either).
+/admin/*
+  Cache-Control: no-cache
