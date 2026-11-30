@@ -31,18 +31,16 @@ site_url: https://hueartgallery.bayasakhenkhtsetseg.workers.dev
 media_folder: "public/images"
 public_folder: "/images"
 
-# Hide the live preview pane: the form gets the whole width.
+# The right half of the editor shows a live preview of the page (see
+# preview.js); the eye button above the form hides or shows it.
 editor:
-  preview: false
+  preview: true
 
-# Every text can be written in English and Mongolian. Each item is one file:
-# { "en": {...}, "mn": {...} }. Fields marked `i18n: true` have a box per
-# language; the rest (photos, prices, dates) are filled in once.
+# Every text can be written in English and Mongolian: each text field comes
+# as a pair, "(EN)" then "(MN)". The English one is saved under the field's
+# name, the Mongolian one under the same name + "_mn" (title, title_mn).
+# Photos, prices and dates are filled in once.
 # If one language is left empty the site shows the other one.
-i18n:
-  structure: single_file
-  locales: [en, mn]
-  default_locale: en
 
 # How each item's file looks, and what makes its web address.
 # (The site combines these files - see vite.config.ts.)
@@ -51,12 +49,11 @@ collections:
   - name: "paintings"
     label: "Paintings / Уран зураг"
     label_singular: "Painting / Уран зураг"
-    description: "Click a painting to edit it, or “New Painting” to add one."
+    description: "Click a painting to edit it, or “New Painting” to add one. Texts have an English (EN) and a Mongolian (MN) box; an empty MN box shows the English."
     folder: "content/paintings"
     format: "json"
     extension: "json"
     create: true
-    i18n: true
     slug: "{{title}}"
     identifier_field: "title"
     summary: "{{title}}"
@@ -70,7 +67,8 @@ collections:
         collapsed: false
         hint: "Optional: close-ups, the frame, the back... Visitors can browse them all on the painting's page."
         field: {label: "Photo / Зураг", name: "photo", widget: "image"}
-      - {label: "Title / Нэр", name: "title", widget: "string", i18n: true}
+      - {label: "Title (EN) / Нэр (Англи)", name: "title", widget: "string"}
+      - {label: "Title (MN) / Нэр (Монгол)", name: "title_mn", widget: "string", required: false}
       - label: "Artist / Уран бүтээлч"
         name: "painter"
         widget: "relation"
@@ -89,8 +87,8 @@ collections:
           - {label: "Reserved / Захиалгатай", value: "reserved"}
           - {label: "Sold / Зарагдсан", value: "sold"}
       - {label: "Price ₮ / Үнэ ₮", name: "price", widget: "number", value_type: "int", min: 0, required: false, hint: "Numbers only, e.g. 2500000. Leave empty to show “Price on request”."}
-      - {label: "Description / Тайлбар", name: "description", widget: "text", required: false, i18n: true}
-      # Numbers are the same in both languages, so this group is only on the English side.
+      - {label: "Description (EN) / Тайлбар (Англи)", name: "description", widget: "text", required: false}
+      - {label: "Description (MN) / Тайлбар (Монгол)", name: "description_mn", widget: "text", required: false}
       - label: "Size & year / Хэмжээ, он"
         name: "size"
         widget: "object"
@@ -105,62 +103,71 @@ collections:
         widget: "object"
         collapsed: true
         required: false
-        i18n: true
         fields:
-          - {label: "Medium / Материал", name: "medium", widget: "string", required: false, hint: "e.g. Oil on canvas", i18n: true}
-          - {label: "Frame / Хүрээ", name: "frame", widget: "string", required: false, i18n: true}
-          - {label: "Signature / Гарын үсэг", name: "signature", widget: "string", required: false, i18n: true}
-          - {label: "Authenticity / Жинхэнэ эсэх", name: "authenticity", widget: "string", required: false, i18n: true}
+          - {label: "Medium (EN) / Материал (Англи)", name: "medium", widget: "string", required: false, hint: "e.g. Oil on canvas"}
+          - {label: "Medium (MN) / Материал (Монгол)", name: "medium_mn", widget: "string", required: false, hint: "e.g. Зотон, тосон будаг"}
+          - {label: "Frame (EN) / Хүрээ (Англи)", name: "frame", widget: "string", required: false}
+          - {label: "Frame (MN) / Хүрээ (Монгол)", name: "frame_mn", widget: "string", required: false}
+          - {label: "Signature (EN) / Гарын үсэг (Англи)", name: "signature", widget: "string", required: false}
+          - {label: "Signature (MN) / Гарын үсэг (Монгол)", name: "signature_mn", widget: "string", required: false}
+          - {label: "Authenticity (EN) / Жинхэнэ эсэх (Англи)", name: "authenticity", widget: "string", required: false}
+          - {label: "Authenticity (MN) / Жинхэнэ эсэх (Монгол)", name: "authenticity_mn", widget: "string", required: false}
 
   # ------------------------------------------------------------------ Artists
   - name: "artists"
     label: "Artists / Уран бүтээлчид"
     label_singular: "Artist / Уран бүтээлч"
-    description: "Click an artist to edit, or “New Artist” to add one."
+    description: "Click an artist to edit, or “New Artist” to add one. Texts have an English (EN) and a Mongolian (MN) box; an empty MN box shows the English."
     folder: "content/artists"
     format: "json"
     extension: "json"
     create: true
-    i18n: true
     slug: "{{name}}"
     identifier_field: "name"
     summary: "{{name}}"
     fields:
       - {label: "Photo / Зураг", name: "photo", widget: "image", required: false, hint: "Optional. If empty, one of their paintings is shown instead."}
-      - {label: "Name / Нэр", name: "name", widget: "string", i18n: true}
-      - {label: "Style / Хэв маяг", name: "style", widget: "string", required: false, hint: "Short, e.g. Abstract expressionism", i18n: true}
-      - {label: "Biography / Намтар", name: "bio", widget: "text", required: false, i18n: true}
+      - {label: "Name (EN) / Нэр (Англи)", name: "name", widget: "string"}
+      - {label: "Name (MN) / Нэр (Монгол)", name: "name_mn", widget: "string", required: false}
+      - {label: "Style (EN) / Хэв маяг (Англи)", name: "style", widget: "string", required: false, hint: "Short, e.g. Abstract expressionism"}
+      - {label: "Style (MN) / Хэв маяг (Монгол)", name: "style_mn", widget: "string", required: false}
+      - {label: "Biography (EN) / Намтар (Англи)", name: "bio", widget: "text", required: false}
+      - {label: "Biography (MN) / Намтар (Монгол)", name: "bio_mn", widget: "text", required: false}
       - label: "More details / Нэмэлт мэдээлэл"
         name: "details"
         widget: "object"
         collapsed: true
         required: false
-        i18n: true
         fields:
-          - {label: "Artist statement / Уран бүтээлчийн үг", name: "statement", widget: "text", required: false, i18n: true}
-          - {label: "Education / Боловсрол", name: "education", widget: "text", required: false, i18n: true}
-          - {label: "Awards / Шагнал", name: "awards", widget: "list", required: false, i18n: true, field: {label: "Award / Шагнал", name: "award", widget: "string"}}
+          - {label: "Artist statement (EN) / Уран бүтээлчийн үг (Англи)", name: "statement", widget: "text", required: false}
+          - {label: "Artist statement (MN) / Уран бүтээлчийн үг (Монгол)", name: "statement_mn", widget: "text", required: false}
+          - {label: "Education (EN) / Боловсрол (Англи)", name: "education", widget: "text", required: false}
+          - {label: "Education (MN) / Боловсрол (Монгол)", name: "education_mn", widget: "text", required: false}
+          - {label: "Awards (EN) / Шагнал (Англи)", name: "awards", widget: "list", required: false, field: {label: "Award / Шагнал", name: "award", widget: "string"}}
+          - {label: "Awards (MN) / Шагнал (Монгол)", name: "awards_mn", widget: "list", required: false, field: {label: "Award / Шагнал", name: "award", widget: "string"}}
 
   # -------------------------------------------------------------- Exhibitions
   - name: "exhibitions"
     label: "Exhibitions / Үзэсгэлэн"
     label_singular: "Exhibition / Үзэсгэлэн"
-    description: "Click an exhibition to edit, or “New Exhibition” to add one."
+    description: "Click an exhibition to edit, or “New Exhibition” to add one. Texts have an English (EN) and a Mongolian (MN) box; an empty MN box shows the English."
     folder: "content/exhibitions"
     format: "json"
     extension: "json"
     create: true
-    i18n: true
     slug: "{{title}}"
     identifier_field: "title"
     summary: "{{title}}"
     fields:
       - {label: "Cover photo / Нүүр зураг", name: "cover", widget: "image", required: false}
-      - {label: "Title / Нэр", name: "title", widget: "string", i18n: true}
+      - {label: "Title (EN) / Нэр (Англи)", name: "title", widget: "string"}
+      - {label: "Title (MN) / Нэр (Монгол)", name: "title_mn", widget: "string", required: false}
       - {label: "Start date / Эхлэх огноо", name: "start_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: true}
       - {label: "End date / Дуусах огноо", name: "end_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: true, hint: "The site shows Upcoming / On now / Ended by itself from these dates."}
-      - {label: "Location / Байршил", name: "location", widget: "string", required: false, i18n: true}
-      - {label: "Description / Тайлбар", name: "description", widget: "text", required: false, i18n: true}
+      - {label: "Location (EN) / Байршил (Англи)", name: "location", widget: "string", required: false}
+      - {label: "Location (MN) / Байршил (Монгол)", name: "location_mn", widget: "string", required: false}
+      - {label: "Description (EN) / Тайлбар (Англи)", name: "description", widget: "text", required: false}
+      - {label: "Description (MN) / Тайлбар (Монгол)", name: "description_mn", widget: "text", required: false}
       - label: "Photos / Зургууд"
         name: "gallery_images"
         widget: "list"
@@ -196,13 +203,11 @@ collections:
   - name: "home_header"
     label: "Home Page Header / Нүүр хуудасны толгой зураг"
     description: "The big photos across the top of the home page. Separate from exhibitions."
-    i18n: true
     files:
       - name: "home_header"
         label: "Home Page Header / Нүүр хуудасны толгой зураг"
         file: "content/home.json"
         format: "json"
-        i18n: true
         fields:
           - label: "Header photos / Толгой зургууд"
             name: "photos"
@@ -212,26 +217,32 @@ collections:
             hint: "Big photos across the top of the home page. Add 2 or more and they slide by themselves; drag to change the order. If there are no photos and no video, the current exhibition is shown there instead."
             field: {label: "Photo / Зураг", name: "photo", widget: "image"}
           - {label: "Header video / Толгой бичлэг", name: "video", widget: "file", required: false, hint: "Optional. An .mp4, about 10-20 seconds, under 10 MB (25 MB at most). Plays first without sound, then the photos above follow; on its own it repeats. The first photo is shown while it loads."}
-          - {label: "Small line above the heading / Гарчгийн дээрх жижиг бичиг", name: "eyebrow", widget: "string", required: false, hint: "Optional. If empty, the tagline is used.", i18n: true}
-          - {label: "Heading / Гарчиг", name: "title", widget: "string", required: false, hint: "Optional. If empty, the gallery name is used.", i18n: true}
-          - {label: "Text / Текст", name: "text", widget: "text", required: false, hint: "Optional. A short sentence under the heading.", i18n: true}
+          - {label: "Small line above the heading (EN) / Гарчгийн дээрх жижиг бичиг (Англи)", name: "eyebrow", widget: "string", required: false, hint: "Optional. If empty, the tagline is used."}
+          - {label: "Small line above the heading (MN) / Гарчгийн дээрх жижиг бичиг (Монгол)", name: "eyebrow_mn", widget: "string", required: false}
+          - {label: "Heading (EN) / Гарчиг (Англи)", name: "title", widget: "string", required: false, hint: "Optional. If empty, the gallery name is used."}
+          - {label: "Heading (MN) / Гарчиг (Монгол)", name: "title_mn", widget: "string", required: false}
+          - {label: "Text (EN) / Текст (Англи)", name: "text", widget: "text", required: false, hint: "Optional. A short sentence under the heading."}
+          - {label: "Text (MN) / Текст (Монгол)", name: "text_mn", widget: "text", required: false}
 
   # ------------------------------------------------------------ Site settings
   - name: "site"
     label: "Site Settings / Тохиргоо"
-    i18n: true
     files:
       - name: "site"
         label: "Gallery Info & Text / Галерейн мэдээлэл"
         file: "content/site.json"
         format: "json"
-        i18n: true
         fields:
-          - {label: "Gallery name / Нэр", name: "name", widget: "string", i18n: true}
-          - {label: "Tagline / Уриа", name: "tagline", widget: "string", required: false, i18n: true}
-          - {label: "Footer line / Хөлийн бичиг", name: "footer_text", widget: "string", required: false, i18n: true}
-          - {label: "Home page heading / Нүүр хуудасны гарчиг", name: "home_title", widget: "string", required: false, i18n: true}
-          - {label: "Home page text / Нүүр хуудасны текст", name: "home_text", widget: "text", required: false, hint: "Leave a blank line between paragraphs.", i18n: true}
+          - {label: "Gallery name (EN) / Нэр (Англи)", name: "name", widget: "string"}
+          - {label: "Gallery name (MN) / Нэр (Монгол)", name: "name_mn", widget: "string", required: false}
+          - {label: "Tagline (EN) / Уриа (Англи)", name: "tagline", widget: "string", required: false}
+          - {label: "Tagline (MN) / Уриа (Монгол)", name: "tagline_mn", widget: "string", required: false}
+          - {label: "Footer line (EN) / Хөлийн бичиг (Англи)", name: "footer_text", widget: "string", required: false}
+          - {label: "Footer line (MN) / Хөлийн бичиг (Монгол)", name: "footer_text_mn", widget: "string", required: false}
+          - {label: "Home page heading (EN) / Нүүр хуудасны гарчиг (Англи)", name: "home_title", widget: "string", required: false}
+          - {label: "Home page heading (MN) / Нүүр хуудасны гарчиг (Монгол)", name: "home_title_mn", widget: "string", required: false}
+          - {label: "Home page text (EN) / Нүүр хуудасны текст (Англи)", name: "home_text", widget: "text", required: false, hint: "Leave a blank line between paragraphs."}
+          - {label: "Home page text (MN) / Нүүр хуудасны текст (Монгол)", name: "home_text_mn", widget: "text", required: false}
           - {label: "Home page picture / Нүүр хуудасны зураг", name: "home_image", widget: "image", required: false, hint: "Shown next to the welcome text. Add more below to make it a slider."}
           - label: "More home page pictures / Нүүр хуудасны нэмэлт зургууд"
             name: "home_photos"
@@ -240,24 +251,36 @@ collections:
             collapsed: false
             hint: "Optional. These play as a slider together with the picture above."
             field: {label: "Picture / Зураг", name: "photo", widget: "image"}
-          - {label: "About page intro / Бидний тухай - оршил", name: "about_description", widget: "text", required: false, i18n: true}
-          - {label: "About page heading / Бидний тухай - гарчиг", name: "about_title", widget: "string", required: false, i18n: true}
-          - {label: "About page story / Бидний тухай - түүх", name: "about_text", widget: "text", required: false, hint: "Leave a blank line between paragraphs. The section is hidden if empty.", i18n: true}
+          - {label: "About page intro (EN) / Бидний тухай - оршил (Англи)", name: "about_description", widget: "text", required: false}
+          - {label: "About page intro (MN) / Бидний тухай - оршил (Монгол)", name: "about_description_mn", widget: "text", required: false}
+          - {label: "About page heading (EN) / Бидний тухай - гарчиг (Англи)", name: "about_title", widget: "string", required: false}
+          - {label: "About page heading (MN) / Бидний тухай - гарчиг (Монгол)", name: "about_title_mn", widget: "string", required: false}
+          - {label: "About page story (EN) / Бидний тухай - түүх (Англи)", name: "about_text", widget: "text", required: false, hint: "Leave a blank line between paragraphs. The section is hidden if empty."}
+          - {label: "About page story (MN) / Бидний тухай - түүх (Монгол)", name: "about_text_mn", widget: "text", required: false}
           - {label: "About page picture / Бидний тухай - зураг", name: "about_image", widget: "image", required: false}
-          - label: "About page blocks (mission, vision, ...) / Эрхэм зорилго, алсын хараа"
+          - label: "About page blocks (EN) - mission, vision, ... / Эрхэм зорилго, алсын хараа (Англи)"
             name: "values"
             widget: "list"
             required: false
-            i18n: true
             summary: "{{title}}"
-            fields:
+            fields: &value_fields
               - {label: "Small label / Жижиг гарчиг", name: "label", widget: "string", required: false, hint: "e.g. Mission"}
               - {label: "Heading / Гарчиг", name: "title", widget: "string"}
               - {label: "Text / Текст", name: "text", widget: "text", required: false}
-          - {label: "Address / Хаяг", name: "address", widget: "text", required: false, hint: "One line per row.", i18n: true}
+          - label: "About page blocks (MN) / Эрхэм зорилго, алсын хараа (Монгол)"
+            name: "values_mn"
+            widget: "list"
+            required: false
+            summary: "{{title}}"
+            hint: "If empty, the English blocks are shown."
+            fields: *value_fields
+          - {label: "Address (EN) / Хаяг (Англи)", name: "address", widget: "text", required: false, hint: "One line per row."}
+          - {label: "Address (MN) / Хаяг (Монгол)", name: "address_mn", widget: "text", required: false}
           - {label: "Email / Имэйл", name: "email", widget: "string", required: false}
           - {label: "Phone / Утас", name: "phone", widget: "string", required: false}
-          - {label: "Opening hours / Цагийн хуваарь", name: "hours", widget: "text", required: false, hint: "One line per row, e.g. Tue - Sat, 10:00 - 18:00", i18n: true}
-          - {label: "Opening hours note / Цагийн тэмдэглэл", name: "hours_note", widget: "string", required: false, hint: "e.g. Sunday and Monday by appointment", i18n: true}
+          - {label: "Opening hours (EN) / Цагийн хуваарь (Англи)", name: "hours", widget: "text", required: false, hint: "One line per row, e.g. Tue - Sat, 10:00 - 18:00"}
+          - {label: "Opening hours (MN) / Цагийн хуваарь (Монгол)", name: "hours_mn", widget: "text", required: false}
+          - {label: "Opening hours note (EN) / Цагийн тэмдэглэл (Англи)", name: "hours_note", widget: "string", required: false, hint: "e.g. Sunday and Monday by appointment"}
+          - {label: "Opening hours note (MN) / Цагийн тэмдэглэл (Монгол)", name: "hours_note_mn", widget: "string", required: false}
           - {label: "Instagram link", name: "instagram", widget: "string", required: false}
           - {label: "Facebook link", name: "facebook", widget: "string", required: false}

@@ -5,7 +5,8 @@
 const c = (name) => `rgb(var(--rgb-${name}) / <alpha-value>)`;
 
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  // public/admin/preview.js draws the CMS preview with the site's classes.
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}', './public/admin/preview.js'],
   theme: {
     extend: {
       colors: {

@@ -1,32 +1,28 @@
 {
-  "en": {
-    "home_photos": [
-      "/images/ev1.jpg",
-      "/images/ev3.jpg"
-    ],
-    "values": [],
-    "hours_note": "",
-    "facebook": "",
-    "about_title": "",
-    "about_image": "",
-    "about_description": "",
-    "name": "Hue Art Gallery",
-    "home_text": "HUE Art Gallery opened its doors on June 27, 2025, with the mission of introducing and promoting Mongolian painting and contemporary visual art to both local and international audiences. As part of the opening, the gallery successfully organized its very first exhibition, “HUE”, featuring the works of six distinguished Mongolian artists.\nOur gallery is dedicated to presenting artists’ works to the public, fostering art education through creative expression, and curating engaging cultural events through art. We also aim to collaborate with international artists, expanding cultural exchange and developing joint projects and programs.\nWith an exhibition space of 850 square meters, HUE Art Gallery can simultaneously showcase around 100 artworks. In addition, we have an art storage facility that meets international standards, capable of preserving more than 400 works of art for long-term safekeeping. These works are continuously studied, promoted, and shared with the public.\n",
-    "phone": "",
-    "tagline": "Where Colors Come to Life",
-    "hours": "",
-    "footer_text": "Celebrating art, one brushstroke at a time.",
-    "instagram": "",
-    "address": "",
-    "home_title": "A space where painting speaks",
-    "home_image": "/images/677917479_122173111820913643_5502921954811167775_n.jpg",
-    "email": "info@hueartgallery.com",
-    "about_text": ""
-  },
-  "mn": {
-    "tagline": "Өнгө амилдаг газар",
-    "footer_text": "Бийрийн шугам бүрээр урлагийг эрхэмлэнэ.",
-    "home_title": "Уран зураг өгүүлдэг орон зай",
-    "home_text": "HUE Арт Галерей нь Монголын уран зураг болон орчин үеийн дүрслэх урлагийг дотоод, гадаадын үзэгчдэд танилцуулж, сурталчлах зорилготойгоор 2025 оны 6-р сарын 27-нд үүдээ нээлээ. Нээлтийн хүрээнд галерей Монголын нэрт зургаан уран бүтээлчийн бүтээлийг багтаасан “HUE” нэртэй анхны үзэсгэлэнгээ амжилттай зохион байгууллаа.\nМанай галерей уран бүтээлчдийн бүтээлийг олон нийтэд хүргэх, бүтээлч илэрхийллээр дамжуулан урлагийн боловсролыг дэмжих, урлагаар дамжуулан сонирхолтой соёлын арга хэмжээ зохион байгуулахад чиглэн ажилладаг. Мөн гадаадын уран бүтээлчидтэй хамтран ажиллаж, соёлын солилцоог өргөжүүлэн, хамтарсан төсөл, хөтөлбөр хэрэгжүүлэхийг зорьж байна.\n850 метр квадрат талбай бүхий үзэсгэлэнгийн танхимд HUE Арт Галерей нэгэн зэрэг 100 орчим бүтээл дэлгэх боломжтой. Түүнчлэн олон улсын стандартад нийцсэн, 400 гаруй бүтээлийг урт хугацаанд хадгалах чадалтай урлагийн бүтээлийн сантай. Эдгээр бүтээлийг тасралтгүй судалж, сурталчлан, олон нийтэд хүргэж байна.\n"
-  }
+  "home_photos": [
+    "/images/ev1.jpg",
+    "/images/ev3.jpg"
+  ],
+  "values": [],
+  "hours_note": "",
+  "facebook": "",
+  "about_title": "",
+  "about_image": "",
+  "about_description": "",
+  "name": "Hue Art Gallery",
+  "home_text": "HUE Art Gallery opened its doors on June 27, 2025, with the mission of introducing and promoting Mongolian painting and contemporary visual art to both local and international audiences. As part of the opening, the gallery successfully organized its very first exhibition, “HUE”, featuring the works of six distinguished Mongolian artists.\nOur gallery is dedicated to presenting artists’ works to the public, fostering art education through creative expression, and curating engaging cultural events through art. We also aim to collaborate with international artists, expanding cultural exchange and developing joint projects and programs.\nWith an exhibition space of 850 square meters, HUE Art Gallery can simultaneously showcase around 100 artworks. In addition, we have an art storage facility that meets international standards, capable of preserving more than 400 works of art for long-term safekeeping. These works are continuously studied, promoted, and shared with the public.\n",
+  "phone": "",
+  "tagline": "Where Colors Come to Life",
+  "hours": "",
+  "footer_text": "Celebrating art, one brushstroke at a time.",
+  "instagram": "",
+  "address": "",
+  "home_title": "A space where painting speaks",
+  "home_image": "/images/677917479_122173111820913643_5502921954811167775_n.jpg",
+  "email": "info@hueartgallery.com",
+  "about_text": "",
+  "tagline_mn": "Өнгө амилдаг газар",
+  "footer_text_mn": "Бийрийн шугам бүрээр урлагийг эрхэмлэнэ.",
+  "home_title_mn": "Уран зураг өгүүлдэг орон зай",
+  "home_text_mn": "HUE Арт Галерей нь Монголын уран зураг болон орчин үеийн дүрслэх урлагийг дотоод, гадаадын үзэгчдэд танилцуулж, сурталчлах зорилготойгоор 2025 оны 6-р сарын 27-нд үүдээ нээлээ. Нээлтийн хүрээнд галерей Монголын нэрт зургаан уран бүтээлчийн бүтээлийг багтаасан “HUE” нэртэй анхны үзэсгэлэнгээ амжилттай зохион байгууллаа.\nМанай галерей уран бүтээлчдийн бүтээлийг олон нийтэд хүргэх, бүтээлч илэрхийллээр дамжуулан урлагийн боловсролыг дэмжих, урлагаар дамжуулан сонирхолтой соёлын арга хэмжээ зохион байгуулахад чиглэн ажилладаг. Мөн гадаадын уран бүтээлчидтэй хамтран ажиллаж, соёлын солилцоог өргөжүүлэн, хамтарсан төсөл, хөтөлбөр хэрэгжүүлэхийг зорьж байна.\n850 метр квадрат талбай бүхий үзэсгэлэнгийн танхимд HUE Арт Галерей нэгэн зэрэг 100 орчим бүтээл дэлгэх боломжтой. Түүнчлэн олон улсын стандартад нийцсэн, 400 гаруй бүтээлийг урт хугацаанд хадгалах чадалтай урлагийн бүтээлийн сантай. Эдгээр бүтээлийг тасралтгүй судалж, сурталчлан, олон нийтэд хүргэж байна.\n"
 }

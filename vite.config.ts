@@ -40,6 +40,33 @@ function buildData(name: string): string | null {
   return JSON.stringify({ [list.key]: items });
 }
 
+/*
+  The CMS preview (public/admin/preview.js) draws pages with the site's own
+  stylesheet. Vite gives the built CSS a changing name, so a copy is also
+  saved at /admin/site.css (and served there in dev).
+*/
+function previewStyles(): Plugin {
+  return {
+    name: 'preview-styles',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        if (req.url?.split('?')[0] !== '/admin/site.css') return next();
+        try {
+          const css = await server.transformRequest('/src/index.css?direct');
+          res.setHeader('Content-Type', 'text/css; charset=utf-8');
+          res.end(css?.code ?? '');
+        } catch (err) {
+          next(err);
+        }
+      });
+    },
+    generateBundle(_options, bundle) {
+      const css = Object.values(bundle).find((f) => f.type === 'asset' && f.fileName.endsWith('.css'));
+      if (css && css.type === 'asset') this.emitFile({ type: 'asset', fileName: 'admin/site.css', source: css.source });
+    },
+  };
+}
+
 function contentData(): Plugin {
   return {
     name: 'content-data',
@@ -63,7 +90,7 @@ function contentData(): Plugin {
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), contentData()],
+  plugins: [react(), contentData(), previewStyles()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

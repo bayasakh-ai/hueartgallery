@@ -123,17 +123,15 @@ export function paragraphs(s: string): string[] {
 // ---------- loading ----------
 
 /*
-  Every CMS file holds both languages: { "en": {...}, "mn": {...} }.
-  Fields that are the same in both (images, prices, dates) are saved under
-  the default language only. inLang() gives one flat object for a language,
+  Every CMS file holds both languages side by side: English under the plain
+  field name, Mongolian under the same name + "_mn" ({ "title": "...",
+  "title_mn": "..." }). Fields that are the same in both (images, prices,
+  dates) are saved once. inLang() gives one flat object for a language,
   using the other language's value wherever this one is empty.
+  (Files in the older { "en": {...}, "mn": {...} } shape are still read.)
 */
 type Raw = Record<string, unknown>;
-interface RawItem {
-  id?: string;
-  en?: Raw;
-  mn?: Raw;
-}
+type RawItem = Raw & { id?: string };
 
 function isEmpty(v: unknown): boolean {
   return v == null || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && v.length === 0);
@@ -156,8 +154,30 @@ function merge(own: Raw, other: Raw): Raw {
   return out;
 }
 
+/** Splits a CMS file into its English and Mongolian fields. */
+function byLang(item: Raw): Record<Lang, Raw> {
+  if (isObject(item.en) || isObject(item.mn)) {
+    return { en: isObject(item.en) ? item.en : {}, mn: isObject(item.mn) ? item.mn : {} };
+  }
+  const en: Raw = {};
+  const mn: Raw = {};
+  Object.entries(item).forEach(([k, v]) => {
+    if (isObject(v)) {
+      const inner = byLang(v);
+      en[k] = inner.en;
+      mn[k] = inner.mn;
+    } else if (k.endsWith('_mn')) {
+      mn[k.slice(0, -3)] = v;
+    } else {
+      en[k] = v;
+    }
+  });
+  return { en, mn };
+}
+
 function inLang(item: RawItem | null | undefined, lang: Lang): Raw {
-  const out = merge(item?.[lang] ?? {}, item?.[lang === 'en' ? 'mn' : 'en'] ?? {});
+  const langs = byLang(item ?? {});
+  const out = merge(langs[lang], langs[lang === 'en' ? 'mn' : 'en']);
   // The CMS keeps optional fields in folded groups ("Size & year", "More details").
   const { size, details, ...rest } = out;
   return { ...(isObject(size) ? size : {}), ...(isObject(details) ? details : {}), ...rest };
