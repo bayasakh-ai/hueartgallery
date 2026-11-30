@@ -2,11 +2,17 @@
 
 React + Vite + Tailwind site. All content comes from JSON files that the CMS edits:
 
-    public/data/paintings.json   public/data/painters.json
-    public/data/events.json      public/data/site.json (gallery info, About/Home text)
+    content/paintings/*.json     content/artists/*.json
+    content/exhibitions/*.json   content/site.json (gallery info, About/Home text)
     content/home.json            home page header photos (CMS: Home Page Header)
     public/images/               uploaded photos
-    public/admin/                Decap CMS (login via DecapBridge) -> yoursite.netlify.app/admin/
+    public/admin/                Decap CMS (login via DecapBridge) -> <site>/admin/
+
+Each file has both languages: English under the field name, Mongolian under
+the same name + `_mn` (`title`, `title_mn`). The build combines them into
+/data/*.json (see vite.config.ts); `src/lib/data.ts` reads them.
+The editor's live preview is `public/admin/preview.js`: it copies the site's
+layout, so update it too when a page's design changes.
 
 Colors and fonts: top of `src/index.css` (the DESIGN TOKENS block).
 Contact form: Netlify Forms (declared in `index.html`, sent from `src/pages/AboutPage.tsx`).

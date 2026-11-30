@@ -1,13 +1,10 @@
 {
-  "en": {
-    "name": "Tsegmed.Ts",
-    "style": "Painting",
-    "photo": "/images/1000029050.jpg",
-    "details": {
-      "awards": [
-        "Mongolian State Honoree"
-      ]
-    }
-  },
-  "mn": {}
+  "name": "Tsegmed.Ts",
+  "style": "Painting",
+  "photo": "/images/1000029050.jpg",
+  "details": {
+    "awards": [
+      "Mongolian State Honoree"
+    ]
+  }
 }
