@@ -14,6 +14,10 @@ the same name + `_mn` (`title`, `title_mn`). The build combines them into
 The editor's live preview is `public/admin/preview.js`: it copies the site's
 layout, so update it too when a page's design changes.
 
+Hue Assistant (`/assistant/`): staff send photos + notes from their phone, Claude drafts the
+item in English and Mongolian, and it arrives as a pull request. Page: `assistant/` and
+`src/assistant/`; server: `worker/` (Cloudflare Worker). Setup: [SETUP.md](SETUP.md).
+
 Colors and fonts: top of `src/index.css` (the DESIGN TOKENS block).
 Contact form: Netlify Forms (declared in `index.html`, sent from `src/pages/AboutPage.tsx`).
 

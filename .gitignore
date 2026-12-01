@@ -5,3 +5,7 @@ dist
 *.local
 .DS_Store
 .bolt
+
+# Local secrets/settings for `wrangler dev`
+.dev.vars
+.wrangler
