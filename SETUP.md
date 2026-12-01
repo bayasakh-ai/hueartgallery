@@ -18,8 +18,8 @@ You need to do four things once, in this order:
 
 Then [test it](#5-test-it) and [install it on phones](#6-install-it-on-phones).
 
-> **Until step 4 is finished, the assistant refuses everyone** (it shows "Cloudflare Access is
-> not set up yet"). That is on purpose.
+> **Until steps 3 and 4 are finished, the assistant can't be used**: it refuses everyone, or
+> says a key is missing. That is on purpose.
 
 ---
 
@@ -98,55 +98,58 @@ Access's signed token on every request.
 
 ### 4b. Login with a one-time PIN
 
-**Settings → Authentication → Login methods.** **One-time PIN** is usually there already;
-if not, **Add new → One-time PIN**.
+**Zero Trust → Integrations → Identity providers.** If **One-time PIN** isn't under
+*Your identity providers*: **Add new identity provider → One-time PIN** (no settings needed).
 
 ### 4c. Protect the assistant
 
-**Access → Applications → Add an application → Self-hosted.**
+**Zero Trust → Access controls → Applications → Create new application → Self-hosted and
+private.**
 
 - **Application name:** `Hue Assistant`
-- **Session duration:** `1 month` (so staff don't log in every day; the phone app especially)
-- **Public hostname / Application domain:** add **two** entries, both on the site's address
-  `hueartgallery.bayasakhenkhtsetseg.workers.dev`:
+- **Add public hostname**, twice, both for the site's address
+  `hueartgallery.bayasakhenkhtsetseg.workers.dev`
+  (subdomain `hueartgallery.bayasakhenkhtsetseg`, domain `workers.dev`):
   - path `assistant`
   - path `api/assistant`
-- **Policy:** name `Staff`, **Action: Allow**, **Include → Emails** → type each staff email
-  (Enter after each). Save.
-- Login methods: One-time PIN.
 
-Save the application, open it again, and copy the **Application Audience (AUD) Tag** from
-its overview (a long string of letters and digits).
+  If `workers.dev` isn't in the *Domain* list, use **Switch to custom input** and type the
+  whole address.
+- **Access policies → create a new policy:** name `Staff`, **Action: Allow**,
+  **Include → Emails** → each staff email.
+- **Identity providers / login methods:** One-time PIN.
+- **Session Duration:** `1 month` (so staff don't log in every day; the phone app especially).
+- **Create.**
 
-> **If `workers.dev` can't be chosen as the domain:** some accounts only offer Access on
-> `workers.dev` through the Worker itself: **Workers & Pages → hueartgallery → Settings →
-> Domains & Routes → workers.dev → Enable Cloudflare Access**. That creates an Access
-> application for the **whole** address. Open it in Zero Trust (*Access → Applications*) and
-> change its paths to `assistant` and `api/assistant` as above.
-> **If the paths can't be set there, turn that switch off again.** Otherwise the whole public
-> site would need a login. In that case the assistant waits for the gallery's own domain: once
-> the site has one (e.g. `hueartgallery.mn`), step 4c works on it directly.
+Then open the application's **Edit → Additional settings** and copy the
+**Application Audience (AUD) Tag** (64 letters and digits).
+
+> **Don't** use *Workers & Pages → hueartgallery → Access → Protect this Worker behind
+> Access*: that protects the **whole** Worker, so the public site would need a login too.
 
 ### 4d. Give the Worker the two Access settings
 
 They aren't secret, so they live in `wrangler.jsonc` (settings typed in the dashboard are
-replaced on every deploy):
+replaced on every deploy). The team domain is under **Zero Trust → Settings → Team name and
+domain**.
 
 ```jsonc
 "ACCESS_TEAM_DOMAIN": "hue-gallery.cloudflareaccess.com",
 "ACCESS_AUD": "the AUD tag from 4c",
 ```
 
-Change these two lines in `wrangler.jsonc` and merge the change into `main` (or send both
-values to whoever maintains the code). Cloudflare redeploys by itself.
+They're already filled in for this site. If you ever delete and recreate the Access
+application, its AUD tag changes: update `ACCESS_AUD` and merge the change into `main`.
 
 ### Adding and removing staff
 
-**Zero Trust → Access → Applications → Hue Assistant → Policies → Staff → Edit** → add or
-remove emails → Save.
+**Zero Trust → Access controls → Applications → Hue Assistant → Edit → Policies → Staff** →
+add or remove emails → Save.
 
-To log someone out right away (e.g. a lost phone): **Zero Trust → My Team → Users** → the
-person → **Revoke session**.
+To log someone out right away (e.g. a lost phone): **Zero Trust → Team & Resources → Users**
+→ tick the person → **Action → Revoke**. Remove them from the policy too, or they can log in
+again. To log everyone out of the assistant: the application's **Edit → Revoke existing
+tokens**.
 
 ## 5. Test it
 
@@ -223,7 +226,7 @@ leave out `DEV_MOCK` and put `ANTHROPIC_API_KEY=...` and `GITHUB_TOKEN=...` in a
 | What you see | Fix |
 |---|---|
 | "Cloudflare Access is not set up yet" | Step 4d: `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` in `wrangler.jsonc`, merged to `main`. |
-| "Not signed in through Cloudflare Access" | Access isn't protecting this path: check both paths in step 4c. |
+| "Not signed in through Cloudflare Access" | Access isn't protecting this path: check both public hostnames (paths) in step 4c. |
 | "The Cloudflare Access token is not valid" | The AUD tag or team domain in `wrangler.jsonc` doesn't match the Access application. |
 | "ANTHROPIC_API_KEY is not set" / "GITHUB_TOKEN is not set" | Step 3. |
 | "GitHub refused the request" | Token expired, wrong repository, or missing Contents / Pull requests permission (step 2). |
