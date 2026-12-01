@@ -6,6 +6,7 @@
     GET  /assistant/...            the page (after the Access check)
     GET  /api/assistant/me          who is signed in
     GET  /api/assistant/items       paintings / artists / exhibitions, for "Edit"
+    GET  /api/assistant/diagnose    checks the connection to the Claude API (troubleshooting)
     POST /api/assistant/prepare     photos + notes -> Claude -> fields or questions
     POST /api/assistant/submit      reviewed fields + photos -> branch + pull request
 */
@@ -13,6 +14,7 @@ import { AccessError, isLocal, staffEmail } from './access';
 import { askClaude, checkResult, UserFacingError, type ArtistRef, type PrepareContext } from './claude';
 import { GitHub, type NewFile } from './github';
 import { mockClaude, MockGitHub } from './mocks';
+import { diagnose } from './diagnose';
 import type { Env } from './env';
 import {
   FIELDS,
@@ -74,6 +76,11 @@ async function api(request: Request, env: Env, url: URL): Promise<Response> {
     const kind = url.searchParams.get('kind') as Kind;
     if (!KINDS.includes(kind)) throw new UserFacingError('Unknown kind.');
     return json({ items: await itemList(env, request, kind) });
+  }
+  if (request.method === 'GET' && route === 'diagnose') {
+    const { success } = await env.PREPARE_LIMIT.limit({ key: email });
+    if (!success) throw new UserFacingError('Too many requests: wait a minute and try again.', 429);
+    return diagnose(env);
   }
   if (request.method === 'GET' && route === 'dev/last' && isLocal(url) && env.DEV_MOCK) {
     return json(MockGitHub.last);
