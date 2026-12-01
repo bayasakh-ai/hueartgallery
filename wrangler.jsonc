@@ -5,6 +5,9 @@
   // paths in "run_worker_first"; everything else (the site, /admin) is
   // served straight from dist/ as before.
   "main": "worker/index.ts",
+  // Worker logs in the dashboard (Workers & Pages -> hueartgallery -> Logs),
+  // e.g. why a Claude or GitHub call failed.
+  "observability": { "enabled": true },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
