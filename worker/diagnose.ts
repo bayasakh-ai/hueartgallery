@@ -1,5 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import type { Env } from './env';
+import { outputSchema } from './claude';
 
 /*
   GET /api/assistant/diagnose (behind Cloudflare Access like the rest):
@@ -75,6 +76,22 @@ export async function diagnose(env: Env): Promise<Response> {
         .finalMessage();
       const text = msg.content.find((b) => b.type === 'text');
       return `stop_reason ${msg.stop_reason}, text: ${text && text.type === 'text' ? text.text.slice(0, 40) : '(none)'}`;
+    }),
+  );
+
+  steps.push(
+    await timed('5. Same, with the real answer format of a new painting', async () => {
+      const msg = await client.beta.messages
+        .stream({
+          model: env.CLAUDE_MODEL,
+          max_tokens: 4000,
+          betas: ['server-side-fallback-2026-07-01'],
+          fallbacks: 'default',
+          output_config: { effort: 'low', format: { type: 'json_schema', schema: outputSchema('painting') } },
+          messages: [{ role: 'user', content: 'Test only: fill every field as empty and set status to "needs_info".' }],
+        })
+        .finalMessage();
+      return `stop_reason ${msg.stop_reason}`;
     }),
   );
 
