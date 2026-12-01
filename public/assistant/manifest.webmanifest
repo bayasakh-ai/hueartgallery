@@ -1,0 +1,18 @@
+{
+  "id": "/assistant/",
+  "name": "Hue Assistant",
+  "short_name": "Hue Assistant",
+  "description": "Send photos and notes to add paintings, artists and exhibitions to the Hue Art Gallery site.",
+  "start_url": "/assistant/",
+  "scope": "/assistant/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf6f1",
+  "theme_color": "#faf6f1",
+  "icons": [
+    { "src": "/admin/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/admin/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/admin/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/admin/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

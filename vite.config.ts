@@ -61,7 +61,10 @@ function previewStyles(): Plugin {
       });
     },
     generateBundle(_options, bundle) {
-      const css = Object.values(bundle).find((f) => f.type === 'asset' && f.fileName.endsWith('.css'));
+      // The main site's stylesheet (the build also has the assistant page's).
+      const site = Object.values(bundle).find((f) => f.type === 'chunk' && f.isEntry && f.facadeModuleId?.endsWith('src/main.tsx'));
+      const cssName = site?.type === 'chunk' ? [...(site.viteMetadata?.importedCss ?? [])][0] : undefined;
+      const css = cssName ? bundle[cssName] : Object.values(bundle).find((f) => f.type === 'asset' && f.fileName.endsWith('.css'));
       if (css && css.type === 'asset') this.emitFile({ type: 'asset', fileName: 'admin/site.css', source: css.source });
     },
   };
@@ -98,5 +101,14 @@ export default defineConfig({
   },
   optimizeDeps: {
     exclude: ['lucide-react'],
+  },
+  build: {
+    rollupOptions: {
+      // The site, and the Hue Assistant page (/assistant/, see SETUP.md).
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        assistant: fileURLToPath(new URL('./assistant/index.html', import.meta.url)),
+      },
+    },
   },
 });

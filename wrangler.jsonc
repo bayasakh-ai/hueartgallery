@@ -1,8 +1,33 @@
 {
   "name": "hueartgallery",
   "compatibility_date": "2025-09-01",
+  // Hue Assistant (worker/, see SETUP.md). The Worker only runs for the
+  // paths in "run_worker_first"; everything else (the site, /admin) is
+  // served straight from dist/ as before.
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application",
+    "run_worker_first": ["/assistant", "/assistant/*", "/api/assistant/*"],
   },
+  "vars": {
+    // Filled in during setup (SETUP.md, step 4). Until both are set the
+    // assistant refuses everyone.
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": "",
+    "GITHUB_REPO": "bayasakh-ai/hueartgallery",
+    "GITHUB_BASE": "main",
+    // e.g. "https://{branch}-hueartgallery.<you>.workers.dev" once Cloudflare
+    // branch previews work; empty = show only the pull request link.
+    "PREVIEW_URL_TEMPLATE": "",
+    "CLAUDE_MODEL": "claude-sonnet-5-5",
+  },
+  // Per person (by email): "Prepare" 10 a minute, "Submit" 5 a minute.
+  "ratelimits": [
+    { "name": "PREPARE_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "SUBMIT_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } },
+  ],
+  // Secrets, set with `npx wrangler secret put` (never in this file):
+  //   ANTHROPIC_API_KEY, GITHUB_TOKEN
 }
