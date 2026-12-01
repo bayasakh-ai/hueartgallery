@@ -49,21 +49,24 @@ export class UserFacingError extends Error {
 
 // ---------------------------------------------------------------- schema
 
-const nullable = (schema: object) => ({ anyOf: [schema, { type: 'null' }] });
-
+/*
+  No nullable ("anyOf null") fields: the API allows at most 16 of those in
+  one schema, and a painting has more. "Not given" is "" for text, 0 for
+  numbers and [] for lists instead; cleanValue() turns those back into null.
+*/
 function fieldSchema(d: FieldDef): object {
   switch (d.type) {
     case 'int':
-      return nullable({ type: 'integer' });
+      return { type: 'integer', description: '0 when not given' };
     case 'date':
-      return nullable({ type: 'string', format: 'date' });
+      return { type: 'string', description: 'YYYY-MM-DD, or "" when not given' };
     case 'status':
-      return nullable({ type: 'string', enum: ['available', 'reserved', 'sold'] });
+      return { type: 'string', enum: ['available', 'reserved', 'sold'] };
     case 'artists':
     case 'list':
       return { type: 'array', items: { type: 'string' } };
     default:
-      return nullable({ type: 'string' });
+      return { type: 'string', description: '"" when not given' };
   }
 }
 
@@ -73,7 +76,7 @@ export function factIds(kind: Kind): string[] {
   return kind === 'artist' ? [...ids, 'name_mn'] : ids;
 }
 
-function outputSchema(kind: Kind): Record<string, unknown> {
+export function outputSchema(kind: Kind): Record<string, unknown> {
   const properties: Record<string, object> = {};
   for (const d of FIELDS[kind]) {
     properties[d.id] = fieldSchema(d);
@@ -115,8 +118,8 @@ function outputSchema(kind: Kind): Record<string, unknown> {
         required: ['decision', 'slug', 'name_in_notes'],
         properties: {
           decision: { type: 'string', enum: ['existing', 'new', 'unclear', 'not_mentioned'] },
-          slug: nullable({ type: 'string' }),
-          name_in_notes: nullable({ type: 'string' }),
+          slug: { type: 'string', description: 'artist id for "existing", otherwise ""' },
+          name_in_notes: { type: 'string', description: 'the name as written in the notes, or ""' },
         },
       },
       photo_roles: { type: 'array', items: { type: 'string', enum: ['main', 'extra', 'ignore'] } },
@@ -128,7 +131,7 @@ function outputSchema(kind: Kind): Record<string, unknown> {
 
 const SYSTEM = `You help the staff of Hue Art Gallery (Ulaanbaatar, Mongolia) add items to the gallery's bilingual website. A staff member sends photos and short notes, in Mongolian or English, about a painting, an artist or an exhibition. You turn them into the website's fields, in English and Mongolian. A person reviews everything before it is published.
 
-Facts come only from the staff member's notes and answers. Facts are: artist, price, year, height and width, medium, frame, signature, authenticity, sale status, exhibition dates and location, an artist's name, education and awards. Never take a fact from the photos, from general knowledge or from the existing items, and never guess one. If a fact isn't given, leave it null (an empty list for lists). For every fact you fill in, add an "evidence" entry with the exact words from the notes or answers it came from, copied character for character; a program checks that those words are really there and drops the fact if they aren't.
+Facts come only from the staff member's notes and answers. Facts are: artist, price, year, height and width, medium, frame, signature, authenticity, sale status, exhibition dates and location, an artist's name, education and awards. Never take a fact from the photos, from general knowledge or from the existing items, and never guess one. If a fact isn't given, leave it empty: "" for text, 0 for numbers, [] for lists. For every fact you fill in, add an "evidence" entry with the exact words from the notes or answers it came from, copied character for character; a program checks that those words are really there and drops the fact if they aren't.
 
 Reading the notes:
 - Prices are in Mongolian tögrög (₮). "сая" = million, "мянга"/"мянган" = thousand, "тэрбум" = billion: "2.5 сая" = 2500000, "800 мянга" = 800000. A price in another currency is unclear: ask.
@@ -140,13 +143,13 @@ Reading the notes:
 Writing (not facts):
 - Title: use the title from the notes in its language and translate it faithfully for the other. If the notes give no title, propose a short, plain title from what the photo shows, and say so in a question with your proposal as an option.
 - Description: 2 to 4 calm sentences in museum-label style about what can be seen in the photos, plus anything the notes say. No claims about the artist's intentions, feelings, life, technique or importance unless the notes say them; no prices or sales language. Write the English and the Mongolian versions separately and naturally (Mongolian in Cyrillic); they say the same things.
-- An artist's biography, statement and style: only what the notes say, rewritten as clean text; otherwise null.
+- An artist's biography, statement and style: only what the notes say, rewritten as clean text; otherwise "".
 - Never write anything in a field that the notes or photos don't support.
 
-The artist (paintings): pick the artist from the list of existing artists you're given, by "id", when the notes clearly name one of them (spellings vary: "Батжин", "Batjin.B", "Б.Батжин" are the same person). Set artist.decision to "existing" with that id; "new" when the notes clearly name someone who isn't on the list (put the name as written in name_in_notes); "unclear" when it could be more than one person or you aren't sure; "not_mentioned" when there's no artist in the notes. Don't ask about the artist yourself, the program does. Put the same id in fields.painter only for "existing", otherwise null.
+The artist (paintings): pick the artist from the list of existing artists you're given, by "id", when the notes clearly name one of them (spellings vary: "Батжин", "Batjin.B", "Б.Батжин" are the same person). Set artist.decision to "existing" with that id; "new" when the notes clearly name someone who isn't on the list (put the name as written in name_in_notes); "unclear" when it could be more than one person or you aren't sure; "not_mentioned" when there's no artist in the notes. Don't ask about the artist yourself, the program does. Put the same id in fields.painter only for "existing", otherwise "".
 For an exhibition, fields.painters lists the ids of existing artists the notes name; names you can't match go in a question.
 
-Questions: if something needed is missing or unclear, set status to "needs_info" and ask, at most 4 short questions, each in English and Mongolian, with options when there are obvious choices. Don't ask about optional facts the notes simply don't mention (leave them null). Required: a painting's title and artist; an exhibition's title and start date; an artist's name. Previous questions and their answers are included; don't ask the same thing again. When nothing is missing, status is "ready" and questions is empty.
+Questions: if something needed is missing or unclear, set status to "needs_info" and ask, at most 4 short questions, each in English and Mongolian, with options when there are obvious choices. Don't ask about optional facts the notes simply don't mention (leave them empty). Required: a painting's title and artist; an exhibition's title and start date; an artist's name. Previous questions and their answers are included; don't ask the same thing again. When nothing is missing, status is "ready" and questions is empty.
 
 Photos: give one role per photo, in order: "main" for the one photo to show first (the whole painting, straight on, if there is one; for an artist, the portrait; for an exhibition, the cover), "extra" for other useful photos (details, frame, installation views), "ignore" for photos that don't belong (blurry, unrelated). Exactly one "main" when there are photos. Artists have one photo only: the rest are "ignore". When editing, new photos are "extra" unless the notes say to replace the main photo.
 
@@ -246,9 +249,10 @@ function cleanValue(d: FieldDef | undefined, v: unknown): FieldValue {
   if (Array.isArray(v)) return v.map((x) => String(x).trim()).filter(Boolean);
   if (d?.type === 'int') {
     const n = typeof v === 'number' ? v : Number(String(v).replace(/[^\d.-]/g, ''));
-    return Number.isFinite(n) ? Math.round(n) : null;
+    return Number.isFinite(n) && n > 0 ? Math.round(n) : null; // 0 = not given
   }
   const s = String(v).trim();
+  if (d?.type === 'date' && !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
   return s || null;
 }
 
