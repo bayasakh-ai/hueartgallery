@@ -26,7 +26,7 @@ export class GitHub {
     const res = await fetch(`${API}/repos/${this.env.GITHUB_REPO}${path}`, {
       method,
       headers: {
-        Authorization: `Bearer ${this.env.GITHUB_TOKEN}`,
+        Authorization: `Bearer ${(this.env.GITHUB_TOKEN ?? '').trim()}`,
         Accept: 'application/vnd.github+json',
         'X-GitHub-Api-Version': '2022-11-28',
         'User-Agent': 'hue-assistant',

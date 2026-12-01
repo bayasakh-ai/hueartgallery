@@ -169,11 +169,15 @@ function contextText(req: PrepareRequest, ctx: PrepareContext): string {
 // ---------------------------------------------------------------- call
 
 export async function askClaude(env: Env, req: PrepareRequest, ctx: PrepareContext): Promise<ClaudeResult> {
-  if (!env.ANTHROPIC_API_KEY) throw new UserFacingError('ANTHROPIC_API_KEY is not set. See SETUP.md.', 503);
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+  const apiKey = (env.ANTHROPIC_API_KEY ?? '').trim();
+  if (!apiKey) throw new UserFacingError('ANTHROPIC_API_KEY is not set. See SETUP.md.', 503);
+  const client = new Anthropic({ apiKey });
   let message;
   try {
-    message = await client.beta.messages.create({
+    // Streamed: Claude can think for a minute or more with photos, and a
+    // connection that stays silent that long can be dropped. Streaming keeps
+    // data flowing; finalMessage() still gives the whole answer at the end.
+    message = await client.beta.messages.stream({
       model: env.CLAUDE_MODEL,
       max_tokens: 16000,
       // If the model declines, the API retries on a fallback model by itself.
@@ -193,12 +197,19 @@ export async function askClaude(env: Env, req: PrepareRequest, ctx: PrepareConte
           ],
         },
       ],
-    });
+    }).finalMessage();
   } catch (err) {
+    console.error('Claude API call failed:', err, err instanceof Error && err.cause ? `cause: ${String(err.cause)}` : '');
     if (err instanceof Anthropic.RateLimitError) throw new UserFacingError('Claude is busy right now. Try again in a minute.', 503);
     if (err instanceof Anthropic.AuthenticationError) throw new UserFacingError('The Claude API key is not valid. See SETUP.md.', 503);
     if (err instanceof Anthropic.BadRequestError) throw new UserFacingError(`Claude couldn't read this request: ${err.message}`, 400);
-    if (err instanceof Anthropic.APIError) throw new UserFacingError(`Claude API error (${err.status}). Try again.`, 502);
+    if (err instanceof Anthropic.APIConnectionError) {
+      // No answer from the API at all: say what went wrong instead of "(undefined)".
+      const cause = (err.cause instanceof Error ? err.cause.message : String(err.cause ?? '')).replace(/\.+$/, '');
+      throw new UserFacingError(`Couldn't reach Claude${cause ? `: ${cause}` : ''}. Try again.`, 502);
+    }
+    if (err instanceof Anthropic.APIError) throw new UserFacingError(`Claude API error ${err.status}: ${err.message}`, 502);
+    if (err instanceof Error) throw new UserFacingError(`Claude call failed: ${err.message}`, 502);
     throw err;
   }
   if (message.stop_reason === 'refusal') throw new UserFacingError('Claude declined this request. Try different photos or notes.', 422);
