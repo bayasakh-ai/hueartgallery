@@ -8,8 +8,12 @@
   "details": {
     "statement_mn": "Хэрэв зүүд зэрэглээ өөрөө миний оршихуй юм бол, зэрэглээн цаадах нь би болой... ",
     "statement": "Yet somewhere far behind that mirage, perhaps I myself am standing, waiting for me...",
-    "education": "Central Academy of Fine Arts in Beijing, China",
-    "education_mn": "БНХАУ-ын Бээжин хотын Дүрслэх Урлагийн Төв Академь"
+    "education": [
+      "Central Academy of Fine Arts in Beijing, China"
+    ],
+    "education_mn": [
+      "БНХАУ-ын Бээжин хотын Дүрслэх Урлагийн Төв Академь"
+    ]
   },
   "style_mn": "Хятад уламжлалт уран зураг (Гүн-би техник)"
 }

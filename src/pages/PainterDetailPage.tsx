@@ -63,12 +63,16 @@ export default function PainterDetailPage({ slug, onBack, onNavigate }: PainterD
             )}
 
             {/* Education */}
-            {painter.education && (
+            {painter.education.length > 0 && (
               <div className="mb-10 flex gap-4">
                 <GraduationCap size={20} className="text-accent shrink-0 mt-1" />
                 <div>
                   <h3 className="text-xs tracking-[0.2em] uppercase text-ink-muted mb-2 font-body">{t('education')}</h3>
-                  <p className="text-ink-soft leading-relaxed">{painter.education}</p>
+                  <ul className="space-y-1">
+                    {painter.education.map((school, i) => (
+                      <li key={i} className="text-ink-soft">{school}</li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             )}

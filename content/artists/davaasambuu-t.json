@@ -4,13 +4,19 @@
   "style": "Sculpture",
   "photo": "/images/img_1408.jpg",
   "details": {
-    "education": "School of Fine Arts of the Mongolian State University of Culture and Arts\n\nMongolian Natnal University of Education\n",
+    "education": [
+      "School of Fine Arts of the Mongolian State University of Culture and Arts",
+      "Mongolian Natnal University of Education"
+    ],
     "awards": [
       "Honored Awardee of the Union of Mongolian Artists",
       "Mongolian Cultural Leading Worker"
     ],
     "statement_mn": "",
-    "education_mn": "Соёл Урлагийн Их Сургуулийн Дүрслэх Урлагийн Дээд Сургууль\n\nБоловсролын Их Сургууль ",
+    "education_mn": [
+      "Соёл Урлагийн Их Сургуулийн Дүрслэх Урлагийн Дээд Сургууль",
+      "Боловсролын Их Сургууль"
+    ],
     "awards_mn": [
       "Монголын Урчуудын Эвлэлийн нэрэмжит шагналт ",
       "Соёлын Тэргүүний ажилтан "

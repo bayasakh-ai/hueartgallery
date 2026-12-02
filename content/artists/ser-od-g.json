@@ -4,11 +4,15 @@
   "style": "Painting",
   "photo": "/images/img_1411.jpg",
   "details": {
-    "education": "School of Fine Arts of the Mongolian State University of Culture and Arts",
+    "education": [
+      "School of Fine Arts of the Mongolian State University of Culture and Arts"
+    ],
     "awards": [
       "Member of the Union of Mongolian Artists"
     ],
-    "education_mn": "Соёл Урлагийн Их Сургуулийн Дүрслэх Урлагийн Дээд Сургууль",
+    "education_mn": [
+      "Соёл Урлагийн Их Сургуулийн Дүрслэх Урлагийн Дээд Сургууль"
+    ],
     "awards_mn": [
       "Монголын Урчуудын Эвлэлийн гишүүн "
     ]

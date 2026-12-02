@@ -8,8 +8,12 @@
       "Honored Artist of Mongolia ",
       "Honored Awardee of the Union of Mongolian Artists"
     ],
-    "education_mn": "Прага хотын Урлаг үйлдвэрийн академь",
-    "education": "Academy of Arts, Architecture and Design in Prague.",
+    "education_mn": [
+      "Прага хотын Урлаг үйлдвэрийн академь"
+    ],
+    "education": [
+      "Academy of Arts, Architecture and Design in Prague."
+    ],
     "awards_mn": [
       "Соёлын гавъяат зүтгэлтэн",
       "Монголын Урчуудын Эвлэлийн шагналт зураач "

@@ -110,7 +110,7 @@ export default function Preview({ kind, fields, images, artists, newArtist }: Pr
   }
 
   if (kind === 'artist') {
-    const awardsKey = lang === 'mn' && Array.isArray(fields.awards_mn) && fields.awards_mn.length ? 'awards_mn' : 'awards';
+    const listIn = (id: string) => ((lang === 'mn' && Array.isArray(fields[`${id}_mn`]) && (fields[`${id}_mn`] as string[]).length ? fields[`${id}_mn`] : fields[id]) as string[] | null) ?? [];
     const painter: Painter = {
       id: 'preview',
       slug: 'preview',
@@ -119,8 +119,8 @@ export default function Preview({ kind, fields, images, artists, newArtist }: Pr
       bio: pick(fields, 'bio', lang),
       statement: pick(fields, 'statement', lang),
       style: pick(fields, 'style', lang),
-      education: pick(fields, 'education', lang),
-      awards: (fields[awardsKey] as string[] | null) ?? [],
+      education: listIn('education'),
+      awards: listIn('awards'),
     };
     return (
       <div className="space-y-10">
@@ -133,7 +133,7 @@ export default function Preview({ kind, fields, images, artists, newArtist }: Pr
           {painter.style && <p className="text-xs tracking-[0.2em] uppercase text-accent mb-3 font-body">{painter.style}</p>}
           <h1 className="font-serif-display text-4xl text-ink leading-tight mb-6">{painter.name}</h1>
           {painter.bio && <Block title={t('biography')} text={painter.bio} />}
-          {painter.education && <Block title={t('education')} text={painter.education} />}
+          {painter.education.length > 0 && <Block title={t('education')} text={painter.education.join('\n')} />}
           {painter.awards.length > 0 && <Block title={t('awards')} text={painter.awards.join('\n')} />}
           {painter.statement && (
             <div className="pl-5 border-l-2 border-accent">

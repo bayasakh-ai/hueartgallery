@@ -58,7 +58,7 @@ export const FIELDS: Record<Kind, FieldDef[]> = {
     f({ id: 'style', path: 'style', mn: 'style_mn', type: 'string', label: { en: 'Style', mn: 'Хэв маяг' } }),
     f({ id: 'bio', path: 'bio', mn: 'bio_mn', type: 'text', label: { en: 'Biography', mn: 'Намтар' } }),
     f({ id: 'statement', path: 'details.statement', mn: 'statement_mn', type: 'text', label: { en: 'Artist statement', mn: 'Уран бүтээлчийн үг' } }),
-    f({ id: 'education', path: 'details.education', mn: 'education_mn', type: 'text', fact: true, label: { en: 'Education', mn: 'Боловсрол' } }),
+    f({ id: 'education', path: 'details.education', mn: 'education_mn', type: 'list', fact: true, label: { en: 'Education', mn: 'Боловсрол' }, hint: { en: 'One school per line', mn: 'Мөр бүрт нэг сургууль' } }),
     f({ id: 'awards', path: 'details.awards', mn: 'awards_mn', type: 'list', fact: true, label: { en: 'Awards', mn: 'Шагнал' }, hint: { en: 'One per line', mn: 'Мөр бүрт нэг' } }),
   ],
   event: [
