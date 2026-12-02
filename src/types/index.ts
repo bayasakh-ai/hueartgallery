@@ -9,7 +9,8 @@ export interface Painter {
   bio: string;
   statement: string;
   style: string;
-  education: string;
+  /** One entry per school. */
+  education: string[];
   awards: string[];
 }
 

@@ -45,6 +45,11 @@ function list(v: unknown): string[] {
   return Array.isArray(v) ? v.map(text).filter(Boolean) : [];
 }
 
+/** A list, or (older content) a text with one entry per line. */
+function listOrLines(v: unknown): string[] {
+  return typeof v === 'string' ? v.split(/\n+/).map((s) => s.trim()).filter(Boolean) : list(v);
+}
+
 /** Unicode-aware slug so Mongolian (Cyrillic) names still make readable URLs. */
 export function slugify(s: string): string {
   const slug = s
@@ -271,7 +276,7 @@ function build(raw: RawGallery, lang: Lang): Gallery {
         bio: text(p.bio),
         statement: text(p.statement),
         style: text(p.style),
-        education: text(p.education),
+        education: listOrLines(p.education),
         awards: list(p.awards),
       };
       painterByKey.set(text(item.id), painter);

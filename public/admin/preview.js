@@ -347,7 +347,7 @@
     var name = text(p.name);
     var style = text(p.style);
     var bio = text(p.bio);
-    var education = text(p.education);
+    var education = typeof p.education === 'string' ? p.education.split(/\n+/).map(text).filter(Boolean) : list(p.education);
     var statement = text(p.statement);
     var awards = list(p.awards);
     var photo = img(p.photo);
@@ -375,7 +375,8 @@
             style && h('p', { className: 'text-xs tracking-[0.2em] uppercase text-accent mb-4 font-body' }, style),
             h('h1', { className: 'font-serif-display text-5xl md:text-6xl text-ink leading-tight mb-8' }, name),
             bio && block(tr(lang, 'biography'), h('p', { className: 'text-ink-soft leading-relaxed whitespace-pre-line' }, bio)),
-            education && block(tr(lang, 'education'), h('p', { className: 'text-ink-soft leading-relaxed' }, education)),
+            education.length > 0 && block(tr(lang, 'education'), h('ul', { className: 'space-y-1' },
+              education.map(function (e, i) { return h('li', { key: i, className: 'text-ink-soft' }, e); }))),
             style && block(tr(lang, 'artisticStyle'), h('p', { className: 'text-ink-soft leading-relaxed' }, style)),
             awards.length > 0 && block(tr(lang, 'awards'), h('ul', { className: 'space-y-1' },
               awards.map(function (a, i) { return h('li', { key: i, className: 'text-ink-soft' }, a); }))),

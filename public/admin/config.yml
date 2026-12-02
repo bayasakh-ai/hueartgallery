@@ -141,10 +141,10 @@ collections:
         fields:
           - {label: "Artist statement (EN) / Уран бүтээлчийн үг (Англи)", name: "statement", widget: "text", required: false}
           - {label: "Artist statement (MN) / Уран бүтээлчийн үг (Монгол)", name: "statement_mn", widget: "text", required: false}
-          - {label: "Education (EN) / Боловсрол (Англи)", name: "education", widget: "text", required: false}
-          - {label: "Education (MN) / Боловсрол (Монгол)", name: "education_mn", widget: "text", required: false}
-          - {label: "Awards (EN) / Шагнал (Англи)", name: "awards", widget: "list", required: false, field: {label: "Award / Шагнал", name: "award", widget: "string"}}
-          - {label: "Awards (MN) / Шагнал (Монгол)", name: "awards_mn", widget: "list", required: false, field: {label: "Award / Шагнал", name: "award", widget: "string"}}
+          - {label: "Education (EN) / Боловсрол (Англи)", name: "education", widget: "list", required: false, collapsed: false, hint: "One school per row: “Add” for another.", field: {label: "School / Сургууль", name: "school", widget: "string"}}
+          - {label: "Education (MN) / Боловсрол (Монгол)", name: "education_mn", widget: "list", required: false, collapsed: false, field: {label: "School / Сургууль", name: "school", widget: "string"}}
+          - {label: "Awards (EN) / Шагнал (Англи)", name: "awards", widget: "list", required: false, collapsed: false, field: {label: "Award / Шагнал", name: "award", widget: "string"}}
+          - {label: "Awards (MN) / Шагнал (Монгол)", name: "awards_mn", widget: "list", required: false, collapsed: false, field: {label: "Award / Шагнал", name: "award", widget: "string"}}
 
   # -------------------------------------------------------------- Exhibitions
   - name: "exhibitions"

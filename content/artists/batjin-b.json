@@ -7,8 +7,12 @@
       "Member of the Union of Mongolian Artists",
       "Mongolian Cultural Leading Worker"
     ],
-    "education": "School of Fine Arts at the Mongolian University of Arts and Culture",
-    "education_mn": "СУИС-ийн Дүрслэх Урлагийн Дээд сургууль",
+    "education": [
+      "School of Fine Arts at the Mongolian University of Arts and Culture"
+    ],
+    "education_mn": [
+      "СУИС-ийн Дүрслэх Урлагийн Дээд сургууль"
+    ],
     "awards_mn": [
       "Монголын Урчуудын Эвлэлийн гишүүн ",
       "Соёлын Тэргүүний ажилтан "

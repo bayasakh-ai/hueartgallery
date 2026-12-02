@@ -139,6 +139,7 @@ Reading the notes:
 - Sale status is "available" unless the notes say sold ("зарагдсан") or reserved ("захиалгатай").
 - Dates are YYYY-MM-DD. A date without a year is unclear: ask.
 - Medium, frame, signature and authenticity: English in the plain field, a faithful Mongolian translation in the "_mn" field ("Oil on canvas" / "Зотон, тосон будаг").
+- An artist's education and awards are lists: one entry per school or award, in each language.
 
 Writing (not facts):
 - Title: use the title from the notes in its language and translate it faithfully for the other. If the notes give no title, propose a short, plain title from what the photo shows, and say so in a question with your proposal as an option.
