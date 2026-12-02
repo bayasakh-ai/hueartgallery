@@ -75,6 +75,30 @@
         [class*='-PreviewButtonContainer'] {
           display: none !important;
         }
+        /* The Publish / Published menus open as a popup panel under the
+           bar: the bar's sideways scrolling would otherwise clip them and
+           leave them behind the form. */
+        [class*='-ToolbarContainer'] {
+          z-index: 1000 !important;
+        }
+        [class*='-ToolbarContainer'] [class*='DropdownList'] {
+          position: fixed !important;
+          top: 72px !important;
+          left: 12px !important;
+          right: 12px !important;
+          width: auto !important;
+          min-width: 0 !important;
+          max-height: calc(100vh - 96px);
+          overflow-y: auto;
+          border-radius: 10px !important;
+          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.08) !important;
+          padding: 6px 0 !important;
+        }
+        [class*='-ToolbarContainer'] [class*='DropdownList'] [role='menuitem'] {
+          padding: 14px 18px !important;
+          font-size: 16px !important;
+          white-space: normal !important;
+        }
         /* Preview opened with the eye button: below the form, half each. */
         .SplitPane.vertical {
           flex-direction: column !important;
