@@ -233,8 +233,8 @@
 
   function paintingCard(v, lang) {
     return h('div', { className: 'group' },
-      h('div', { className: 'image-zoom aspect-[4/5] mb-4 bg-cream-dark relative' },
-        v.image && h('img', { src: v.image, alt: v.title, className: 'w-full h-full object-cover' }),
+      h('div', { className: 'image-zoom aspect-[4/5] mb-4 bg-cream-dark relative p-4' },
+        v.image && h('img', { src: v.image, alt: v.title, className: 'w-full h-full object-contain' }),
         v.status !== 'available' && h('div', { className: 'absolute top-4 right-4 bg-ink/80 text-cream text-xs tracking-[0.15em] uppercase px-3 py-1 font-body' },
           tr(lang, v.status === 'reserved' ? 'reserved' : 'sold'))
       ),
