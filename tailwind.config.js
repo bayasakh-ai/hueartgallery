@@ -18,6 +18,7 @@ export default {
         line: c('line'),
         accent: c('accent'),
         copper: c('copper'),
+        sold: c('sold'),
       },
     },
   },
