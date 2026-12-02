@@ -20,6 +20,7 @@
     --rgb-line: 232 221 210;        /* #e8ddd2 dividers */
     --rgb-accent: 138 61 18;        /* #8a3d12 deep rust: links, labels */
     --rgb-copper: 201 122 46;       /* #c97a2e copper: highlights */
+    --rgb-sold: 192 57 43;          /* #c0392b red dot: sold / reserved */
 
     --color-cream: rgb(var(--rgb-cream));
     --color-cream-dark: rgb(var(--rgb-cream-dark));
@@ -29,6 +30,7 @@
     --color-line: rgb(var(--rgb-line));
     --color-accent: rgb(var(--rgb-accent));
     --color-copper: rgb(var(--rgb-copper));
+    --color-sold: rgb(var(--rgb-sold));
 
     /* Fonts: pick any two from fonts.google.com, add them to the
        @import line at the top of this file, then change these. */

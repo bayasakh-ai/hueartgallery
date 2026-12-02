@@ -45,6 +45,19 @@ interface PaintingCardProps {
   onClick: () => void;
 }
 
+/**
+  Gallery "red dot": a full dot for sold, a half-filled one for reserved
+  (the sticker galleries put next to a work).
+*/
+export function StatusDot({ status, className = '' }: { status: 'sold' | 'reserved'; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-block rounded-full border-2 border-sold ${status === 'sold' ? 'bg-sold' : 'bg-[linear-gradient(90deg,rgb(var(--rgb-sold))_50%,transparent_50%)]'} ${className}`}
+    />
+  );
+}
+
 export function PaintingCard({ painting, painterName, onClick }: PaintingCardProps) {
   const { ref, visible } = useReveal<HTMLDivElement>();
   const { t } = useLanguage();
@@ -62,19 +75,28 @@ export function PaintingCard({ painting, painterName, onClick }: PaintingCardPro
           className="w-full h-full object-contain"
           loading="lazy"
         />
+        {/* In the frame's margin, never on the painting. */}
         {painting.status !== 'available' && (
-          <div className="absolute top-4 right-4 bg-ink/80 text-cream text-xs tracking-[0.15em] uppercase px-3 py-1 font-body">
-            {t(painting.status === 'reserved' ? 'reserved' : 'sold')}
-          </div>
+          <StatusDot status={painting.status} className="absolute top-[3px] right-[3px] w-2.5 h-2.5" />
         )}
       </div>
       <h3 className="font-serif-display text-xl text-ink group-hover:text-accent transition-colors duration-300">
         {painting.title}
       </h3>
       {painterName && <p className="text-sm text-ink-muted mt-0.5">{painterName}</p>}
-      <div className="flex items-baseline justify-between mt-2">
-        <p className="text-xs text-ink-soft">{[painting.year, painting.medium].filter(Boolean).join(' · ')}</p>
-        <p className="text-sm text-ink font-body font-medium">{priceLabel(painting, t('priceOnRequest'))}</p>
+      <div className="flex items-baseline justify-between gap-3 mt-2">
+        {/* Shortened with "…" if needed, so the price or status stays on this line. */}
+        <p className="text-xs text-ink-soft min-w-0 truncate" title={[painting.year, painting.medium].filter(Boolean).join(' · ')}>
+          {[painting.year, painting.medium].filter(Boolean).join(' · ')}
+        </p>
+        {painting.status === 'available' ? (
+          <p className="shrink-0 whitespace-nowrap text-sm text-ink font-body font-medium">{priceLabel(painting, t('priceOnRequest'))}</p>
+        ) : (
+          <p className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-xs tracking-[0.12em] uppercase text-ink-muted font-body">
+            <StatusDot status={painting.status} className="w-[7px] h-[7px] border" />
+            {t(painting.status === 'reserved' ? 'reserved' : 'sold')}
+          </p>
+        )}
       </div>
     </div>
   );

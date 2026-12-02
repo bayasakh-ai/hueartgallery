@@ -231,18 +231,31 @@
     };
   }
 
+  // Gallery "red dot": full for sold, half-filled for reserved.
+  function statusDot(status, className) {
+    return h('span', {
+      'aria-hidden': 'true',
+      className: 'inline-block rounded-full border-2 border-sold ' +
+        (status === 'sold' ? 'bg-sold' : 'bg-[linear-gradient(90deg,rgb(var(--rgb-sold))_50%,transparent_50%)]') + ' ' + className,
+    });
+  }
+
   function paintingCard(v, lang) {
+    var info = [v.year, v.medium].filter(Boolean).join(' · ');
     return h('div', { className: 'group' },
       h('div', { className: 'image-zoom aspect-[4/5] mb-4 bg-cream-dark relative p-4' },
         v.image && h('img', { src: v.image, alt: v.title, className: 'w-full h-full object-contain' }),
-        v.status !== 'available' && h('div', { className: 'absolute top-4 right-4 bg-ink/80 text-cream text-xs tracking-[0.15em] uppercase px-3 py-1 font-body' },
-          tr(lang, v.status === 'reserved' ? 'reserved' : 'sold'))
+        v.status !== 'available' && statusDot(v.status, 'absolute top-[3px] right-[3px] w-2.5 h-2.5')
       ),
       h('h3', { className: 'font-serif-display text-xl text-ink group-hover:text-accent transition-colors duration-300' }, v.title),
       v.painterName && h('p', { className: 'text-sm text-ink-muted mt-0.5' }, v.painterName),
-      h('div', { className: 'flex items-baseline justify-between mt-2' },
-        h('p', { className: 'text-xs text-ink-soft' }, [v.year, v.medium].filter(Boolean).join(' · ')),
-        h('p', { className: 'text-sm text-ink font-body font-medium' }, v.priceLabel)
+      h('div', { className: 'flex items-baseline justify-between gap-3 mt-2' },
+        h('p', { className: 'text-xs text-ink-soft min-w-0 truncate', title: info }, info),
+        v.status === 'available'
+          ? h('p', { className: 'shrink-0 whitespace-nowrap text-sm text-ink font-body font-medium' }, v.priceLabel)
+          : h('p', { className: 'shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-xs tracking-[0.12em] uppercase text-ink-muted font-body' },
+              statusDot(v.status, 'w-[7px] h-[7px] border'),
+              tr(lang, v.status === 'reserved' ? 'reserved' : 'sold'))
       )
     );
   }
