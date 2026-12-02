@@ -1,12 +1,20 @@
 {
   "name": "Davaasambuu.T",
-  "bio": "Davaasambuu is a talented sculptor who has created a distinctive and innovative presence in the field of contemporary Mongolian sculpture. He graduated from the Mongolian University of Arts and Culture in 2009, and from the Mongolian National University of Education in 2012, and is currently pursuing a doctoral degree in Art Studies.\nSince 2010, he has been working as a sculpture lecturer, making significant contributions to guiding the younger generation. His works have been successfully showcased at international exhibitions in Germany, China, South Korea, Taiwan, Bangladesh, the United Kingdom, and other countries, with several pieces now preserved in national museums and state collections.",
+  "bio": "Davaasambuu is a talented sculptor who has created a distinctive and innovative presence in the field of contemporary Mongolian sculpture. He graduated from the Mongolian University of Arts and Culture in 2009, and from the Mongolian National University of Education in 2012, and is currently pursuing a doctoral degree in Art Studies.\n\nSince 2010, he has been working as a sculpture lecturer, making significant contributions to guiding the younger generation. His works have been successfully showcased at international exhibitions in Germany, China, South Korea, Taiwan, Bangladesh, the United Kingdom, and other countries, with several pieces now preserved in national museums and state collections.",
   "style": "Sculpture",
   "photo": "/images/img_1408.jpg",
   "details": {
-    "education": "Mongolian University of Arts and Culture",
+    "education": "School of Fine Arts of the Mongolian State University of Culture and Arts\n\nMongolian Natnal University of Education\n",
     "awards": [
       "Honored Awardee of the Union of Mongolian Artists"
+    ],
+    "statement_mn": "",
+    "education_mn": "Соёл Урлагийн Их Сургуулийн Дүрслэх Урлагийн Дээд Сургууль\n\nБоловсролын Их Сургууль ",
+    "awards_mn": [
+      "Монголын Урчуудын Эвлэлийн нэрэмжит шагналт "
     ]
-  }
+  },
+  "name_mn": "Т.Даваасамбуу",
+  "style_mn": "Уран барималч ",
+  "bio_mn": "Даваасамбуу нь Монголын орчин үеийн уран баримлын салбарт бүтээлч, өвөрмөц орон зайг бий болгож буй чадварлаг уран бүтээлч юм. Тэрээр 2009 онд Монгол улсын Дүрслэх Урлагийн Дээд Сургуулийг, 2012 онд Боловсролын Их Сургуулийг төгссөн бөгөөд урлаг судлалын чиглэлээр докторын зэрэгт суралцаж байна. \n\n2010 оноос хойш уран баримлын багшаар ажиллаж, залуу үеийг хөгжүүлэх их үйлсэд хувь нэмрээ оруулсаар иржээ. Түүний уран бүтээлүүд ХБНГУ, БНХАУ, Солонгос, Тайвань, Бангладеш, Их Британи зэрэг улсуудад зохион байгуулагдсан олон улсын үзэсгэлэнд амжилттай оролцсон бөгөөд хэд хэдэн бүтээл нь музей, улсын сан хөмрөгт хадгалагдаж байна."
 }
