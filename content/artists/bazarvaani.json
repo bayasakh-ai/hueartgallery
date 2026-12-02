@@ -1,13 +1,22 @@
 {
   "name": "Bazarvaani.S",
   "style": "Painting",
-  "bio": "Bazarvaan was born in 1982 in Uliastai, Zavkhan province. From 1999 to 2002, he studied at the Rajiv Gandhi School of Art and Handcrafts, and later at the School of Fine Arts, Mongolian State University of Arts and Culture from 2003 to 2008.",
+  "bio": "Bazarvaan was born in 1982 in Uliastai, Zavkhan province. From 1999 to 2002, he studied at the Rajiv Gandhi School of Art and Handcrafts, and later at the School of Fine Arts, Mongolian State University of Arts and Culture from 2003 to 2008.\n\nBazarvaan regularly participates in both national and international exhibitions. His works have been showcased in Golden Brush, Spring, Grand Art, Nude Art, as well as in exhibitions such as Mongolia on Horseback, Etugen Tenger, and Best Work of the Year. He fascinated with horses since childhood, his paintings are related in neo-realism, often infused with elements of impressionism. \n\nHis art transports viewers into a world of horses — at times serene and still, at times powerful and galloping with unbridled energy.",
   "photo": "/images/img_1404.jpg",
   "details": {
-    "statement": "Bazarvaan regularly participates in both national and international exhibitions. His works have been showcased in Golden Brush, Spring, Grand Art, Nude Art, as well as in exhibitions such as Mongolia on Horseback, Etugen Tenger, and Best Work of the Year. He fascinated with horses since childhood, his paintings are related in neo-realism, often infused with elements of impressionism.\nHis art transports viewers into a world of horses — at times serene and still, at times powerful and galloping with unbridled energy.",
+    "statement": "",
     "awards": [
       "Mongolian Cultural Leading Worker",
       "Member of the Union of Mongolian Artists"
+    ],
+    "education_mn": "Ражив Ганди- Урлаг, Гар Урлалын Сургууль\nСУИС-ийн Дүрслэх Урлагийн Дээд Сургууль",
+    "education": "Rajiv Gandhi School of Art and Handcrafts\nSchool of Fine Arts, Mongolian State University of Arts and Culture",
+    "awards_mn": [
+      "Монголын Урчуудын Эвлэлийн гишүүн",
+      "Соёлын Тэргүүний ажилтан"
     ]
-  }
+  },
+  "bio_mn": "Базарваань нь 1982 онд Завхан аймгийн Улиастайд төрсөн. Тэрээр 1999-2002 онд \"Ражив Ганди- Урлаг, Гар Урлалын Сургууль\", 2003-2008 онд СУИС-ийн Дүрслэх Урлагийн Дээд Сургуульд суралцан төгссөн юм. \n\nБазарваань нь үндэсний болон олон улсын үзэсгэлэнд тогтмол оролцдог бөгөөд \"Golden Brush\", \"Spring\", \"Grand Art\", \"Nude Art\" зэрэг үзэсгэлэнгүүдээс гадна \"Mongolia on Horseback\", \"Etugen Tenger\", \"Best Work of the Year\" зэрэг нэр хүндтэй үзэсгэлэнгүүдэд уран бүтээл нь олны хүртээл болж байв. Бага насны моринд дуртай байсан түүний бүтээлүүд нь нео-реализмд хамаарах бөгөөд заримдаа импрессионизмын нөлөө илэрхийлдэг. Бүтээл нь үзэгчийг амьдрал мэт, зармдаа тайван зогсож буй, заримдаа эрч хүчтэй давхиж буй морьдын ертөнцөд татан оруулдаг. ",
+  "name_mn": "С.Базарваань",
+  "style_mn": "Уран зураг "
 }
