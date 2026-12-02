@@ -54,11 +54,12 @@ export function PaintingCard({ painting, painterName, onClick }: PaintingCardPro
       className={`reveal ${visible ? 'is-visible' : ''} group cursor-pointer`}
       onClick={onClick}
     >
-      <div className="image-zoom aspect-[4/5] mb-4 bg-cream-dark relative">
+      {/* Same frame for every card, but the whole painting is shown inside it (never cropped). */}
+      <div className="image-zoom aspect-[4/5] mb-4 bg-cream-dark relative p-4">
         <img
           src={painting.image_url}
           alt={painting.title}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain"
           loading="lazy"
         />
         {painting.status !== 'available' && (
