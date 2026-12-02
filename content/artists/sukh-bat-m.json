@@ -1,8 +1,19 @@
 {
-  "name": "Sukh-Bat.M",
-  "bio": "Sh.Sukhbat is a contemporary Mongolian artist. He graduated from the School of Fine Arts at the Mongolian University of Arts and Culture and earned his Master’s degree in 2014. Since 2017, he has been working as an independent artist.\nHis works explore the vast sense of the steppe, historical memory, and inner moments of emotion through a contemporary visual language. He has participated in many national and international exhibitions and held his solo exhibition “Moment” in 2019.",
+  "name": "Sukh-Bat.Sh",
+  "bio": "Sukhbat.Sh is a contemporary Mongolian artist. He graduated from the School of Fine Arts at the Mongolian University of Arts and Culture and earned his Master’s degree in 2014. Since 2017, he has been working as an independent artist.\nHis works explore the vast sense of the steppe, historical memory, and inner moments of emotion through a contemporary visual language. He has participated in many national and international exhibitions and held his solo exhibition “Moment” in 2019.",
   "style": "Painting",
   "details": {
-    "education": "School of Fine Arts at the Mongolian University of Arts and Culture"
-  }
+    "education": "School of Fine Arts at the Mongolian University of Arts and Culture",
+    "awards": [
+      "Member of the Union of Mongolian Artists"
+    ],
+    "awards_mn": [
+      "Монголын Урчуулын Эвлэлийн гишүүн"
+    ],
+    "education_mn": "СУИС-ийн Дүрслэх Урлагийн Дээд сургууль "
+  },
+  "style_mn": "Уран зураг ",
+  "name_mn": "Ш.Сүхбат",
+  "bio_mn": "Уран бүтээлч Сүхбат нь 1989 онд Сүхбаатар аймгийн Баруун-Урт хотод төрсөн, орчин үеийн урсгалаар бүтээлээ туурвидаг уран бүтээлч юм. Тэрээр СУИС-ийн Дүрслэх Урлагийн Дээд Сургуулийг төгсөж, 2014 онд магистрын зэрэг хамгаалсан бөгөөд 2017 оноос чөлөөт уран бүтээлчээр ажиллаж байна.\n\nТүүний бүтээлүүд тал нутгийн орон зайн мэдрэмж, түүхэн дурсамж, дотоод сэтгэлийн агшныг орчин үеийн уран зургийн хэллэгээр илэрхийлдгээрээ онцлогтой. Тэрээр энэхүү үзэсгэлэнгээрээ Сүхбаатар аймгийн байгаль, нутгийн чулуу, өвс, хурдан морь зэрэг онцлогийг тодотгон харуулсан билээ. Уран бүтээлч нь дотоод, гадаадын олон арван хамтарсан үзэсгэлэнд оролцож, 2019 онд “Агшин” нэртэй бие даасан үзэсгэлэнгээ толилуулсан юм.",
+  "photo": "/images/img_2014.jpg"
 }
