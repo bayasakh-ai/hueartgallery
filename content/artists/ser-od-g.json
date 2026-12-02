@@ -1,12 +1,19 @@
 {
   "name": "Ser-Od.G",
-  "bio": "Artist Ser-Od was born in 1993 in Zavkhan Province, Mongolia. He is a representative of the younger generation of artists actively contributing to the field of contemporary Mongolian fine art. From 2011 to 2015, he studied painting at the School of Fine Arts of the Mongolian State University of Culture and Arts. Since 2015, he has been working as an exhibition organizer at the Union of Mongolian Artists while pursuing his own artistic practice, regularly participating in many national and international exhibitions.\nHis works are characterized by a strong conceptual approach that interweaves Mongolian nomadic life, equestrian culture, nature, and cosmic symbolism.",
+  "bio": "Artist Ser-Od was born in 1993 in Zavkhan Province, Mongolia. He is a representative of the younger generation of artists actively contributing to the field of contemporary Mongolian fine art. From 2011 to 2015, he studied painting at the School of Fine Arts of the Mongolian State University of Culture and Arts. Since 2015, he has been working as an exhibition organizer at the Union of Mongolian Artists while pursuing his own artistic practice, regularly participating in many national and international exhibitions.\n\nHis works are characterized by a strong conceptual approach that interweaves Mongolian nomadic life, equestrian culture, nature, and cosmic symbolism.",
   "style": "Painting",
   "photo": "/images/img_1411.jpg",
   "details": {
     "education": "School of Fine Arts of the Mongolian State University of Culture and Arts",
     "awards": [
       "Member of the Union of Mongolian Artists"
+    ],
+    "education_mn": "Соёл Урлагийн Их Сургуулийн Дүрслэх Урлагийн Дээд Сургууль",
+    "awards_mn": [
+      "Монголын Урчуудын Эвлэлийн гишүүн "
     ]
-  }
+  },
+  "name_mn": "Г.Сэр-Од",
+  "style_mn": "Уран зураг ",
+  "bio_mn": "Зураач Сэр-Од нь 1993 онд Завхан аймгийн Отгон суманд төрсөн юм. Монголын  дүрслэх урлагийн салбарт идэвхитэй уран бүтээлээ туурвиж байгаа залуу үеийн төлөөлөл болсон уран бүтээлч билээ. Тэрээр 2011–2015 онд Соёл Урлагийн Их Сургуулийн Дүрслэх Урлагийн Дээд Сургуульд уран зургийн мэргэжлээр төгсөж 2015 оноос хойш Монголын Урчуудын Эвлэлд үзэсгэлэн зохион байгуулагчаар ажиллахын зэрэгцээ уран бүтээлээ туурвиж, дотоод болон олон улсын чанартай олон үзэсгэлэнд тогтмол оролцож ирсэн юм.\n\nТүүний уран бүтээлүүдэд Монгол ахуй, морьт соёл, байгаль, сансар огторгуйн бэлгэдэлтэй уялдуулан илэрхийлэх сэтгэлгээг давамгайлдаг."
 }
