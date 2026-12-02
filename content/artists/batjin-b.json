@@ -1,10 +1,22 @@
 {
   "name": "Batjin.B",
-  "style": "Painting",
+  "style": "Contemporary painting",
   "photo": "/images/img_1409.jpg",
   "details": {
     "awards": [
-      "Member of Union of Mongolian Artists"
+      "Member of Union of Mongolian Artists",
+      "Member of the Union of Mongolian Artists",
+      "Mongolian Cultural Leading Worker"
+    ],
+    "education": "School of Fine Arts at the Mongolian University of Arts and Culture",
+    "education_mn": "СУИС-ийн Дүрслэх Урлагийн Дээд сургууль",
+    "awards_mn": [
+      "Монголын Урчуудын Эвлэлийн гишүүн ",
+      "Соёлын Тэргүүний ажилтан "
     ]
-  }
+  },
+  "name_mn": "Б.Батжин",
+  "style_mn": "Абстракт чиглэлийн уран зураг ",
+  "bio": "Artist Batjin works in the field of contemporary abstract art, creating a distinctive artistic world through the free expression of color, form, and inner emotions. He has actively participated in national and international exhibitions, presenting his works to audiences around the world.\n\n“HUES OF TIME” exhibition features more than 40 abstract paintings that express the artist’s memories, emotions, the passage of time, and the colors of life through his paintings.",
+  "bio_mn": "Батжин нь орчин үеийн абстракт урлагийн чиглэлээр бүтээлээ туурвидаг бөгөөд өнгө, хэлбэр, дотоод мэдрэмжийн чөлөөт илэрхийллээр өөрийн өвөрмөц уран бүтээлийн ертөнцийг бүрдүүлж ирсэн уран бүтээлч юм. Тэрээр дотоодын болон олон улсын үзэсгэлэнгүүдэд амжилттай оролцож, уран бүтээлээ үзэгч олонд хүргэсээр иржээ. \n\n“ЦАГ ХУГАЦААНЫ ӨНГӨ” үзэсгэлэн нь зураачийн дурсамж, мэдрэмж, цаг хугацаа болон амьдралын өнгө төрхийг абстракт дүрслэлээр илэрхийлсэн 40 гаруй бүтээлээр дэлгэгдэх юм."
 }
