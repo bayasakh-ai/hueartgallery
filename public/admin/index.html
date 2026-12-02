@@ -26,6 +26,24 @@
         The selectors use the readable part of Decap's class names
         (e.g. "css-1a2b3c-EditorContainer"), checked with Decap 3.17.3.
       */
+      /*
+        The Publish / Published menus in the top bar look like a popup panel
+        on every screen: rounded, a clear shadow, large choices. (Phones also
+        place it full width under the bar, below.)
+      */
+      [class*='-ToolbarContainer'] [class*='DropdownList'] {
+        min-width: 280px !important;
+        border-radius: 10px !important;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.08) !important;
+        padding: 6px 0 !important;
+        margin-top: 6px !important;
+      }
+      [class*='-ToolbarContainer'] [class*='DropdownList'] [role='menuitem'] {
+        padding: 14px 18px !important;
+        font-size: 16px !important;
+        white-space: normal !important;
+      }
+
       @media (max-width: 799px) {
         [class*='-EditorContainer'],
         [class*='-ToolbarContainer'] {
@@ -75,9 +93,9 @@
         [class*='-PreviewButtonContainer'] {
           display: none !important;
         }
-        /* The Publish / Published menus open as a popup panel under the
-           bar: the bar's sideways scrolling would otherwise clip them and
-           leave them behind the form. */
+        /* The Publish / Published popup (look: below, for every screen) sits
+           fixed under the bar, the width of the screen: the bar's sideways
+           scrolling would otherwise clip it and leave it behind the form. */
         [class*='-ToolbarContainer'] {
           z-index: 1000 !important;
         }
@@ -90,14 +108,6 @@
           min-width: 0 !important;
           max-height: calc(100vh - 96px);
           overflow-y: auto;
-          border-radius: 10px !important;
-          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.08) !important;
-          padding: 6px 0 !important;
-        }
-        [class*='-ToolbarContainer'] [class*='DropdownList'] [role='menuitem'] {
-          padding: 14px 18px !important;
-          font-size: 16px !important;
-          white-space: normal !important;
         }
         /* Preview opened with the eye button: below the form, half each. */
         .SplitPane.vertical {
