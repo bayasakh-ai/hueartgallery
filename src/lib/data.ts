@@ -410,6 +410,16 @@ export function sortEvents(events: GalleryEvent[]): GalleryEvent[] {
   return [...live, ...past];
 }
 
+/**
+  The works of an exhibition: the paintings linked to it in the CMS
+  ("Paintings on show"), or, if none are linked, all paintings by its artists.
+*/
+export function exhibitionWorks(event: GalleryEvent, paintings: Painting[]): Painting[] {
+  if (event.paintings.length) return event.paintings;
+  const artists = new Set(event.painters.map((p) => p.id));
+  return paintings.filter((p) => artists.has(p.painter_id));
+}
+
 /** The exhibition to highlight on the home page. */
 export function featuredEvent(events: GalleryEvent[]): GalleryEvent | null {
   return sortEvents(events)[0] ?? null;

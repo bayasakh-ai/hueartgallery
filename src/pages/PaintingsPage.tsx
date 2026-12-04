@@ -6,15 +6,23 @@ import LoadingScreen from '@/components/LoadingScreen';
 import ErrorState from '@/components/ErrorState';
 import { SlidersHorizontal, X } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
+import { exhibitionWorks } from '@/lib/data';
 
 interface PaintingsPageProps {
+  /** Show only this exhibition's works (slug), e.g. from the home page header. */
+  exhibition?: string;
   onNavigate: (page: 'painting-detail', slug: string) => void;
+  onShowAll: () => void;
 }
 
-export default function PaintingsPage({ onNavigate }: PaintingsPageProps) {
+export default function PaintingsPage({ exhibition, onNavigate, onShowAll }: PaintingsPageProps) {
   const { gallery, loading, error } = useGallery();
-  const { t } = useLanguage();
-  const paintings = useMemo(() => gallery?.paintings ?? [], [gallery]);
+  const { t, lang } = useLanguage();
+  const event = useMemo(() => gallery?.events.find((e) => e.slug === exhibition) ?? null, [gallery, exhibition]);
+  const paintings = useMemo(
+    () => (event ? exhibitionWorks(event, gallery?.paintings ?? []) : gallery?.paintings ?? []),
+    [gallery, event],
+  );
   const painters = useMemo(
     () => [...(gallery?.painters ?? [])].sort((a, b) => a.name.localeCompare(b.name)),
     [gallery]
@@ -75,6 +83,19 @@ export default function PaintingsPage({ onNavigate }: PaintingsPageProps) {
       />
 
       <div className="px-6 md:px-10 lg:px-16 max-w-[1400px] mx-auto pb-24">
+        {/* Showing one exhibition's works */}
+        {event && (
+          <div className="mb-8 px-5 py-4 bg-cream-dark/60 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <p className="text-sm text-ink-soft">
+              <span className="block text-xs tracking-[0.15em] uppercase text-accent font-body mb-1">{t('worksFromExhibition')}</span>
+              <span className="font-serif-display text-xl text-ink">{event.title}</span>
+            </p>
+            <button onClick={onShowAll} className="text-sm text-ink-soft hover:text-ink link-underline" lang={lang}>
+              {t('showAllPaintings')}
+            </button>
+          </div>
+        )}
+
         {/* Filter bar */}
         <div className="flex items-center justify-between mb-8 pb-6 border-b border-line">
           <div className="flex items-center gap-4">
