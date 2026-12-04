@@ -7,11 +7,16 @@
     "medium": "Ink, acrylic and print on paper and glass",
     "frame": "framed",
     "signature": "Signed by artist",
-    "authenticity": "Certificate of Authenticity included"
+    "authenticity": "Certificate of Authenticity included",
+    "medium_mn": "Бэх, акрилик будаг цаас ба шилэн дээр хэвлэл ",
+    "frame_mn": "Жаазтай",
+    "signature_mn": "Гарын үсэг ",
+    "authenticity_mn": "Сертификат олгоно"
   },
   "size": {
     "year": 2023,
     "width_cm": 60,
     "height_cm": 80
-  }
+  },
+  "title_mn": "Адууны өвөг"
 }
