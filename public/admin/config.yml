@@ -31,11 +31,10 @@ site_url: https://hueartgallery.bayasakhenkhtsetseg.workers.dev
 media_folder: "public/images"
 public_folder: "/images"
 
-# Cloudflare can't publish any file over 25 MB, and one such file stops the
-# whole site from updating. The admin refuses uploads over 20 MB.
-# Videos: short MP4s; photos: the site doesn't need camera originals.
-media_library:
-  max_file_size: 20000000
+# Uploads: Cloudflare can't publish a file over 25 MB. The build leaves such
+# a file out (vite.config.ts) so the rest of the site still updates.
+# (A "media_library: max_file_size" limit here needs a media library add-on:
+# with Decap's own library it stops the admin from loading.)
 
 # The right half of the editor shows a live preview of the page (see
 # preview.js); the eye button above the form hides or shows it.
