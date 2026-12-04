@@ -8,11 +8,16 @@
     "medium": "Ink, acrylic and print on paper and glass",
     "frame": "FRAMED",
     "signature": "Signed by artist",
-    "authenticity": "Certificate of Authenticity included"
+    "authenticity": "Certificate of Authenticity included",
+    "medium_mn": "Бэх, акрилик будаг болон цаас ба шилэн дээр хэвлэл",
+    "frame_mn": "Жаазалсан",
+    "signature_mn": "Зураачийн гарын үсэгтэй",
+    "authenticity_mn": "Сертификат олгоно "
   },
   "size": {
     "year": 2021,
     "width_cm": 60,
     "height_cm": 80
-  }
+  },
+  "title_mn": "Хоёр оршихуйн хооронд"
 }
