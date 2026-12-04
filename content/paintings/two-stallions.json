@@ -1,5 +1,5 @@
 {
-  "price": 0,
+  "price": "",
   "painter": "gan-erdene",
   "status": "sold",
   "title": "Two Stallions",
@@ -8,11 +8,15 @@
     "medium": "Silkscreen on paper",
     "frame": "FRAMED",
     "signature": "Signed by artist",
-    "authenticity": "Certificate of Authenticity included"
+    "authenticity": "Certificate of Authenticity included",
+    "medium_mn": "Торгон хэвлэл цаасан дээр",
+    "signature_mn": "Зураачийн гарын үсэгтэй",
+    "authenticity_mn": "Бүтээлийн сертификат олгоно"
   },
   "size": {
     "year": 2025,
     "width_cm": 60,
     "height_cm": 80
-  }
+  },
+  "title_mn": "\"Эр хоёр загал\""
 }
