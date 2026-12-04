@@ -1,0 +1,20 @@
+{
+  "status": "available",
+  "image": "/images/img_1801.heic",
+  "title": "\"ALTAN OVOO\"",
+  "title_mn": "\"АЛТАН ОВОО\"",
+  "painter": "budbayar-b-1",
+  "size": {
+    "year": 2026,
+    "width_cm": 110,
+    "height_cm": 85
+  },
+  "details": {
+    "medium": "Oil on canvas",
+    "medium_mn": "Зотон, тос",
+    "signature": "Yes",
+    "signature_mn": "Тийм",
+    "authenticity": "Yes",
+    "authenticity_mn": "Тийм "
+  }
+}
