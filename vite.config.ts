@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 
 /*
@@ -45,6 +45,35 @@ function buildData(name: string): string | null {
   stylesheet. Vite gives the built CSS a changing name, so a copy is also
   saved at /admin/site.css (and served there in dev).
 */
+/*
+  Cloudflare refuses to publish when any one file is over 25 MiB, which
+  would stop every later change from going live. Such a file (e.g. a camera
+  video uploaded in the admin) is left out of the build instead, with a
+  warning in the build log; the admin also refuses uploads over 20 MB.
+*/
+const MAX_ASSET_BYTES = 25 * 1024 * 1024;
+
+function skipOversizeFiles(): Plugin {
+  return {
+    name: 'skip-oversize-files',
+    apply: 'build',
+    closeBundle() {
+      const out = fileURLToPath(new URL('./dist', import.meta.url));
+      const walk = (dir: string): string[] =>
+        readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
+      for (const file of existsSync(out) ? walk(out) : []) {
+        const size = statSync(file).size;
+        if (size < MAX_ASSET_BYTES) continue;
+        unlinkSync(file);
+        this.warn(
+          `${file.slice(out.length + 1)} is ${(size / 1048576).toFixed(1)} MB, over Cloudflare's 25 MB limit: ` +
+            'left out of the site. Replace it with a smaller file in the admin.',
+        );
+      }
+    },
+  };
+}
+
 function previewStyles(): Plugin {
   return {
     name: 'preview-styles',
@@ -93,7 +122,7 @@ function contentData(): Plugin {
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), contentData(), previewStyles()],
+  plugins: [react(), contentData(), previewStyles(), skipOversizeFiles()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
