@@ -22,8 +22,16 @@ export interface ArtistRef {
   name_mn: string;
 }
 
+export interface ExhibitionRef {
+  id: string;
+  title: string;
+  title_mn: string;
+  start_date: string;
+}
+
 export interface PrepareContext {
   artists: ArtistRef[];
+  exhibitions: ExhibitionRef[];
   /** Current values of the item being edited (field ids), or null for a new item. */
   current: Fields | null;
 }
@@ -63,6 +71,7 @@ function fieldSchema(d: FieldDef): object {
     case 'status':
       return { type: 'string', enum: ['available', 'reserved', 'sold'] };
     case 'artists':
+    case 'exhibitions':
     case 'list':
       return { type: 'array', items: { type: 'string' } };
     default:
@@ -149,6 +158,7 @@ Writing (not facts):
 
 The artist (paintings): pick the artist from the list of existing artists you're given, by "id", when the notes clearly name one of them (spellings vary: "Батжин", "Batjin.B", "Б.Батжин" are the same person). Set artist.decision to "existing" with that id; "new" when the notes clearly name someone who isn't on the list (put the name as written in name_in_notes); "unclear" when it could be more than one person or you aren't sure; "not_mentioned" when there's no artist in the notes. Don't ask about the artist yourself, the program does. Put the same id in fields.painter only for "existing", otherwise "".
 For an exhibition, fields.painters lists the ids of existing artists the notes name; names you can't match go in a question.
+For a painting, fields.exhibitions lists the ids of existing exhibitions the notes say it is shown in (they may name it by title or part of it, e.g. "Хайрхан үзэсгэлэн"); quote those words in evidence. Otherwise []: never guess an exhibition from dates or the artist.
 
 Questions: if something needed is missing or unclear, set status to "needs_info" and ask, at most 4 short questions, each in English and Mongolian, with options when there are obvious choices. Don't ask about optional facts the notes simply don't mention (leave them empty). Required: a painting's title and artist; an exhibition's title and start date; an artist's name. Previous questions and their answers are included; don't ask the same thing again. When nothing is missing, status is "ready" and questions is empty.
 
@@ -162,6 +172,9 @@ function contextText(req: PrepareRequest, ctx: PrepareContext): string {
   parts.push(req.mode === 'edit' ? `Task: edit ${what} that is already on the website.` : `Task: add ${what}.`);
   parts.push(`Photos attached: ${req.photos.length}.`);
   parts.push(`Existing artists (id, English name, Mongolian name):\n${ctx.artists.map((a) => `- ${a.id} | ${a.name} | ${a.name_mn}`).join('\n') || '(none)'}`);
+  if (req.kind === 'painting') {
+    parts.push(`Existing exhibitions (id, English title, Mongolian title, start date):\n${ctx.exhibitions.map((x) => `- ${x.id} | ${x.title} | ${x.title_mn} | ${x.start_date}`).join('\n') || '(none)'}`);
+  }
   if (ctx.current) parts.push(`Current values of the item:\n${JSON.stringify(ctx.current, null, 1)}`);
   parts.push(`<staff_notes>\n${req.notes}\n</staff_notes>`);
   if (req.answers.length) {
@@ -367,6 +380,10 @@ export function checkResult(req: PrepareRequest, ctx: PrepareContext, r: ClaudeR
   }
   if (kind === 'event') {
     fields.painters = ((fields.painters as string[] | null) ?? []).filter((id) => known.has(id));
+  }
+  if (kind === 'painting') {
+    const shows = new Set(ctx.exhibitions.map((x) => x.id));
+    fields.exhibitions = ((fields.exhibitions as string[] | null) ?? []).filter((id) => shows.has(id));
   }
 
   // ---- required fields

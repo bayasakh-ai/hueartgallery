@@ -83,6 +83,16 @@ collections:
         display_fields: ["name"]
         required: false
         hint: "Add the artist under Artists first, then pick them here."
+      - label: "Exhibitions / Үзэсгэлэн"
+        name: "exhibitions"
+        widget: "relation"
+        collection: "exhibitions"
+        search_fields: ["title"]
+        value_field: "{{slug}}"
+        display_fields: ["title"]
+        multiple: true
+        required: false
+        hint: "Optional: the exhibition(s) this painting is shown in. Its “View Collection” and exhibition page then list it."
       - label: "Status / Төлөв"
         name: "status"
         widget: "select"

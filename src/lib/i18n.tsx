@@ -58,6 +58,8 @@ const strings = {
   exhibitionDetails: { en: 'Exhibition Details', mn: 'Дэлгэрэнгүй' },
   viewCollection: { en: 'View Collection', mn: 'Цуглуулга үзэх' },
   exploreArtists: { en: 'Explore Artists', mn: 'Уран бүтээлчидтэй танилцах' },
+  worksFromExhibition: { en: 'Works from the exhibition', mn: 'Үзэсгэлэнгийн бүтээлүүд' },
+  showAllPaintings: { en: 'Show all paintings', mn: 'Бүх уран зургийг харах' },
   welcomeTo: { en: 'Welcome to {name}', mn: '{name}-д тавтай морил' },
   artistsEyebrow: { en: 'Artists', mn: 'Уран бүтээлчид' },
   featuredArtists: { en: 'Featured Artists', mn: 'Онцлох уран бүтээлчид' },

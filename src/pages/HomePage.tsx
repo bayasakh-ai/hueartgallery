@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { useGallery } from '@/hooks/useGallery';
-import { featuredEvent, paragraphs, timingKey } from '@/lib/data';
+import { exhibitionWorks, featuredEvent, paragraphs, timingKey } from '@/lib/data';
 import { useLanguage } from '@/lib/i18n';
 import { SectionTitle, Button } from '@/components/UI';
 import { PainterCard, PaintingCard } from '@/components/Cards';
@@ -10,7 +10,12 @@ import LoadingScreen from '@/components/LoadingScreen';
 import ErrorState from '@/components/ErrorState';
 
 interface HomePageProps {
-  onNavigate: (page: 'home' | 'events' | 'painters' | 'paintings' | 'about' | 'event-detail' | 'painter-detail' | 'painting-detail', slug?: string) => void;
+  onNavigate: (
+    page: 'home' | 'events' | 'painters' | 'paintings' | 'about' | 'event-detail' | 'painter-detail' | 'painting-detail',
+    slug?: string,
+    inquire?: string,
+    exhibition?: string,
+  ) => void;
 }
 
 export default function HomePage({ onNavigate }: HomePageProps) {
@@ -28,6 +33,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
   // only without them does the hero show the current exhibition.
   const useHeader = header.images.length > 0 || !!header.video;
   const currentEvent = useHeader ? null : featuredEvent(events);
+  const eventWorks = currentEvent ? exhibitionWorks(currentEvent, paintings) : [];
   const featuredPainters = painters.slice(0, 3);
   const featuredPaintings = available.slice(0, 6);
   const introParagraphs = paragraphs(site.home_text);
@@ -83,12 +89,17 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   {t('viewCollection')}
                 </Button>
               )}
-              <button
-                onClick={() => onNavigate(currentEvent ? 'paintings' : 'painters')}
-                className="px-8 py-3.5 text-xs tracking-[0.2em] uppercase font-body text-cream border border-cream/40 hover:bg-cream hover:text-ink transition-all duration-300"
-              >
-                {t(currentEvent ? 'viewCollection' : 'exploreArtists')}
-              </button>
+              {/* For an exhibition: its works only (hidden when it has none on the site yet). */}
+              {(!currentEvent || eventWorks.length > 0) && (
+                <button
+                  onClick={() =>
+                    currentEvent ? onNavigate('paintings', undefined, undefined, currentEvent.slug) : onNavigate('painters')
+                  }
+                  className="px-8 py-3.5 text-xs tracking-[0.2em] uppercase font-body text-cream border border-cream/40 hover:bg-cream hover:text-ink transition-all duration-300"
+                >
+                  {t(currentEvent ? 'viewCollection' : 'exploreArtists')}
+                </button>
+              )}
             </div>
           </div>
         </div>

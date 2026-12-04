@@ -287,6 +287,7 @@ function build(raw: RawGallery, lang: Lang): Gallery {
   // Paintings
   const paintingSlug = slugger();
   const paintingByKey = new Map<string, Painting>();
+  const paintingsByExhibition = new Map<string, Painting[]>();
   const paintings: Painting[] = raw.paintings
     .map((item) => ({ item, p: inLang(item, lang) }))
     .filter(({ p }) => text(p.title))
@@ -318,6 +319,8 @@ function build(raw: RawGallery, lang: Lang): Gallery {
       };
       paintingByKey.set(text(item.id), painting);
       paintingByKey.set(painting.title, painting);
+      // A painting can name its exhibition(s) itself (painting form → Exhibitions).
+      list(p.exhibitions).forEach((ex) => paintingsByExhibition.set(ex, [...(paintingsByExhibition.get(ex) ?? []), painting]));
       return painting;
     });
 
@@ -351,7 +354,13 @@ function build(raw: RawGallery, lang: Lang): Gallery {
         gallery_images: list(e.gallery_images).map((g) => asset(g)),
         timing: timingOf(start, end),
         painters: list(e.painters).map((n) => painterByKey.get(n)).filter((x): x is Painter => !!x),
-        paintings: list(e.paintings).map((t) => paintingByKey.get(t)).filter((x): x is Painting => !!x),
+        // Linked on the exhibition ("Paintings on show"), then those that name this exhibition.
+        paintings: Array.from(
+          new Set([
+            ...list(e.paintings).map((t) => paintingByKey.get(t)).filter((x): x is Painting => !!x),
+            ...(paintingsByExhibition.get(text(item.id)) ?? []),
+          ]),
+        ),
       };
     });
 
@@ -408,6 +417,17 @@ export function sortEvents(events: GalleryEvent[]): GalleryEvent[] {
   const live = events.filter((e) => e.timing !== 'past').sort((a, b) => a.start_date.localeCompare(b.start_date));
   const past = events.filter((e) => e.timing === 'past').sort((a, b) => b.start_date.localeCompare(a.start_date));
   return [...live, ...past];
+}
+
+/**
+  The works of an exhibition: the paintings linked to it in the CMS (on the
+  exhibition, "Paintings on show", or on the painting, "Exhibitions"), or,
+  if none are linked, all paintings by its artists.
+*/
+export function exhibitionWorks(event: GalleryEvent, paintings: Painting[]): Painting[] {
+  if (event.paintings.length) return event.paintings;
+  const artists = new Set(event.painters.map((p) => p.id));
+  return paintings.filter((p) => artists.has(p.painter_id));
 }
 
 /** The exhibition to highlight on the home page. */

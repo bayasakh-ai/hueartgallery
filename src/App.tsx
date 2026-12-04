@@ -17,12 +17,14 @@ interface Route {
   slug?: string;
   /** painting slug the visitor wants to ask about (contact form pre-fill) */
   inquire?: string;
+  /** exhibition slug: the Paintings page shows only that exhibition's works */
+  exhibition?: string;
 }
 
 /*
   Real URLs, no extra library:
     /  /events  /events/<slug>  /painters  /painters/<slug>
-    /paintings  /paintings/<slug>  /about
+    /paintings  /paintings?exhibition=<slug>  /paintings/<slug>  /about
   Links can be shared, and the browser's Back button and Refresh work.
   (netlify.toml sends every unknown path to index.html so refresh works live.)
 */
@@ -53,19 +55,20 @@ function parseLocation(): Route {
   if (!section) return { page: 'home' };
   if (slug && DETAIL[section]) return { page: DETAIL[section], slug };
   if (LIST[section]) {
-    const inquire = new URLSearchParams(window.location.search).get('inquire') ?? undefined;
-    return { page: LIST[section], inquire };
+    const query = new URLSearchParams(window.location.search);
+    return { page: LIST[section], inquire: query.get('inquire') ?? undefined, exhibition: query.get('exhibition') ?? undefined };
   }
   return { page: 'home' };
 }
 
-function toUrl(page: Page, slug?: string, inquire?: string): string {
+function toUrl(page: Page, slug?: string, inquire?: string, exhibition?: string): string {
   if (page === 'home') return '/';
   const section = SECTION[page];
   if (!section) return '/';
   let url = `/${section}`;
   if (slug) url += `/${encodeURIComponent(slug)}`;
   if (inquire) url += `?inquire=${encodeURIComponent(inquire)}`;
+  else if (exhibition) url += `?exhibition=${encodeURIComponent(exhibition)}`;
   return url;
 }
 
@@ -73,12 +76,12 @@ function App() {
   const [route, setRoute] = useState<Route>(parseLocation);
   const { t } = useLanguage();
 
-  const navigate = useCallback((page: Page, slug?: string, inquire?: string) => {
-    const url = toUrl(page, slug, inquire);
+  const navigate = useCallback((page: Page, slug?: string, inquire?: string, exhibition?: string) => {
+    const url = toUrl(page, slug, inquire, exhibition);
     if (url !== window.location.pathname + window.location.search) {
       window.history.pushState(null, '', url);
     }
-    setRoute({ page, slug, inquire });
+    setRoute({ page, slug, inquire, exhibition });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
@@ -128,7 +131,13 @@ function App() {
           />
         ) : null;
       case 'paintings':
-        return <PaintingsPage onNavigate={(p, slug) => navigate(p, slug)} />;
+        return (
+          <PaintingsPage
+            exhibition={route.exhibition}
+            onNavigate={(p, slug) => navigate(p, slug)}
+            onShowAll={() => navigate('paintings')}
+          />
+        );
       case 'painting-detail':
         return route.slug ? (
           <PaintingDetailPage
