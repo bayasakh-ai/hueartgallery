@@ -16,7 +16,7 @@ export const FOLDER: Record<Kind, string> = {
   event: 'exhibitions',
 };
 
-export type FieldType = 'string' | 'text' | 'int' | 'date' | 'status' | 'artist' | 'artists' | 'list';
+export type FieldType = 'string' | 'text' | 'int' | 'date' | 'status' | 'artist' | 'artists' | 'exhibitions' | 'list';
 
 export interface FieldDef {
   /** Id used between the page, the Worker and Claude. */
@@ -42,6 +42,7 @@ export const FIELDS: Record<Kind, FieldDef[]> = {
   painting: [
     f({ id: 'title', path: 'title', mn: 'title_mn', type: 'string', required: true, label: { en: 'Title', mn: 'Нэр' } }),
     f({ id: 'painter', path: 'painter', type: 'artist', fact: true, required: true, label: { en: 'Artist', mn: 'Уран бүтээлч' } }),
+    f({ id: 'exhibitions', path: 'exhibitions', type: 'exhibitions', fact: true, label: { en: 'Exhibitions', mn: 'Үзэсгэлэн' }, hint: { en: 'Optional: where it is shown', mn: 'Заавал биш: аль үзэсгэлэнд дэлгэгдэж байгаа' } }),
     f({ id: 'status', path: 'status', type: 'status', fact: true, label: { en: 'Status', mn: 'Төлөв' } }),
     f({ id: 'price', path: 'price', type: 'int', fact: true, label: { en: 'Price ₮', mn: 'Үнэ ₮' }, hint: { en: 'Empty = “Price on request”', mn: 'Хоосон бол “Үнийг лавлана уу”' } }),
     f({ id: 'description', path: 'description', mn: 'description_mn', type: 'text', label: { en: 'Description', mn: 'Тайлбар' } }),

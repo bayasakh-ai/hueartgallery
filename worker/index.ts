@@ -11,7 +11,7 @@
     POST /api/assistant/submit      reviewed fields + photos -> branch + pull request
 */
 import { AccessError, isLocal, staffEmail } from './access';
-import { askClaude, checkResult, UserFacingError, type ArtistRef, type PrepareContext } from './claude';
+import { askClaude, checkResult, UserFacingError, type ArtistRef, type ExhibitionRef, type PrepareContext } from './claude';
 import { GitHub, type NewFile } from './github';
 import { mockClaude, MockGitHub } from './mocks';
 import { diagnose } from './diagnose';
@@ -145,6 +145,15 @@ async function itemList(env: Env, request: Request, kind: Kind): Promise<ItemSum
     .sort((a, b) => a.title.localeCompare(b.title));
 }
 
+async function exhibitionList(env: Env, request: Request): Promise<ExhibitionRef[]> {
+  return (await siteData(env, request, 'event')).map((x) => ({
+    id: x.id,
+    title: str(x.title),
+    title_mn: str(x.title_mn),
+    start_date: str(x.start_date).slice(0, 10),
+  }));
+}
+
 async function artistList(env: Env, request: Request): Promise<ArtistRef[]> {
   return (await siteData(env, request, 'artist')).map((a) => ({ id: a.id, name: str(a.name), name_mn: str(a.name_mn) }));
 }
@@ -262,6 +271,7 @@ function cleanField(d: FieldDef, v: unknown): FieldValue {
       if (!['available', 'reserved', 'sold'].includes(str(v))) throw new UserFacingError('Unknown status.');
       return str(v);
     case 'artists':
+    case 'exhibitions':
     case 'list':
       return (Array.isArray(v) ? v : String(v).split('\n')).map((x) => String(x).trim().slice(0, 300)).filter(Boolean).slice(0, 50);
     default:
@@ -288,6 +298,7 @@ function parseSubmit(body: Record<string, unknown>): SubmitRequest {
 async function prepare(env: Env, request: Request, req: PrepareRequest) {
   const ctx: PrepareContext = {
     artists: await artistList(env, request),
+    exhibitions: req.kind === 'painting' ? await exhibitionList(env, request) : [],
     current: req.mode === 'edit' ? fieldsOf(req.kind, await currentFile(env, request, req.kind, req.existingId!)) : null,
   };
   const result = mocked(env, request) ? mockClaude(req, ctx) : await askClaude(env, req, ctx);
@@ -337,6 +348,10 @@ async function submit(env: Env, request: Request, email: string, req: SubmitRequ
     throw new UserFacingError('Choose an artist from the list.');
   }
   if (kind === 'event') req.fields.painters = ((req.fields.painters as string[]) ?? []).filter((a) => artists.has(a));
+  if (kind === 'painting') {
+    const shows = new Set((await exhibitionList(env, request)).map((x) => x.id));
+    req.fields.exhibitions = ((req.fields.exhibitions as string[]) ?? []).filter((x) => shows.has(x));
+  }
 
   // Fields -> content file (empty fields are left out).
   for (const fid of fieldIds(kind)) {

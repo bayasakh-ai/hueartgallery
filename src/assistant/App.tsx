@@ -84,6 +84,7 @@ export default function App() {
   const [draft, setDraft] = useState<Work | null>(null);
   const [email, setEmail] = useState('');
   const [artists, setArtists] = useState<ItemSummary[]>([]);
+  const [exhibitions, setExhibitions] = useState<ItemSummary[]>([]);
   const [busy, setBusy] = useState<'' | 'photos' | 'prepare' | 'submit'>('');
   const [error, setError] = useState('');
   const [done, setDone] = useState<SubmitResponse | null>(null);
@@ -101,6 +102,7 @@ export default function App() {
   useEffect(() => {
     api<{ email: string }>('me').then((r) => setEmail(r.email)).catch(() => {});
     api<{ items: ItemSummary[] }>('items?kind=artist').then((r) => setArtists(r.items)).catch(() => {});
+    api<{ items: ItemSummary[] }>('items?kind=event').then((r) => setExhibitions(r.items)).catch(() => {});
     loadDraft<Work>().then((d) => d && d.step !== 'home' && d.step !== 'done' && setDraft(d));
   }, []);
 
@@ -259,7 +261,7 @@ export default function App() {
             onAnswer={(answers) => prepare([...work.answers.filter((a) => !answers.some((b) => b.id === a.id)), ...answers])} />
         )}
         {work.step === 'review' && (
-          <Review t={t} uiLang={uiLang} work={work} artists={artists} busy={busy === 'submit'}
+          <Review t={t} uiLang={uiLang} work={work} artists={artists} exhibitions={exhibitions} busy={busy === 'submit'}
             onFields={(fields) => update({ fields })} onRoles={(roles) => update({ roles })}
             onSubmit={submit} onAgain={() => update({ step: 'compose' })} />
         )}
@@ -456,8 +458,8 @@ function Questions({ t, uiLang, result, busy, onAnswer }: { t: T; uiLang: UiLang
 
 // ------------------------------------------------------------------ review
 
-function Review({ t, uiLang, work, artists, busy, onFields, onRoles, onSubmit, onAgain }: {
-  t: T; uiLang: UiLang; work: Work; artists: ItemSummary[]; busy: boolean;
+function Review({ t, uiLang, work, artists, exhibitions, busy, onFields, onRoles, onSubmit, onAgain }: {
+  t: T; uiLang: UiLang; work: Work; artists: ItemSummary[]; exhibitions: ItemSummary[]; busy: boolean;
   onFields: (f: Fields) => void; onRoles: (r: PhotoRole[]) => void; onSubmit: () => void; onAgain: () => void;
 }) {
   const urls = useObjectUrls(work.photos);
@@ -512,7 +514,7 @@ function Review({ t, uiLang, work, artists, busy, onFields, onRoles, onSubmit, o
 
       <div className="space-y-5 mb-10">
         {FIELDS[work.kind].map((d) => (
-          <FieldEditor key={d.id} d={d} t={t} uiLang={uiLang} fields={work.fields} set={set} artists={artists} newArtist={work.newArtist} />
+          <FieldEditor key={d.id} d={d} t={t} uiLang={uiLang} fields={work.fields} set={set} artists={artists} exhibitions={exhibitions} newArtist={work.newArtist} />
         ))}
       </div>
 
@@ -542,8 +544,8 @@ function Review({ t, uiLang, work, artists, busy, onFields, onRoles, onSubmit, o
   );
 }
 
-function FieldEditor({ d, t, uiLang, fields, set, artists, newArtist }: {
-  d: FieldDef; t: T; uiLang: UiLang; fields: Fields; set: (id: string, v: Fields[string]) => void; artists: ItemSummary[]; newArtist: NewArtist | null;
+function FieldEditor({ d, t, uiLang, fields, set, artists, exhibitions, newArtist }: {
+  d: FieldDef; t: T; uiLang: UiLang; fields: Fields; set: (id: string, v: Fields[string]) => void; artists: ItemSummary[]; exhibitions: ItemSummary[]; newArtist: NewArtist | null;
 }) {
   const label = d.label[uiLang];
   const box = 'w-full px-3 py-2.5 border border-line bg-white text-base';
@@ -575,15 +577,17 @@ function FieldEditor({ d, t, uiLang, fields, set, artists, newArtist }: {
             ))}
           </select>
         );
-      case 'artists': {
+      case 'artists':
+      case 'exhibitions': {
         const chosen = new Set((v as string[]) ?? []);
+        const options = d.type === 'artists' ? artists : exhibitions;
         return (
           <div className="flex flex-wrap gap-2">
-            {artists.map((a) => (
+            {options.map((a) => (
               <button key={a.id} type="button"
                 onClick={() => set(id, chosen.has(a.id) ? [...chosen].filter((x) => x !== a.id) : [...chosen, a.id])}
                 className={`px-2.5 py-1.5 text-sm border ${chosen.has(a.id) ? 'bg-ink text-cream border-ink' : 'border-line bg-white'}`}>
-                {a.title || a.title_mn}
+                {uiLang === 'mn' ? a.title_mn || a.title : a.title || a.title_mn}
               </button>
             ))}
           </div>

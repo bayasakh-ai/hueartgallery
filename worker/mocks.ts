@@ -13,7 +13,7 @@ import { FIELDS, FOLDER, fieldIds, type Fields, type PrepareRequest } from '../s
 export function mockClaude(req: PrepareRequest, ctx: PrepareContext): ClaudeResult {
   const text = [req.notes, ...req.answers.map((a) => a.answer)].join('\n');
   const fields: Fields = Object.fromEntries(fieldIds(req.kind).map((id) => [id, ctx.current?.[id] ?? null]));
-  for (const d of FIELDS[req.kind]) if (d.type === 'list' || d.type === 'artists') fields[d.id] = (ctx.current?.[d.id] as string[]) ?? [];
+  for (const d of FIELDS[req.kind]) if (d.type === 'list' || d.type === 'artists' || d.type === 'exhibitions') fields[d.id] = (ctx.current?.[d.id] as string[]) ?? [];
   const evidence: ClaudeResult['evidence'] = [];
   const questions: ClaudeResult['questions'] = [];
   const find = (re: RegExp) => text.match(re);
