@@ -1,0 +1,25 @@
+{
+  "status": "available",
+  "image": "/images/img_1931.heic",
+  "title": "Aura ",
+  "title_mn": "Аура",
+  "painter": "batjin-b",
+  "exhibitions": [
+    "hues-of-time-solo-exhibition-by-artist-batjin-b"
+  ],
+  "size": {
+    "year": 2025,
+    "width_cm": 80,
+    "height_cm": 200
+  },
+  "details": {
+    "medium_mn": "Зотон, акрилик",
+    "medium": "Acrylic on canvas",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  }
+}
