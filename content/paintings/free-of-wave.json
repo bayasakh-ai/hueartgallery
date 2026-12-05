@@ -1,0 +1,25 @@
+{
+  "status": "available",
+  "image": "/images/unknown-9-copy-2.jpg",
+  "title_mn": "Чөлөөт давалгаа",
+  "title": "Free of wave",
+  "painter": "batjin-b",
+  "exhibitions": [
+    "hues-of-time-solo-exhibition-by-artist-batjin-b"
+  ],
+  "size": {
+    "year": 2026,
+    "width_cm": 160,
+    "height_cm": 160
+  },
+  "details": {
+    "medium": "Acrylic on canvas",
+    "medium_mn": "Зотон, акрилик",
+    "frame": "",
+    "frame_mn": "",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "  Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  }
+}
