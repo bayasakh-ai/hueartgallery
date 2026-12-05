@@ -1,0 +1,25 @@
+{
+  "status": "available",
+  "image": "/images/unknown-6-copy-21.jpg",
+  "title": "Morning light",
+  "title_mn": "Өглөөний гэрэл ",
+  "painter": "batjin-b",
+  "exhibitions": [
+    "hues-of-time-solo-exhibition-by-artist-batjin-b"
+  ],
+  "size": {
+    "year": 2026,
+    "width_cm": 130,
+    "height_cm": 130
+  },
+  "details": {
+    "medium": "Acrylic on canvas",
+    "medium_mn": "Зотон, акрилик",
+    "frame": "Framed",
+    "signature": "Yes",
+    "frame_mn": "Жаазтай",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  }
+}
