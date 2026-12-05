@@ -1,0 +1,26 @@
+{
+  "size": {
+    "year": 2026,
+    "width_cm": 100,
+    "height_cm": 100
+  },
+  "photos": [],
+  "details": {
+    "medium": "Зотон, акрилик",
+    "authenticity_mn": "Сертификат олгоно",
+    "medium_mn": "Acrylic on canvas",
+    "authenticity": "Certificate of Authenticity included",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм "
+  },
+  "exhibitions": [
+    "hues-of-time-solo-exhibition-by-artist-batjin-b"
+  ],
+  "title_mn": "Зохиомж",
+  "painter": "batjin-b",
+  "status": "available",
+  "title": "Composition",
+  "image": "/images/img_1974.jpg"
+}
