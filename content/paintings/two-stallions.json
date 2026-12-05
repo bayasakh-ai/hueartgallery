@@ -7,16 +7,17 @@
   "details": {
     "medium": "Silkscreen on paper",
     "frame": "FRAMED",
-    "signature": "Signed by artist",
+    "signature": "Yes",
     "authenticity": "Certificate of Authenticity included",
     "medium_mn": "Торгон хэвлэл цаасан дээр",
-    "signature_mn": "Зураачийн гарын үсэгтэй",
-    "authenticity_mn": "Бүтээлийн сертификат олгоно"
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "frame_mn": "Жаазтай"
   },
   "size": {
     "year": 2025,
     "width_cm": 60,
     "height_cm": 80
   },
-  "title_mn": "\"Эр хоёр загал\""
+  "title_mn": "Эр хоёр загал"
 }
