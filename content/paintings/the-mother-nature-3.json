@@ -1,0 +1,25 @@
+{
+  "status": "available",
+  "image": "/images/img_9412.jpg",
+  "title": "The mother nature 3",
+  "title_mn": "Байгаль эх 3",
+  "painter": "soyolmaa-ts",
+  "exhibitions": [
+    "beyond-the-mirage-solo-exhibition-by-soyolmaa-ts"
+  ],
+  "size": {
+    "year": 2026,
+    "width_cm": 80,
+    "height_cm": 80
+  },
+  "details": {
+    "medium_mn": "Торгон дээр шороон будаг",
+    "medium": "Pigment on silk ",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  }
+}
