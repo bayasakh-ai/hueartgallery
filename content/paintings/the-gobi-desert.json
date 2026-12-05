@@ -1,0 +1,27 @@
+{
+  "size": {
+    "year": 2019,
+    "width_cm": 480,
+    "height_cm": 240
+  },
+  "details": {
+    "medium": "Ink on rice paper",
+    "medium_mn": "Будааны цаасан дээр шороон будаг ба бэх ",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  },
+  "exhibitions": [
+    "beyond-the-mirage-solo-exhibition-by-soyolmaa-ts"
+  ],
+  "description_mn": "Уг бүтээл нь 4 цуврал ба бүтээл бүр 240х120см хэмжээтэй ",
+  "title_mn": "Говь",
+  "painter": "soyolmaa-ts",
+  "status": "available",
+  "title": "The Gobi desert",
+  "image": "/images/img_9427.jpg",
+  "description": "This painting have 4 parts. Each part is 240x120cm "
+}
