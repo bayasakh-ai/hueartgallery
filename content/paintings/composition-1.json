@@ -1,0 +1,24 @@
+{
+  "status": "available",
+  "image": "/images/img_1903.jpg",
+  "title": "Composition",
+  "title_mn": "Зохиомж",
+  "painter": "batjin-b",
+  "exhibitions": [
+    "hues-of-time-solo-exhibition-by-artist-batjin-b"
+  ],
+  "size": {
+    "width_cm": 2026,
+    "height_cm": 1
+  },
+  "details": {
+    "medium": "Acrylic on canvas",
+    "medium_mn": "Зотон, акрилик",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  }
+}
