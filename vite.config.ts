@@ -1,7 +1,8 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
-import { existsSync, readdirSync, readFileSync, statSync, unlinkSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import sharp from 'sharp';
 import { join } from 'node:path';
 
 /*
@@ -46,22 +47,64 @@ function buildData(name: string): string | null {
   saved at /admin/site.css (and served there in dev).
 */
 /*
-  Cloudflare refuses to publish when any one file is over 25 MiB, which
-  would stop every later change from going live. Such a file (e.g. a camera
-  video uploaded in the admin) is left out of the build instead, with a
-  warning in the build log; the admin also refuses uploads over 20 MB.
+  Photos and file sizes in the published site (dist/), after every build:
+
+  1. Web-sized photos. Staff upload camera originals through the admin; the
+     site gets a copy resized to at most 2400 px on the long side (JPEG/WebP,
+     quality 82, camera rotation applied). Photos already that small and
+     under 1.5 MB, PNGs (logos, transparency) and videos are left as they
+     are. The originals in public/images/ are never changed.
+  2. Cloudflare refuses to publish when any one file is over 25 MiB, which
+     would stop every later change from going live. Such a file (e.g. a
+     camera video) is left out of the site instead, with a warning in the
+     build log.
 */
+const MAX_PHOTO_PX = 2400;
+const RESIZE_OVER_BYTES = 1.5 * 1024 * 1024;
 const MAX_ASSET_BYTES = 25 * 1024 * 1024;
 
-function skipOversizeFiles(): Plugin {
+function optimizeSiteFiles(): Plugin {
   return {
-    name: 'skip-oversize-files',
+    name: 'optimize-site-files',
     apply: 'build',
-    closeBundle() {
+    async closeBundle() {
       const out = fileURLToPath(new URL('./dist', import.meta.url));
+      if (!existsSync(out)) return;
       const walk = (dir: string): string[] =>
         readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
-      for (const file of existsSync(out) ? walk(out) : []) {
+
+      // 1. Web-sized photos
+      const images = join(out, 'images');
+      const photos = existsSync(images) ? walk(images).filter((f) => /\.(jpe?g|webp)$/i.test(f)) : [];
+      let resized = 0;
+      let before = 0;
+      let after = 0;
+      const shrink = async (file: string) => {
+        try {
+          const size = statSync(file).size;
+          const meta = await sharp(file).metadata();
+          if (Math.max(meta.width ?? 0, meta.height ?? 0) <= MAX_PHOTO_PX && size <= RESIZE_OVER_BYTES) return;
+          let pipeline = sharp(file, { failOn: 'none' })
+            .rotate()
+            .resize({ width: MAX_PHOTO_PX, height: MAX_PHOTO_PX, fit: 'inside', withoutEnlargement: true });
+          pipeline = /\.webp$/i.test(file) ? pipeline.webp({ quality: 82 }) : pipeline.jpeg({ quality: 82, mozjpeg: true });
+          const data = await pipeline.toBuffer();
+          if (data.length >= size) return; // never make a file bigger
+          writeFileSync(file, data);
+          resized++;
+          before += size;
+          after += data.length;
+        } catch (err) {
+          this.warn(`Could not resize ${file.slice(out.length + 1)} (published as it is): ${(err as Error).message}`);
+        }
+      };
+      for (let i = 0; i < photos.length; i += 4) await Promise.all(photos.slice(i, i + 4).map(shrink));
+      if (resized) {
+        console.log(`Photos: ${resized} resized for the web, ${(before / 1048576).toFixed(1)} MB -> ${(after / 1048576).toFixed(1)} MB`);
+      }
+
+      // 2. Nothing over Cloudflare's 25 MB limit
+      for (const file of walk(out)) {
         const size = statSync(file).size;
         if (size < MAX_ASSET_BYTES) continue;
         unlinkSync(file);
@@ -122,7 +165,7 @@ function contentData(): Plugin {
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), contentData(), previewStyles(), skipOversizeFiles()],
+  plugins: [react(), contentData(), previewStyles(), optimizeSiteFiles()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
