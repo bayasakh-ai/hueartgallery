@@ -1,0 +1,25 @@
+{
+  "status": "available",
+  "image": "/images/img_1976.jpg",
+  "title": "Composition",
+  "title_mn": "Зохиомж",
+  "painter": "batjin-b",
+  "exhibitions": [
+    "hues-of-time-solo-exhibition-by-artist-batjin-b"
+  ],
+  "size": {
+    "year": 2026,
+    "width_cm": 95,
+    "height_cm": 100
+  },
+  "details": {
+    "medium_mn": "Зотон, акрилик",
+    "medium": "Acrylic on canvas",
+    "authenticity": "Certificate of Authenticity included",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм",
+    "authenticity_mn": "Сертификат олгоно"
+  }
+}
