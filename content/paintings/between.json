@@ -1,23 +1,26 @@
 {
-  "price": 0,
-  "painter": "gan-erdene",
-  "status": "sold",
-  "title": "Between",
-  "image": "/images/between-2021-80x60-cm-mischtechnik-auf-bütten-und-glas.jpg",
-  "details": {
-    "medium": "Ink, acrylic and print on paper and glass",
-    "frame": "FRAMED",
-    "signature": "Signed by artist",
-    "authenticity": "Certificate of Authenticity included",
-    "medium_mn": "Бэх, акрилик будаг болон цаас ба шилэн дээр хэвлэл",
-    "frame_mn": "Жаазалсан",
-    "signature_mn": "Зураачийн гарын үсэгтэй",
-    "authenticity_mn": "Сертификат олгоно "
-  },
   "size": {
     "year": 2021,
     "width_cm": 60,
     "height_cm": 80
   },
-  "title_mn": "Хоёр оршихуйн хооронд"
+  "details": {
+    "medium": "Ink, acrylic and print on paper and glass",
+    "frame": "FRAMED",
+    "signature": "Yes",
+    "authenticity": "Certificate of Authenticity included",
+    "medium_mn": "Бэх, акрилик будаг болон цаас ба шилэн дээр хэвлэл",
+    "frame_mn": "Жаазалсан",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно "
+  },
+  "exhibitions": [
+    "endless-surroundings-joint-exhibition"
+  ],
+  "title_mn": "Хоёр оршихуйн хооронд",
+  "price": 0,
+  "painter": "gan-erdene",
+  "status": "sold",
+  "title": "Between",
+  "image": "/images/between-2021-80x60-cm-mischtechnik-auf-bütten-und-glas.jpg"
 }
