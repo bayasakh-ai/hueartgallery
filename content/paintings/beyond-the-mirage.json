@@ -1,0 +1,25 @@
+{
+  "status": "available",
+  "image": "/images/img_9410.jpg",
+  "title": "Beyond the mirage",
+  "title_mn": "Зэрэглээн цаана",
+  "painter": "soyolmaa-ts",
+  "exhibitions": [
+    "beyond-the-mirage-solo-exhibition-by-soyolmaa-ts"
+  ],
+  "size": {
+    "year": 2026,
+    "width_cm": 80,
+    "height_cm": 80
+  },
+  "details": {
+    "medium": "Pigment and ink on silk ",
+    "medium_mn": "Торгон дээр шороон будаг, бэх ",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes ",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  }
+}
