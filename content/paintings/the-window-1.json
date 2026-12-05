@@ -1,0 +1,25 @@
+{
+  "status": "available",
+  "image": "/images/img_9437.jpg",
+  "title": "The window-1",
+  "title_mn": "Цонх-1",
+  "painter": "soyolmaa-ts",
+  "exhibitions": [
+    "beyond-the-mirage-solo-exhibition-by-soyolmaa-ts"
+  ],
+  "size": {
+    "year": 2015,
+    "width_cm": 100,
+    "height_cm": 100
+  },
+  "details": {
+    "medium": "Pigment on silk",
+    "medium_mn": "Торгон дээр шороон будаг",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  }
+}
