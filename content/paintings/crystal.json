@@ -1,0 +1,25 @@
+{
+  "status": "available",
+  "image": "/images/img_1927.heic",
+  "title": "Crystal",
+  "title_mn": "Талст",
+  "painter": "batjin-b",
+  "exhibitions": [
+    "hues-of-time-solo-exhibition-by-artist-batjin-b"
+  ],
+  "size": {
+    "year": 2026,
+    "width_cm": 140,
+    "height_cm": 120
+  },
+  "details": {
+    "medium_mn": "Зотон, акрилик",
+    "medium": "Acrylic on canvas",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "frame": "Framed",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  }
+}
