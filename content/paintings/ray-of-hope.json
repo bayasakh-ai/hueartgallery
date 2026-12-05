@@ -1,0 +1,25 @@
+{
+  "status": "available",
+  "image": "/images/unknown-6-copy-5.jpg",
+  "title": "Ray of hope",
+  "title_mn": "Хүслийн цацраг",
+  "painter": "batjin-b",
+  "exhibitions": [
+    "hues-of-time-solo-exhibition-by-artist-batjin-b"
+  ],
+  "size": {
+    "year": 2026,
+    "width_cm": 100,
+    "height_cm": 80
+  },
+  "details": {
+    "medium": "Acrylic on canvas",
+    "medium_mn": "Зотон, акрилик",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  }
+}
