@@ -7,18 +7,20 @@
   "details": {
     "medium": "Oil on canvas",
     "medium_mn": "Зотон, тос",
-    "signature": "Signed in front ",
-    "signature_mn": "Бүтээлийн урд хэсэгт ",
-    "authenticity": "Yes",
-    "authenticity_mn": "Тийм "
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй"
   },
   "exhibitions": [
     "khairkhan-solo-exhibition-by-artist-budbayar-b"
   ],
-  "title_mn": "\"Алтан Хөхий Уул\"",
+  "title_mn": "Алтан Хөхий Уул",
   "price": "",
   "painter": "budbayar-b-1",
   "status": "available",
-  "title": "\"Altan Khukhii Mountain\"",
+  "title": "Altan Khukhii Mountain",
   "image": "/images/img_1792.jpg"
 }
