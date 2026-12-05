@@ -1,8 +1,8 @@
 {
   "status": "available",
   "image": "/images/img_1819.jpg",
-  "title": "\"Burkhan Khaldun mountain\"",
-  "title_mn": "\"Бурхан Халдун уул\"",
+  "title": "Burkhan Khaldun mountain",
+  "title_mn": "Бурхан Халдун уул",
   "painter": "budbayar-b-1",
   "size": {
     "year": 2026,
@@ -14,8 +14,10 @@
     "medium_mn": "Зотон, тос",
     "signature": "Yes",
     "signature_mn": "Тийм ",
-    "authenticity": "Yes ",
-    "authenticity_mn": "Тийм "
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй"
   },
   "exhibitions": [
     "khairkhan-solo-exhibition-by-artist-budbayar-b"
