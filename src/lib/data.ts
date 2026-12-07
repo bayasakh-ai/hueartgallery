@@ -18,7 +18,7 @@ import type { Lang, StringKey } from '@/lib/i18n';
   other than fetching those static files.
 */
 
-const FALLBACK_IMAGE = '/images/header.jpeg';
+export const FALLBACK_IMAGE = '/images/header.jpeg';
 
 // ---------- small helpers ----------
 
@@ -119,6 +119,17 @@ export const timingKey: Record<EventTiming, StringKey> = {
   current: 'timingCurrent',
   past: 'timingPast',
 };
+
+/**
+  A YouTube video id from any YouTube link: youtube.com/watch?v=…, youtu.be/…,
+  /shorts/…, /live/…, /embed/…; null if it isn't one.
+*/
+export function youtubeVideo(link: string): { id: string; vertical: boolean } | null {
+  const m = link
+    .trim()
+    .match(/^(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/i);
+  return m ? { id: m[1], vertical: /\/shorts\//i.test(link) } : null;
+}
 
 /** Splits CMS text into paragraphs (blank line = new paragraph). */
 export function paragraphs(s: string): string[] {
@@ -351,6 +362,7 @@ function build(raw: RawGallery, lang: Lang): Gallery {
         description: text(e.description),
         cover_url: asset(text(e.cover), FALLBACK_IMAGE),
         video_url: video ? asset(video) : null,
+        youtube: youtubeVideo(text(e.youtube)),
         gallery_images: list(e.gallery_images).map((g) => asset(g)),
         timing: timingOf(start, end),
         painters: list(e.painters).map((n) => painterByKey.get(n)).filter((x): x is Painter => !!x),

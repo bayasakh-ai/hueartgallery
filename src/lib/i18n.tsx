@@ -84,6 +84,8 @@ const strings = {
   exhibitionViews: { en: 'Exhibition Views', mn: 'Үзэсгэлэнгийн зургууд' },
   film: { en: 'Film', mn: 'Бичлэг' },
   exhibitionVideo: { en: 'Exhibition Video', mn: 'Үзэсгэлэнгийн бичлэг' },
+  openingVideo: { en: 'Opening Video', mn: 'Нээлтийн бичлэг' },
+  playVideo: { en: 'Play video', mn: 'Бичлэг тоглуулах' },
   onView: { en: 'On View', mn: 'Дэлгэгдсэн' },
   selectedArtworks: { en: 'Selected Artworks', mn: 'Сонгосон бүтээлүүд' },
 

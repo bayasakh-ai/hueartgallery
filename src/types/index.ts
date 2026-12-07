@@ -49,6 +49,8 @@ export interface GalleryEvent {
   description: string;
   cover_url: string;
   video_url: string | null;
+  /** YouTube video (from a link pasted in the CMS), or null. */
+  youtube: { id: string; vertical: boolean } | null;
   gallery_images: string[];
   timing: EventTiming;
   painters: Painter[];
