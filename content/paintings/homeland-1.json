@@ -1,0 +1,23 @@
+{
+  "status": "available",
+  "price_display": "enquire",
+  "image": "/images/img_9425.jpg",
+  "title": "Homeland-1 ",
+  "title_mn": "Нутаг-1",
+  "painter": "soyolmaa-ts",
+  "size": {
+    "year": 2024,
+    "width_cm": 100,
+    "height_cm": 100
+  },
+  "details": {
+    "medium": "Pigment and ink on canvas ",
+    "medium_mn": "Зотон дээр бэх, шороон будаг",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  }
+}
