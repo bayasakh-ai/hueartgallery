@@ -1,0 +1,29 @@
+{
+  "size": {
+    "width_cm": 150,
+    "height_cm": 90
+  },
+  "photos": [
+    "/images/img_0167.jpg",
+    "/images/img_0165.jpg"
+  ],
+  "details": {
+    "medium": "Oil on canvas",
+    "medium_mn": "Зотон дээр тосон будаг ",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  },
+  "exhibitions": [
+    "crystal-of-the-sun-2-solo-exhibition-by-adiyabazar-n"
+  ],
+  "title_mn": "Уулын хүрхрээ",
+  "painter": "adiyabazar-n",
+  "price_display": "enquire",
+  "status": "available",
+  "title": "Waterfall in the mountains ",
+  "image": "/images/img_0166.jpg"
+}
