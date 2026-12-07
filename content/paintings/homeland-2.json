@@ -1,0 +1,27 @@
+{
+  "size": {
+    "year": 2024,
+    "width_cm": 100,
+    "height_cm": 100
+  },
+  "details": {
+    "medium": "Pigment and ink on silk",
+    "medium_mn": "Торгон дээр бэх, шороон будаг",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  },
+  "exhibitions": [
+    "beyond-the-mirage-solo-exhibition-by-soyolmaa-ts"
+  ],
+  "title_mn": "Эх нутаг- 2",
+  "price": 0,
+  "painter": "soyolmaa-ts",
+  "price_display": "show",
+  "status": "available",
+  "title": "Homeland 2",
+  "image": "/images/img_9414.jpg"
+}
