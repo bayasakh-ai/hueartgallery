@@ -25,6 +25,66 @@ Image, video and page paths in the files start with `/` and are relative to it.
   that a response is JSON before parsing it.
 - **Versioning**: v1 only ever gains fields. A breaking change gets `/api/v2/`.
 
+## Gallery info (`index.json` → `gallery`)
+
+```json
+{
+  "name": { "en": "Hue Art Gallery", "mn": "HUE Арт Галерей" },
+  "tagline": { "en": "...", "mn": "..." },
+  "address": { "en": "...", "mn": "..." },
+  "hours": { "en": "Monday-Saturday open, Sunday is closed", "mn": "..." },
+  "hours_note": { "en": "11:00 to 18:00", "mn": "11:00-18:00" },
+  "location": { "lat": 47.9012, "lng": 106.9123 },
+  "opening_hours": {
+    "timezone": "Asia/Ulaanbaatar",
+    "weekly": {
+      "mon": { "open": "11:00", "close": "18:00" },
+      "tue": { "open": "11:00", "close": "18:00" },
+      "wed": { "open": "11:00", "close": "18:00" },
+      "thu": { "open": "11:00", "close": "18:00" },
+      "fri": { "open": "11:00", "close": "18:00" },
+      "sat": { "open": "11:00", "close": "18:00" },
+      "sun": null
+    },
+    "special_days": [
+      { "date": "2027-02-06", "closed": true, "open": null, "close": null,
+        "note": { "en": "Tsagaan Sar", "mn": "Цагаан сар" } }
+    ]
+  },
+  "admission": { "free": true, "price": null, "currency": "MNT", "note": { "en": "", "mn": "" } },
+  "email": "...", "phone": "...", "instagram": "https://...", "facebook": "https://..."
+}
+```
+
+`hours` and `hours_note` are the free text the website shows. The fields below
+were added later (admin: Site Settings); each is `null` until staff fill it in,
+so keep a fallback for every one.
+
+**`location`**: the gallery's map pin, decimal degrees (WGS 84). `null`: open
+the map app with an address search instead.
+
+**`opening_hours`**, for an "Open now" badge. `null`: show the text `hours`.
+
+- Times are `HH:MM`, 24-hour, local time in `timezone` (Mongolia, UTC+8, no
+  daylight saving). Compare with the current time *in that zone*, not the
+  phone's own zone.
+- `weekly`: one entry per day, `mon` to `sun`. `null` = closed all day.
+  Open when `open <= now < close`.
+- `special_days`: dates that override `weekly` (holidays, late openings),
+  oldest first. Look up today's date there first. `closed: true` = closed all
+  day, else use its `open` / `close`. Past dates stay in the list until staff
+  remove them.
+
+**`admission`**: `null` = not set, show nothing.
+
+| `free`  | show                                          |
+|---------|-----------------------------------------------|
+| `true`  | "Entry is free / Үзэх нь үнэгүй"              |
+| `false` | `price` ₮ if set, else nothing about the price |
+| `null`  | only the `note`                               |
+
+`note` is an optional line to show under it (e.g. "Children under 12 free").
+
 ## Artwork
 
 ```json
