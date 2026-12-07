@@ -7,6 +7,7 @@ React + Vite + Tailwind site. All content comes from JSON files that the CMS edi
     content/home.json            home page header photos (CMS: Home Page Header)
     public/images/               uploaded photos
     public/admin/                Decap CMS (login via DecapBridge) -> <site>/admin/
+    public/admin/floorplan.js    exhibition floor plan editor (drag paintings onto the plan)
 
 Each file has both languages: English under the field name, Mongolian under
 the same name + `_mn` (`title`, `title_mn`). The build combines them into

@@ -84,11 +84,21 @@ id, which breaks QR codes already printed for it. Edit it instead.
   "video": null,
   "artist_ids": ["tsegmed"],
   "artwork_ids": ["aura"],
+  "floor_plan": {
+    "image": "/images/floor-plan.jpg",
+    "pins": [{ "artwork_id": "aura", "x": 0.4215, "y": 0.312 }]
+  },
   "url": "/events/hue-joint-exhibition"
 }
 ```
 
-`youtube` and `video` are `null` when not set.
+`youtube`, `video` and `floor_plan` are `null` when not set.
+
+**Floor plan**: staff upload a picture of the room and drag the exhibition's
+paintings onto it in the admin. `x` and `y` are fractions (0 to 1) of the
+picture's width and height, measured from its top-left corner, so a pin goes at
+`left = x × shown width`, `top = y × shown height`. Paintings that are hung but
+not pinned simply have no pin.
 
 ## Artist
 
