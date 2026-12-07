@@ -9,7 +9,9 @@ after staff save something in the admin.
     GET /api/v1/artists.json        { "artists": [...] }
     GET /api/v1/artworks.json       { "artworks": [...] }
 
-Base address: the site's address, e.g. `https://hueartgallery.bayasakhenkhtsetseg.workers.dev`.
+Base address: `https://hueartgallery.mn` (also in `index.json` as `site_url`).
+The old `hueartgallery.bayasakhenkhtsetseg.workers.dev` address still answers
+for now, but the app should use only the new one.
 Image, video and page paths in the files start with `/` and are relative to it.
 
 ## Rules
@@ -121,7 +123,8 @@ the map app with an address search instead.
 
 ## QR codes
 
-Each artwork's QR code holds `<site>/p/<id>` (`qr_url`). In a browser it opens
+Each artwork's QR code holds `https://hueartgallery.mn/p/<id>` (`site_url` +
+`qr_url`). In a browser it opens
 the painting's page. Once the app is published, it can claim `/p/*` links
 (iOS universal links / Android app links) and open the artwork itself. To find
 the artwork, take the last part of the path and look it up in `artworks.json`.

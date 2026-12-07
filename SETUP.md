@@ -107,14 +107,14 @@ Access's signed token on every request.
 private.**
 
 - **Application name:** `Hue Assistant`
-- **Add public hostname**, twice, both for the site's address
-  `hueartgallery.bayasakhenkhtsetseg.workers.dev`
-  (subdomain `hueartgallery.bayasakhenkhtsetseg`, domain `workers.dev`):
+- **Add public hostname**, twice, both for the site's address `hueartgallery.mn`
+  (subdomain empty, domain `hueartgallery.mn`):
   - path `assistant`
   - path `api/assistant`
 
-  If `workers.dev` isn't in the *Domain* list, use **Switch to custom input** and type the
-  whole address.
+  The old address `hueartgallery.bayasakhenkhtsetseg.workers.dev` can stay in the list too
+  (same two paths) while people still use it. If `workers.dev` isn't in the *Domain* list,
+  use **Switch to custom input** and type the whole address.
 - **Access policies → create a new policy:** name `Staff`, **Action: Allow**,
   **Include → Emails** → each staff email.
 - **Identity providers / login methods:** One-time PIN.
@@ -154,7 +154,7 @@ tokens**.
 ## 5. Test it
 
 1. In a private/incognito window open
-   `https://hueartgallery.bayasakhenkhtsetseg.workers.dev/assistant/`.
+   `https://hueartgallery.mn/assistant/`.
 2. You should see Cloudflare's login. Type a staff email, then the PIN from the email.
 3. The page says "Нэвтэрсэн: your@email". Try **Шинэ уран зураг** with one photo and notes
    like `Gan-Erdene, тосон будаг, 80x60, 2.5 сая, Туршилт`.
