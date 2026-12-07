@@ -3,3 +3,9 @@
 # every time (there is no service worker either).
 /admin/*
   Cache-Control: no-cache
+
+# Public data for the mobile app (scripts/app-api.ts, API.md): readable from
+# any site or app, and always checked for a newer copy.
+/api/v1/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache

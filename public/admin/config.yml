@@ -102,6 +102,15 @@ collections:
           - {label: "Reserved / Захиалгатай", value: "reserved"}
           - {label: "Sold / Зарагдсан", value: "sold"}
       - {label: "Price ₮ / Үнэ ₮", name: "price", widget: "number", value_type: "int", min: 0, required: false, hint: "Numbers only, e.g. 2500000. Leave empty to show “Price on request”."}
+      - label: "Price display / Үнэ харуулах"
+        name: "price_display"
+        widget: "select"
+        default: "show"
+        required: false
+        options:
+          - {label: "Show price / Үнийг харуулах", value: "show"}
+          - {label: "Enquire for price / Үнийг лавлах", value: "enquire"}
+        hint: "“Enquire for price” keeps the price here for staff but shows “Price on request” on the website and in the app. Sold and reserved works never show a price. / “Үнийг лавлах” сонговол үнэ энд хадгалагдах ч вэбсайт, апп дээр “Үнийг лавлана уу” гэж харагдана."
       - {label: "Description (EN) / Тайлбар (Англи)", name: "description", widget: "text", required: false}
       - {label: "Description (MN) / Тайлбар (Монгол)", name: "description_mn", widget: "text", required: false}
       - label: "Size & year / Хэмжээ, он"

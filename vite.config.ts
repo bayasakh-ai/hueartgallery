@@ -4,6 +4,7 @@ import { fileURLToPath, URL } from 'node:url';
 import { existsSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { join } from 'node:path';
+import { buildAppApi } from './scripts/app-api';
 
 /*
   The CMS (public/admin) saves one JSON file per item in content/:
@@ -12,6 +13,8 @@ import { join } from 'node:path';
   Each file holds { "en": {...}, "mn": {...} }. This plugin combines them into
   the files the site loads: /data/paintings.json, /data/painters.json,
   /data/events.json, /data/site.json, /data/home.json (served live in dev, written on build).
+  The mobile app's API (/api/v1/*.json, see scripts/app-api.ts and API.md)
+  is made the same way.
 */
 const CONTENT = fileURLToPath(new URL('./content', import.meta.url));
 const LISTS: Record<string, { folder: string; key: string }> = {
@@ -22,6 +25,15 @@ const LISTS: Record<string, { folder: string; key: string }> = {
 
 function readJson(file: string): unknown {
   return JSON.parse(readFileSync(file, 'utf8'));
+}
+
+/** "Price display: Enquire for price": the price stays in the CMS file but is left out of the public data. */
+function hidePrice<T extends object>(item: T): T {
+  const p = item as { price_display?: unknown; price?: unknown };
+  if (p.price_display !== 'enquire' || p.price == null) return item;
+  const copy = { ...p };
+  delete copy.price;
+  return copy as T;
 }
 
 function buildData(name: string): string | null {
@@ -37,6 +49,7 @@ function buildData(name: string): string | null {
         .filter((f) => f.endsWith('.json'))
         .sort()
         .map((f) => ({ id: f.slice(0, -5).normalize('NFC'), ...(readJson(join(dir, f)) as object) }))
+        .map(hidePrice)
     : [];
   return JSON.stringify({ [list.key]: items });
 }
@@ -147,8 +160,10 @@ function contentData(): Plugin {
     name: 'content-data',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const m = req.url?.match(/^\/data\/([\w-]+\.json)(\?|$)/);
-        const body = m && buildData(m[1]);
+        const path = req.url?.split('?')[0] ?? '';
+        const data = path.match(/^\/data\/([\w-]+\.json)$/);
+        const api = path.match(/^\/api\/v1\/([\w-]+\.json)$/);
+        const body = data ? buildData(data[1]) : api ? buildAppApi(CONTENT)[api[1]] : null;
         if (!body) return next();
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
         res.end(body);
@@ -158,6 +173,10 @@ function contentData(): Plugin {
       for (const name of ['site.json', 'home.json', ...Object.keys(LISTS)]) {
         const source = buildData(name);
         if (source) this.emitFile({ type: 'asset', fileName: `data/${name}`, source });
+      }
+      // The mobile app's API (scripts/app-api.ts, API.md)
+      for (const [name, source] of Object.entries(buildAppApi(CONTENT))) {
+        this.emitFile({ type: 'asset', fileName: `api/v1/${name}`, source });
       }
     },
   };
