@@ -18,7 +18,7 @@ import type { Lang, StringKey } from '@/lib/i18n';
   other than fetching those static files.
 */
 
-export const FALLBACK_IMAGE = '/images/header.jpeg';
+const FALLBACK_IMAGE = '/images/header.jpeg';
 
 // ---------- small helpers ----------
 

@@ -1,6 +1,6 @@
 import { useGallery } from '@/hooks/useGallery';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
-import { FALLBACK_IMAGE, formatDateRange, timingKey } from '@/lib/data';
+import { formatDateRange, timingKey } from '@/lib/data';
 import { useLanguage } from '@/lib/i18n';
 import { BackLink, SectionTitle, Button } from '@/components/UI';
 import { PaintingCard } from '@/components/Cards';
@@ -28,7 +28,6 @@ export default function EventDetailPage({ slug, onBack, onNavigate }: EventDetai
   if (error || !gallery || !event) return <ErrorState message={t('exhibitionNotFound')} />;
 
   const { painters, paintings } = event;
-  const hasCover = event.cover_url !== FALLBACK_IMAGE;
 
   const dateStr = formatDateRange(event.start_date, event.end_date, 'long', lang);
 
@@ -71,23 +70,18 @@ export default function EventDetailPage({ slug, onBack, onNavigate }: EventDetai
           )}
         </div>
 
-        {/* Description, with the exhibition's cover beside it (below it on phones) */}
-        {(event.description || hasCover) && (
-          <div className={`mb-20 ${event.description && hasCover ? 'grid lg:grid-cols-2 gap-10 lg:gap-16 items-start' : 'max-w-3xl'}`}>
+        {/* Description, with the opening video (YouTube) beside it (below it on phones) */}
+        {(event.description || event.youtube) && (
+          <div className={`mb-20 ${event.description && event.youtube ? 'grid lg:grid-cols-2 gap-10 lg:gap-16 items-start' : 'max-w-3xl'}`}>
             {event.description && (
               <p className="text-lg text-ink-soft leading-relaxed whitespace-pre-line">{event.description}</p>
             )}
-            {hasCover && (
-              <img src={event.cover_url} alt={event.title} className="w-full h-auto max-h-[80vh] object-contain bg-cream-dark" loading="lazy" />
+            {event.youtube && (
+              <div>
+                <p className="text-xs tracking-[0.2em] uppercase text-accent mb-4 font-body">{t('openingVideo')}</p>
+                <YouTube id={event.youtube.id} vertical={event.youtube.vertical} title={`${t('openingVideo')}: ${event.title}`} />
+              </div>
             )}
-          </div>
-        )}
-
-        {/* Opening video (YouTube), big, under the text */}
-        {event.youtube && (
-          <div className="mb-20">
-            <SectionTitle eyebrow={t('film')} title={t('openingVideo')} />
-            <YouTube id={event.youtube.id} vertical={event.youtube.vertical} title={`${t('openingVideo')}: ${event.title}`} />
           </div>
         )}
 
