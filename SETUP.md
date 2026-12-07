@@ -221,6 +221,33 @@ the real site they are ignored. With `DEV_MOCK`, the would-be pull request is sh
 leave out `DEV_MOCK` and put `ANTHROPIC_API_KEY=...` and `GITHUB_TOKEN=...` in a file named
 `.dev.vars` (already ignored by git).
 
+## Enquiry emails (contact form and "Inquire about this work")
+
+The contact form on the About page, which "Inquire about this work" opens already filled in,
+and the mobile app send messages to `POST /api/v1/enquiry` (see `API.md`). The Worker
+(`worker/enquiry.ts`) emails each one to the gallery inbox from `noreply@hueartgallery.mn`.
+**Reply-To** is the visitor, so staff just press Reply. A painting enquiry shows the
+painting's title, status, price setting and link.
+
+One step, once:
+
+1. **https://dash.cloudflare.com** → **hueartgallery.mn** → **Email** → **Email Routing** →
+   **Destination addresses**: the gallery Gmail must say **Verified**. (Cloudflare can only send
+   to verified addresses.)
+2. **Workers & Pages** → **hueartgallery** → **Settings** → **Variables and Secrets** → **Add**:
+   type **Secret**, name `GALLERY_INBOX`, value: that Gmail address. **Save**.
+
+It is a secret, not in `wrangler.jsonc`, so the Gmail address doesn't appear in the public
+repo. Until it is set, the form says it can't send and shows the gallery email instead.
+
+Spam protection: a hidden field bots fill in (those messages are dropped), and at most 3
+messages a minute from one IP address (`ENQUIRY_LIMIT` in `wrangler.jsonc`). Branch previews
+have no secrets, so the form there always says it can't send.
+
+Local test: `npx wrangler dev --var GALLERY_INBOX:you@example.com`; each email is saved as an
+`.eml` file under `.wrangler/tmp/email/` instead of being sent (or add `--var DEV_MOCK:1` to
+print it in the terminal).
+
 ## Troubleshooting
 
 | What you see | Fix |
