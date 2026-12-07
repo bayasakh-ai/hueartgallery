@@ -194,6 +194,7 @@ collections:
         collapsed: true
         required: false
         fields:
+          - {label: "YouTube link / YouTube холбоос", name: "youtube", widget: "string", required: false, hint: "Optional, e.g. the opening video. On YouTube: Share → Copy link, then paste it here. Shown as a player on the exhibition page."}
           - {label: "Video / Бичлэг", name: "video", widget: "file", required: false, hint: "Optional. An .mp4 file (keep it small) or a direct link to one."}
           - label: "Artists / Уран бүтээлчид"
             name: "painters"

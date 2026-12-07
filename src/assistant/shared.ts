@@ -69,6 +69,7 @@ export const FIELDS: Record<Kind, FieldDef[]> = {
     f({ id: 'location', path: 'location', mn: 'location_mn', type: 'string', fact: true, label: { en: 'Location', mn: 'Байршил' } }),
     f({ id: 'description', path: 'description', mn: 'description_mn', type: 'text', label: { en: 'Description', mn: 'Тайлбар' } }),
     f({ id: 'painters', path: 'details.painters', type: 'artists', fact: true, label: { en: 'Artists', mn: 'Уран бүтээлчид' } }),
+    f({ id: 'youtube', path: 'details.youtube', type: 'string', fact: true, label: { en: 'YouTube link', mn: 'YouTube холбоос' }, hint: { en: 'e.g. the opening video', mn: 'Жишээ нь нээлтийн бичлэг' } }),
   ],
 };
 
