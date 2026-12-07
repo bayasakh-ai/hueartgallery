@@ -31,5 +31,18 @@
   "home_image": "/images/677917479_122173111820913643_5502921954811167775_n.jpg",
   "email": "hue.artgallery9@gmail.com",
   "hours_note_mn": "11:00-18:00",
-  "about_text": ""
+  "about_text": "",
+  "opening_hours": {
+    "mon": "11:00-18:00",
+    "tue": "11:00-18:00",
+    "wed": "11:00-18:00",
+    "thu": "11:00-18:00",
+    "fri": "11:00-18:00",
+    "sat": "11:00-18:00",
+    "sun": ""
+  },
+  "admission": {
+    "type": "free"
+  },
+  "map_location": "47.90398372507014, 106.9172240708539"
 }

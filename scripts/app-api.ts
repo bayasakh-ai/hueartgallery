@@ -60,6 +60,9 @@ function asset(path: unknown): string {
   return p.includes('/') ? `/${p}` : `/images/${p}`;
 }
 
+/** Groups that langs() leaves alone: their fields are read directly. */
+const RAW_GROUPS = new Set(['floor_plan', 'opening_hours', 'admission']);
+
 /**
   A CMS file's English and Mongolian fields, flat. The CMS keeps optional
   fields in folded groups ("size", "details"); those are lifted to the top.
@@ -74,7 +77,7 @@ function langs(item: Raw): { en: Raw; mn: Raw } {
   const en: Raw = {};
   const mn: Raw = {};
   for (const [k, v] of Object.entries(item)) {
-    if (k === 'floor_plan') continue; // read as it is (floorPlan())
+    if (RAW_GROUPS.has(k)) continue; // read as they are (floorPlan(), visit info)
     if (isObject(v)) {
       const inner = langs(v);
       Object.assign(en, inner.en);
@@ -139,6 +142,69 @@ function floorPlan(raw: Raw, artworkIds: Set<string>) {
       artworkIds.has(p.artwork_id) && p.x !== null && p.y !== null && p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1,
     );
   return { image, pins };
+}
+
+// ---------- visit info (Site Settings) ----------
+
+/** The gallery's time zone. Opening times are local times there. */
+export const TIMEZONE = 'Asia/Ulaanbaatar';
+const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
+type Span = { open: string; close: string };
+
+/** "47.9012, 106.9123" (as Google Maps copies it) -> { lat, lng }, or null. */
+export function mapLocation(v: unknown): { lat: number; lng: number } | null {
+  const m = str(v).match(/^(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)$/);
+  if (!m) return null;
+  const lat = Number(m[1]);
+  const lng = Number(m[2]);
+  return Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? { lat, lng } : null;
+}
+
+const hhmm = (h: string, m: string | undefined): string | null => {
+  const hour = Number(h);
+  const min = m ? Number(m) : 0;
+  return hour <= 24 && min < 60 && !(hour === 24 && min > 0) ? `${String(hour).padStart(2, '0')}:${String(min).padStart(2, '0')}` : null;
+};
+
+/** "11:00-18:00", "11 - 18", "9:30–17:00" -> { open: "11:00", close: "18:00" }; anything else -> null. */
+export function timeSpan(v: unknown): Span | null {
+  const m = str(v).match(/^(\d{1,2})(?::(\d{2}))?\s*[-–—]\s*(\d{1,2})(?::(\d{2}))?$/);
+  if (!m) return null;
+  const open = hhmm(m[1], m[2]);
+  const close = hhmm(m[3], m[4]);
+  return open && close && open < close ? { open, close } : null;
+}
+
+/**
+  Weekly hours and special days, or null when staff haven't filled in any day
+  yet (the app then shows only the text hours). In `weekly` a day is
+  { open, close } or null = closed.
+*/
+function openingHours(raw: Raw) {
+  const oh = isObject(raw.opening_hours) ? raw.opening_hours : {};
+  const weekly = Object.fromEntries(DAYS.map((d) => [d, timeSpan(oh[d])])) as Record<(typeof DAYS)[number], Span | null>;
+  if (!DAYS.some((d) => weekly[d])) return null;
+  const special_days = (Array.isArray(raw.special_days) ? raw.special_days : [])
+    .filter(isObject)
+    .map((d) => {
+      const r = reader(d);
+      const span = timeSpan(d.hours);
+      return { date: str(d.date).slice(0, 10), closed: !span, open: span?.open ?? null, close: span?.close ?? null, note: r.text('note') };
+    })
+    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.date))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  return { timezone: TIMEZONE, weekly, special_days };
+}
+
+/** Entry fee, or null when not set. */
+function admission(raw: Raw) {
+  const a = isObject(raw.admission) ? raw.admission : null;
+  if (!a) return null;
+  const type = str(a.type);
+  const note = reader(a).text('note');
+  if (type !== 'free' && type !== 'paid' && !note.en) return null;
+  const free = type === 'free' ? true : type === 'paid' ? false : null;
+  return { free, price: free === false ? num(a.price) : null, currency: 'MNT' as const, note };
 }
 
 // ---------- building ----------
@@ -248,7 +314,8 @@ export function buildAppApi(contentDir: string): Record<string, string> {
     })
     .filter((x) => x !== null);
 
-  const site = reader(readFile(join(contentDir, 'site.json')));
+  const siteRaw = readFile(join(contentDir, 'site.json'));
+  const site = reader(siteRaw);
   const index = {
     api_version: API_VERSION,
     /** changes on every rebuild: a cheap "has anything changed?" check */
@@ -259,6 +326,11 @@ export function buildAppApi(contentDir: string): Record<string, string> {
       address: site.text('address'),
       hours: site.text('hours'),
       hours_note: site.text('hours_note'),
+      /** { lat, lng } for a map pin, or null */
+      location: mapLocation(site.get('map_location')),
+      /** structured hours for "Open now", or null (then use the text `hours`) */
+      opening_hours: openingHours(siteRaw),
+      admission: admission(siteRaw),
       email: str(site.get('email')),
       phone: str(site.get('phone')),
       instagram: str(site.get('instagram')),

@@ -318,3 +318,48 @@ collections:
           - {label: "Opening hours note (MN) / Цагийн тэмдэглэл (Монгол)", name: "hours_note_mn", widget: "string", required: false}
           - {label: "Instagram link", name: "instagram", widget: "string", required: false}
           - {label: "Facebook link", name: "facebook", widget: "string", required: false}
+
+          # ---- Visit info for the mobile app (scripts/app-api.ts, API.md) ----
+          - label: "Map location / Газрын зураг дээрх байршил"
+            name: "map_location"
+            widget: "string"
+            required: false
+            hint: "For the map pin in the app. In Google Maps, right-click the gallery's entrance and click the numbers at the top to copy them, then paste here, e.g. 47.9012, 106.9123 / Апп дээрх газрын зургийн цэг. Google Maps дээр галерейн хаалган дээр баруун товшиж, дээд талын тоонуудыг хуулж энд буулгана."
+            pattern: ['^\s*-?\d{1,2}(\.\d+)?\s*,\s*-?\d{1,3}(\.\d+)?\s*$', "Paste two numbers with a comma, e.g. 47.9012, 106.9123 / Хоёр тоог таслалаар тусгаарлана"]
+          - label: "Opening hours by day (for the app) / Өдөр бүрийн цагийн хуваарь (апп)"
+            name: "opening_hours"
+            widget: "object"
+            required: false
+            collapsed: true
+            hint: "Lets the app show “Open now”. Write the hours for each open day, like 11:00-18:00. Leave a day empty if the gallery is closed that day. The website keeps showing the text hours above. / Апп дээр “Одоо нээлттэй” гэж харуулна. Нээлттэй өдөр бүрт 11:00-18:00 гэж бичнэ. Амардаг өдрийг хоосон орхино."
+            fields:
+              - {label: "Monday / Даваа", name: "mon", widget: "string", required: false, pattern: ['^\s*\d{1,2}(:\d{2})?\s*[-–—]\s*\d{1,2}(:\d{2})?\s*$', "Write it like 11:00-18:00 / 11:00-18:00 гэж бичнэ"]}
+              - {label: "Tuesday / Мягмар", name: "tue", widget: "string", required: false, pattern: ['^\s*\d{1,2}(:\d{2})?\s*[-–—]\s*\d{1,2}(:\d{2})?\s*$', "Write it like 11:00-18:00 / 11:00-18:00 гэж бичнэ"]}
+              - {label: "Wednesday / Лхагва", name: "wed", widget: "string", required: false, pattern: ['^\s*\d{1,2}(:\d{2})?\s*[-–—]\s*\d{1,2}(:\d{2})?\s*$', "Write it like 11:00-18:00 / 11:00-18:00 гэж бичнэ"]}
+              - {label: "Thursday / Пүрэв", name: "thu", widget: "string", required: false, pattern: ['^\s*\d{1,2}(:\d{2})?\s*[-–—]\s*\d{1,2}(:\d{2})?\s*$', "Write it like 11:00-18:00 / 11:00-18:00 гэж бичнэ"]}
+              - {label: "Friday / Баасан", name: "fri", widget: "string", required: false, pattern: ['^\s*\d{1,2}(:\d{2})?\s*[-–—]\s*\d{1,2}(:\d{2})?\s*$', "Write it like 11:00-18:00 / 11:00-18:00 гэж бичнэ"]}
+              - {label: "Saturday / Бямба", name: "sat", widget: "string", required: false, pattern: ['^\s*\d{1,2}(:\d{2})?\s*[-–—]\s*\d{1,2}(:\d{2})?\s*$', "Write it like 11:00-18:00 / 11:00-18:00 гэж бичнэ"]}
+              - {label: "Sunday / Ням", name: "sun", widget: "string", required: false, pattern: ['^\s*\d{1,2}(:\d{2})?\s*[-–—]\s*\d{1,2}(:\d{2})?\s*$', "Write it like 11:00-18:00 / 11:00-18:00 гэж бичнэ"]}
+          - label: "Holidays and special days / Баяр болон онцгой өдрүүд"
+            name: "special_days"
+            widget: "list"
+            required: false
+            collapsed: true
+            summary: "{{date}} {{hours}}"
+            hint: "Days that differ from the weekly hours, e.g. Tsagaan Sar or Naadam. Leave Hours empty if closed that day. / Долоо хоногийн хуваариас өөр өдрүүд (Цагаан сар, Наадам г.м). Амрах бол цагийг хоосон орхино."
+            fields:
+              - {label: "Date / Огноо", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: true}
+              - {label: "Hours / Цаг", name: "hours", widget: "string", required: false, hint: "Empty = closed / Хоосон = амарна", pattern: ['^\s*\d{1,2}(:\d{2})?\s*[-–—]\s*\d{1,2}(:\d{2})?\s*$', "Write it like 11:00-18:00 / 11:00-18:00 гэж бичнэ"]}
+              - {label: "Note (EN) / Тэмдэглэл (Англи)", name: "note", widget: "string", required: false, hint: "e.g. Tsagaan Sar"}
+              - {label: "Note (MN) / Тэмдэглэл (Монгол)", name: "note_mn", widget: "string", required: false}
+          - label: "Admission / Үзэх төлбөр"
+            name: "admission"
+            widget: "object"
+            required: false
+            collapsed: true
+            hint: "Shown in the app, e.g. “Entry is free”. / Апп дээр харагдана, жишээ нь “Үзэх нь үнэгүй”."
+            fields:
+              - {label: "Entry / Орох", name: "type", widget: "select", required: false, options: [{label: "Free / Үнэгүй", value: "free"}, {label: "Paid / Төлбөртэй", value: "paid"}]}
+              - {label: "Ticket price (₮) / Тасалбарын үнэ (₮)", name: "price", widget: "number", value_type: "int", min: 0, required: false, hint: "Only for Paid. / Зөвхөн төлбөртэй үед."}
+              - {label: "Note (EN) / Тэмдэглэл (Англи)", name: "note", widget: "string", required: false, hint: "e.g. Children under 12 free"}
+              - {label: "Note (MN) / Тэмдэглэл (Монгол)", name: "note_mn", widget: "string", required: false}

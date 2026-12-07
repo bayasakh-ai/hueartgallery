@@ -22,13 +22,14 @@ const LISTS = {
   'content/artists': ['details.education', 'details.education_mn', 'details.awards', 'details.awards_mn'],
   'content/exhibitions': ['gallery_images', 'details.painters', 'details.paintings', 'floor_plan.pins'],
   'content/home.json': ['photos'],
-  'content/site.json': ['home_photos', 'values', 'values_mn'],
+  'content/site.json': ['home_photos', 'values', 'values_mn', 'special_days'],
 };
 // Groups ("More details" etc.) must be objects
 const OBJECTS = {
   'content/paintings': ['size', 'details'],
   'content/artists': ['details'],
   'content/exhibitions': ['details', 'floor_plan'],
+  'content/site.json': ['opening_hours', 'admission'],
 };
 
 const fix = process.argv.includes('--fix');
