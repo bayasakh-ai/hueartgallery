@@ -23,6 +23,16 @@ export interface Env {
   /** Cloudflare rate limiters, one call each per person. */
   PREPARE_LIMIT: RateLimit;
   SUBMIT_LIMIT: RateLimit;
+  /** Enquiries: per visitor IP address. */
+  ENQUIRY_LIMIT?: RateLimit;
+
+  /** Sends enquiry emails (Email Routing "send_email" binding). */
+  EMAIL?: SendEmail;
+  /**
+    Secret: where enquiries go. Must be a verified destination address in
+    Email Routing (the gallery Gmail). Kept out of the repo, which is public.
+  */
+  GALLERY_INBOX?: string;
 
   /**
     Local testing only (.dev.vars). Ignored unless the request is to

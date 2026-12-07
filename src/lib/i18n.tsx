@@ -152,6 +152,13 @@ const strings = {
   yourName: { en: 'Your name', mn: 'Таны нэр' },
   email: { en: 'Email', mn: 'Имэйл' },
   yourEmail: { en: 'Your email', mn: 'Таны имэйл' },
+  phoneOptional: { en: 'Phone (optional)', mn: 'Утас (заавал биш)' },
+  yourPhone: { en: 'Your phone number', mn: 'Таны утасны дугаар' },
+  badEmail: { en: 'Please check your email address.', mn: 'Имэйл хаягаа шалгана уу.' },
+  tooManyMessages: {
+    en: 'Too many messages. Please wait a minute and try again.',
+    mn: 'Хэт олон мессеж илгээлээ. Нэг минут хүлээгээд дахин оролдоно уу.',
+  },
   message: { en: 'Message', mn: 'Мессеж' },
   howCanWeHelp: { en: 'How can we help?', mn: 'Бид танд юугаар туслах вэ?' },
   fillAllFields: { en: 'Please fill in all fields.', mn: 'Бүх талбарыг бөглөнө үү.' },

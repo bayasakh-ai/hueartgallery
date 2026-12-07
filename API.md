@@ -8,6 +8,7 @@ after staff save something in the admin.
     GET /api/v1/exhibitions.json    { "exhibitions": [...] }, newest first
     GET /api/v1/artists.json        { "artists": [...] }
     GET /api/v1/artworks.json       { "artworks": [...] }
+    POST /api/v1/enquiry            send a price enquiry or message to the gallery
 
 Base address: `https://hueartgallery.mn` (also in `index.json` as `site_url`).
 The old `hueartgallery.bayasakhenkhtsetseg.workers.dev` address still answers
@@ -131,6 +132,51 @@ the artwork, take the last part of the path and look it up in `artworks.json`.
 
 Deleting a painting in the admin and adding it again can give it a different
 id, which breaks QR codes already printed for it. Edit it instead.
+
+## Enquiries (`POST /api/v1/enquiry`)
+
+For the "Enquire for price" / "Үнийг лавлах" button and a general contact form. The
+gallery gets it as an email and answers the visitor by email (or phone, if given).
+
+```http
+POST https://hueartgallery.mn/api/v1/enquiry
+Content-Type: application/json
+
+{
+  "name": "Bat",
+  "email": "bat@example.com",
+  "phone": "99112233",
+  "message": "Hello, I'm interested in \"Aura\" by Batjin.B.",
+  "artwork_id": "aura",
+  "lang": "mn",
+  "source": "app",
+  "website": ""
+}
+```
+
+| field        | required | notes                                                                 |
+|--------------|----------|-----------------------------------------------------------------------|
+| `name`       | yes      | up to 100 characters                                                  |
+| `email`      | yes      | the visitor's address; staff reply to it                              |
+| `message`    | yes      | up to 5000 characters                                                 |
+| `phone`      | no       | up to 40 characters                                                   |
+| `artwork_id` | no       | an `artworks.json` id. Makes it a price enquiry: the email shows the title, status, price and link |
+| `lang`       | no       | `"en"` or `"mn"`, the language the visitor used                       |
+| `source`     | no       | `"app"` from the app (the website sends `"web"`)                      |
+| `website`    | no       | spam trap: always send `""`. If it isn't empty the message is dropped (the answer still says ok) |
+
+Answers (JSON):
+
+| status | body                                                        | show the visitor |
+|--------|-------------------------------------------------------------|------------------|
+| 200    | `{ "ok": true }`                                            | "Thank you / Баярлалаа", the gallery will reply |
+| 400    | `{ "ok": false, "error": "invalid", "message": "..." }`     | a field is missing or the email looks wrong |
+| 429    | `{ "ok": false, "error": "rate_limited", ... }`             | "Please wait a minute" (limit: 3 a minute per IP address) |
+| 503 / 502 | `{ "ok": false, "error": "unavailable" / "send_failed", ... }` | offer to email the gallery (`gallery.email` in `index.json`) |
+
+`message` in an error is English, for logs; show your own bilingual text. Prefill the
+message from the artwork, like the website does ("Сайн байна уу, Б.Батжин зураачийн
+"Аура" бүтээлийг сонирхож байна."). Browsers on other sites may call it too (CORS is open).
 
 ## Exhibition
 

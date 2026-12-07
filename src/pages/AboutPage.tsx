@@ -13,24 +13,30 @@ interface AboutPageProps {
   inquirePainting?: string;
 }
 
-// Netlify Forms: the form is declared in index.html, and this posts to it.
-async function sendToNetlify(fields: Record<string, string>) {
-  const res = await fetch('/', {
+// Sent to the gallery by email (worker/enquiry.ts, API.md "Enquiries").
+class EnquiryError extends Error {
+  constructor(public code: string) {
+    super(code);
+  }
+}
+async function sendEnquiry(fields: Record<string, string>) {
+  const res = await fetch('/api/v1/enquiry', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ 'form-name': 'contact', ...fields }).toString(),
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...fields, source: 'web' }),
   });
-  if (!res.ok) throw new Error('Form submission failed');
+  const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+  if (!res.ok || !data?.ok) throw new EnquiryError(data?.error ?? 'send_failed');
 }
 
 export default function AboutPage({ inquirePainting }: AboutPageProps) {
   const { gallery, loading, error } = useGallery();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
   const asked = gallery?.paintings.find((p) => p.slug === inquirePainting);
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', message: '', website: '' });
   const [touchedMessage, setTouchedMessage] = useState(false);
   const { ref, visible } = useReveal<HTMLDivElement>();
 
@@ -55,18 +61,23 @@ export default function AboutPage({ inquirePainting }: AboutPageProps) {
     }
     setSubmitting(true);
     try {
-      await sendToNetlify({
+      await sendEnquiry({
         name: form.name,
         email: form.email,
+        phone: form.phone,
         message,
-        painting: asked?.title ?? '',
-        'bot-field': '',
+        artwork_id: asked?.slug ?? '',
+        lang,
+        website: form.website,
       });
       setSubmitted(true);
-      setForm({ name: '', email: '', message: '' });
+      setForm({ name: '', email: '', phone: '', message: '', website: '' });
       setTouchedMessage(false);
-    } catch {
-      setFormError(site.email ? t('sendFailedEmail', { email: site.email }) : t('sendFailed'));
+    } catch (err) {
+      const code = err instanceof EnquiryError ? err.code : '';
+      if (code === 'invalid' && !/^\S+@\S+\.\S+$/.test(form.email.trim())) setFormError(t('badEmail'));
+      else if (code === 'rate_limited') setFormError(t('tooManyMessages'));
+      else setFormError(site.email ? t('sendFailedEmail', { email: site.email }) : t('sendFailed'));
     } finally {
       setSubmitting(false);
     }
@@ -219,6 +230,29 @@ export default function AboutPage({ inquirePainting }: AboutPageProps) {
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     className="w-full bg-transparent border-b border-line py-3 text-ink focus:outline-none focus:border-accent transition-colors"
                     placeholder={t('yourEmail')}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="c-phone" className="text-xs tracking-[0.15em] uppercase text-ink-muted mb-2 block font-body">{t('phoneOptional')}</label>
+                  <input
+                    id="c-phone"
+                    type="tel"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    className="w-full bg-transparent border-b border-line py-3 text-ink focus:outline-none focus:border-accent transition-colors"
+                    placeholder={t('yourPhone')}
+                  />
+                </div>
+                {/* Hidden from people; bots fill it in and their message is dropped. */}
+                <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                  <label htmlFor="c-website">Website</label>
+                  <input
+                    id="c-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form.website}
+                    onChange={(e) => setForm({ ...form, website: e.target.value })}
                   />
                 </div>
                 <div>

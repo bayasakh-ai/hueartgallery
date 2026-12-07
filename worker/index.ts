@@ -9,12 +9,16 @@
     GET  /api/assistant/diagnose    checks the connection to the Claude API (troubleshooting)
     POST /api/assistant/prepare     photos + notes -> Claude -> fields or questions
     POST /api/assistant/submit      reviewed fields + photos -> branch + pull request
+
+  It also runs for POST /api/v1/enquiry (worker/enquiry.ts): price enquiries
+  and contact messages from the website and the app, emailed to the gallery.
 */
 import { AccessError, isLocal, staffEmail } from './access';
 import { askClaude, checkResult, UserFacingError, type ArtistRef, type ExhibitionRef, type PrepareContext } from './claude';
 import { GitHub, type NewFile } from './github';
 import { mockClaude, MockGitHub } from './mocks';
 import { diagnose } from './diagnose';
+import { enquiry } from './enquiry';
 import type { Env } from './env';
 import {
   FIELDS,
@@ -41,6 +45,7 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     try {
+      if (url.pathname === '/api/v1/enquiry') return await enquiry(request, env);
       if (url.pathname === '/assistant') return Response.redirect(`${url.origin}/assistant/`, 308);
       if (url.pathname.startsWith('/assistant/')) return await page(request, env);
       if (url.pathname.startsWith('/api/assistant/')) return await api(request, env, url);
