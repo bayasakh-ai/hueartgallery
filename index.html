@@ -8,8 +8,27 @@
     <meta name="description" content="Hue Art Gallery: paintings, painters and exhibitions." />
     <meta property="og:title" content="Hue Art Gallery" />
     <meta property="og:description" content="Paintings, painters and exhibitions." />
-    <meta property="og:image" content="https://hueartgallery.netlify.app/images/header_logo.png" />
+    <meta property="og:image" content="https://hueartgallery.mn/images/header_logo.png" />
+    <meta property="og:url" content="https://hueartgallery.mn/" />
+    <meta property="og:site_name" content="Hue Art Gallery" />
     <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://hueartgallery.mn/" />
+    <script>
+      // The site's address is https://hueartgallery.mn. Visitors who open the
+      // old workers.dev address or www. are sent there (same page), and the
+      // canonical link names the page's address on the main domain.
+      (function () {
+        var MAIN = 'hueartgallery.mn';
+        var OLD = ['hueartgallery.bayasakhenkhtsetseg.workers.dev', 'www.hueartgallery.mn'];
+        var l = window.location;
+        if (OLD.indexOf(l.hostname) !== -1) {
+          l.replace('https://' + MAIN + l.pathname + l.search + l.hash);
+          return;
+        }
+        var c = document.querySelector('link[rel="canonical"]');
+        if (c) c.setAttribute('href', 'https://' + MAIN + l.pathname);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

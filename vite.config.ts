@@ -4,7 +4,7 @@ import { fileURLToPath, URL } from 'node:url';
 import { existsSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { join } from 'node:path';
-import { buildAppApi } from './scripts/app-api';
+import { buildAppApi, SITE_URL } from './scripts/app-api';
 
 /*
   The CMS (public/admin) saves one JSON file per item in content/:
@@ -155,6 +155,18 @@ function previewStyles(): Plugin {
   };
 }
 
+/** sitemap.xml: the fixed pages plus each painting, painter and exhibition page (their `url` in the app API). */
+function sitemap(api: Record<string, string>): string {
+  const paths = ['/', '/paintings', '/painters', '/events', '/about'];
+  for (const [file, key] of [['artworks.json', 'artworks'], ['artists.json', 'artists'], ['exhibitions.json', 'exhibitions']]) {
+    const items = (JSON.parse(api[file] ?? '{}')[key] ?? []) as { url?: string }[];
+    for (const item of items) if (item.url) paths.push(item.url);
+  }
+  const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const urls = paths.map((p) => `  <url><loc>${esc(SITE_URL + p)}</loc></url>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
 function contentData(): Plugin {
   return {
     name: 'content-data',
@@ -175,9 +187,17 @@ function contentData(): Plugin {
         if (source) this.emitFile({ type: 'asset', fileName: `data/${name}`, source });
       }
       // The mobile app's API (scripts/app-api.ts, API.md)
-      for (const [name, source] of Object.entries(buildAppApi(CONTENT))) {
+      const api = buildAppApi(CONTENT);
+      for (const [name, source] of Object.entries(api)) {
         this.emitFile({ type: 'asset', fileName: `api/v1/${name}`, source });
       }
+      // For search engines: every page on the main domain, and where to find the list.
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(api) });
+      this.emitFile({
+        type: 'asset',
+        fileName: 'robots.txt',
+        source: `User-agent: *\nDisallow: /admin/\nDisallow: /assistant/\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+      });
     },
   };
 }

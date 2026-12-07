@@ -19,7 +19,9 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const API_VERSION = 1;
+/** The site's own address (custom domain on the Cloudflare Worker). */
+export const SITE_URL = 'https://hueartgallery.mn';
+const API_VERSION = 1;
 
 type Raw = Record<string, unknown>;
 export type Bilingual = { en: string; mn: string };
@@ -320,6 +322,8 @@ export function buildAppApi(contentDir: string): Record<string, string> {
     api_version: API_VERSION,
     /** changes on every rebuild: a cheap "has anything changed?" check */
     generated_at: new Date().toISOString(),
+    /** the site's address: every path in these files is relative to it */
+    site_url: SITE_URL,
     gallery: {
       name: site.text('name'),
       tagline: site.text('tagline'),

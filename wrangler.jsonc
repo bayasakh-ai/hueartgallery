@@ -8,6 +8,15 @@
   // Worker logs in the dashboard (Workers & Pages -> hueartgallery -> Logs),
   // e.g. why a Claude or GitHub call failed.
   "observability": { "enabled": true },
+  // The site's address. Listed here so a deploy keeps them (they were first
+  // added in the dashboard). www and the old workers.dev address are sent to
+  // https://hueartgallery.mn by a script in index.html; workers.dev stays on
+  // so the admin and assistant keep working there while they move.
+  "routes": [
+    { "pattern": "hueartgallery.mn", "custom_domain": true },
+    { "pattern": "www.hueartgallery.mn", "custom_domain": true },
+  ],
+  "workers_dev": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
