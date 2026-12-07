@@ -12,7 +12,11 @@
     "awards": [
       "Honored Artist of Mongolia"
     ],
-    "education_mn": "Соёл Урлагийн Их сургууль",
-    "education": "School of Fine Arts at the Mongolian University of Arts and Culture"
+    "education_mn": [
+      "Соёл Урлагийн Их сургууль"
+    ],
+    "education": [
+      "School of Fine Arts at the Mongolian University of Arts and Culture"
+    ]
   }
 }
