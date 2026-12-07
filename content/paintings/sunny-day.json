@@ -1,0 +1,26 @@
+{
+  "size": {
+    "year": 2026,
+    "width_cm": 80,
+    "height_cm": 60
+  },
+  "details": {
+    "medium": "Oil on canvas",
+    "medium_mn": "Зотон дээр тосон будаг",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  },
+  "exhibitions": [
+    "150-paintings-solo-by-narangerel-ts"
+  ],
+  "title_mn": "Нартай өдөр",
+  "painter": "narangerel",
+  "price_display": "enquire",
+  "status": "available",
+  "title": "Sunny day ",
+  "image": "/images/img_0481.jpg"
+}
