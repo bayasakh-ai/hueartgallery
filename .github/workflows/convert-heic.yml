@@ -1,0 +1,44 @@
+# iPhone photos (HEIC) only show in Safari. When one is uploaded through the
+# admin, turn it into a JPEG and point the painting/artist/exhibition at it,
+# so it shows in every browser. See scripts/convert-heic.mjs.
+name: Convert iPhone photos (HEIC) to JPEG
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/images/**.heic'
+      - 'public/images/**.HEIC'
+      - 'public/images/**.heif'
+      - 'public/images/**.HEIF'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: convert-heic
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npm run convert:heic
+      - name: Commit the JPEGs
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Nothing to commit."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A public/images content
+          git commit -m "Convert iPhone photos (HEIC) to JPEG"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
