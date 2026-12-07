@@ -25,6 +25,8 @@ interface Route {
   Real URLs, no extra library:
     /  /events  /events/<slug>  /painters  /painters/<slug>
     /paintings  /paintings?exhibition=<slug>  /paintings/<slug>  /about
+    /p/<slug>   short painting link printed as a QR code next to the work
+                (shows /paintings/<slug>; the mobile app opens these itself)
   Links can be shared, and the browser's Back button and Refresh work.
   (netlify.toml sends every unknown path to index.html so refresh works live.)
 */
@@ -53,6 +55,10 @@ function parseLocation(): Route {
   const parts = window.location.pathname.split('/').filter(Boolean).map(decodeURIComponent);
   const [section, slug] = parts;
   if (!section) return { page: 'home' };
+  if (section === 'p' && slug) {
+    window.history.replaceState(null, '', `/paintings/${encodeURIComponent(slug)}`);
+    return { page: 'painting-detail', slug };
+  }
   if (slug && DETAIL[section]) return { page: DETAIL[section], slug };
   if (LIST[section]) {
     const query = new URLSearchParams(window.location.search);

@@ -212,7 +212,8 @@
     var image = img(p.image);
     var images = [image].concat(list(p.photos).map(img)).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
     var painter = artistByKey(painters, text(p.painter), lang);
-    var price = num(p.price) || 0;
+    // "Price display: Enquire for price" hides the price on the site.
+    var price = text(p.price_display) === 'enquire' ? 0 : num(p.price) || 0;
     return {
       title: text(p.title),
       status: status,
