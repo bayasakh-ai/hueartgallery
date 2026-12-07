@@ -5,8 +5,8 @@
     "height_cm": 100
   },
   "details": {
-    "medium": "Pigment and ink on silk",
-    "medium_mn": "Торгон дээр бэх, шороон будаг",
+    "medium": "Pigment and ink on canvas",
+    "medium_mn": "Зотон дээр бэх, шороон будаг",
     "frame": "Unframed",
     "frame_mn": "Жаазгүй",
     "signature": "Yes",
@@ -20,7 +20,7 @@
   "title_mn": "Эх нутаг- 2",
   "price": 0,
   "painter": "soyolmaa-ts",
-  "price_display": "show",
+  "price_display": "enquire",
   "status": "available",
   "title": "Homeland 2",
   "image": "/images/img_9414.jpg"
