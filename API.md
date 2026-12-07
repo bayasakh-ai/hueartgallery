@@ -95,7 +95,7 @@ the map app with an address search instead.
   "title": { "en": "Aura", "mn": "Аура" },
   "artist_id": "batjin-b",
   "exhibition_ids": ["hues-of-time-solo-exhibition-by-artist-batjin-b"],
-  "images": ["/images/img_1931.heic"],
+  "images": ["/images/img_1931.jpg"],
   "status": "available",
   "price": { "display": "enquire", "amount": null, "currency": "MNT" },
   "year": 2025, "width_cm": 80, "height_cm": 200,
@@ -183,5 +183,5 @@ not pinned simply have no pin.
 
 ## Known gaps
 
-- A few photos are `.heic` (iPhone format). iOS shows them; Android and most
-  browsers don't. Re-upload those as JPEG in the admin.
+- Photos are JPEG, PNG or WebP. iPhone `.heic` uploads are turned into JPEG
+  automatically after each admin save (`.github/workflows/convert-heic.yml`).
