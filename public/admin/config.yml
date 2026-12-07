@@ -197,6 +197,15 @@ collections:
         widget: "list"
         required: false
         field: {label: "Photo / Зураг", name: "photo", widget: "image"}
+      - label: "Floor plan / Давхрын зураг"
+        name: "floor_plan"
+        widget: "object"
+        collapsed: true
+        required: false
+        hint: "For the mobile app: a map of where each painting hangs. / Гар утасны аппад: зураг бүр хаана өлгөгдсөнийг харуулах зураглал."
+        fields:
+          - {label: "Floor plan picture / Давхрын зураг", name: "image", widget: "image", required: false, hint: "Any drawing or photo of the room from above. You can replace it later; the pins stay where they are on the picture. / Танхимын дээрээс харсан ямар ч зураг байж болно. Дараа нь сольж болно."}
+          - {label: "Where the paintings hang / Зургуудын байршил", name: "pins", widget: "floorplan_pins", required: false}
       - label: "More details / Нэмэлт мэдээлэл"
         name: "details"
         widget: "object"

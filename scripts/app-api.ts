@@ -74,6 +74,7 @@ function langs(item: Raw): { en: Raw; mn: Raw } {
   const en: Raw = {};
   const mn: Raw = {};
   for (const [k, v] of Object.entries(item)) {
+    if (k === 'floor_plan') continue; // read as it is (floorPlan())
     if (isObject(v)) {
       const inner = langs(v);
       Object.assign(en, inner.en);
@@ -120,6 +121,24 @@ function youtube(link: string): { id: string; url: string; vertical: boolean } |
     /^(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/i,
   );
   return m ? { id: m[1], url: `https://www.youtube.com/watch?v=${m[1]}`, vertical: /\/shorts\//i.test(link) } : null;
+}
+
+/**
+  An exhibition's floor plan (admin: "Floor plan / Давхрын зураг", editor in
+  public/admin/floorplan.js), or null. x and y are 0..1 from the picture's
+  top-left corner. Pins of deleted paintings are left out.
+*/
+function floorPlan(raw: Raw, artworkIds: Set<string>) {
+  const fp = isObject(raw.floor_plan) ? raw.floor_plan : null;
+  const image = asset(fp?.image);
+  if (!fp || !image) return null;
+  const pins = (Array.isArray(fp.pins) ? fp.pins : [])
+    .filter(isObject)
+    .map((p) => ({ artwork_id: str(p.painting).normalize('NFC'), x: num(p.x), y: num(p.y) }))
+    .filter((p): p is { artwork_id: string; x: number; y: number } =>
+      artworkIds.has(p.artwork_id) && p.x !== null && p.y !== null && p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1,
+    );
+  return { image, pins };
 }
 
 // ---------- building ----------
@@ -177,6 +196,7 @@ export function buildAppApi(contentDir: string): Record<string, string> {
     })
     .filter((x) => x !== null);
 
+  const knownArtworks = new Set(artworks.map((a) => a.id));
   const exhibitions = rawExhibitions
     .map((raw) => {
       const r = reader(raw);
@@ -201,6 +221,7 @@ export function buildAppApi(contentDir: string): Record<string, string> {
         artist_ids: pick(artistId, strList(r.get('painters'))),
         // Linked on the exhibition, then the paintings that name this exhibition.
         artwork_ids: Array.from(new Set([...linked, ...artworks.filter((a) => a.exhibition_ids.includes(raw.id)).map((a) => a.id)])),
+        floor_plan: floorPlan(raw, knownArtworks),
         url: `/events/${encodeURIComponent(raw.id)}`,
       };
     })
