@@ -1,0 +1,26 @@
+{
+  "size": {
+    "year": 2026,
+    "width_cm": 80,
+    "height_cm": 80
+  },
+  "details": {
+    "medium": "Pigment on silk",
+    "medium_mn": "Торгон дээр шороон будаг",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  },
+  "exhibitions": [
+    "beyond-the-mirage-solo-exhibition-by-soyolmaa-ts"
+  ],
+  "title_mn": "Гэгээрэл",
+  "painter": "soyolmaa-ts",
+  "price_display": "enquire",
+  "status": "available",
+  "title": "Enlightenment ",
+  "image": "/images/img_9442.jpg"
+}
