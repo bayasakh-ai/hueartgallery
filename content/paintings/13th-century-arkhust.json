@@ -1,0 +1,26 @@
+{
+  "size": {
+    "width_cm": 60,
+    "height_cm": 40
+  },
+  "details": {
+    "medium": "Oil on canvas",
+    "medium_mn": "Зотон дээр тосон будаг",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "crystal-of-the-sun-2-solo-exhibition-by-adiyabazar-n"
+  ],
+  "title_mn": "13-р зуун- Архуст ",
+  "price": 0,
+  "painter": "adiyabazar-n",
+  "price_display": "enquire",
+  "status": "available",
+  "title": "13th Century- Arkhust",
+  "image": "/images/img_2273.jpg"
+}
