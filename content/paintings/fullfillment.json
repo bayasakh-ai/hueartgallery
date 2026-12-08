@@ -1,0 +1,29 @@
+{
+  "size": {
+    "year": 2023,
+    "width_cm": 90,
+    "height_cm": 70
+  },
+  "photos": [
+    "/images/img_1381-2.jpg"
+  ],
+  "details": {
+    "medium_mn": "Зотон дээр холимог техник",
+    "medium": "Mixed media on canvas",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно",
+    "signature": "Yes",
+    "signature_mn": "Тийм "
+  },
+  "exhibitions": [
+    "mongol-2-solo-exhibition-by-tsegmed-ts"
+  ],
+  "title_mn": "Дүүрэн төгс",
+  "painter": "tsegmed",
+  "price_display": "show",
+  "status": "sold",
+  "title": "Fullfillment",
+  "image": "/images/img_1115.jpg"
+}
