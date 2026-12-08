@@ -1,0 +1,27 @@
+{
+  "size": {
+    "year": 2020,
+    "width_cm": 250,
+    "height_cm": 170
+  },
+  "photos": [],
+  "details": {
+    "medium": "Oil on canvas",
+    "medium_mn": "Зотон дээр тосон будаг ",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "hue-joint-exhibition"
+  ],
+  "title_mn": "Тэнгэрийн морьд ",
+  "painter": "batmunkh-d",
+  "price_display": "enquire",
+  "status": "available",
+  "title": "Celestial horses ",
+  "image": "/images/img_1876-2.heic"
+}
