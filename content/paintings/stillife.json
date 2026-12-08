@@ -1,0 +1,25 @@
+{
+  "size": {
+    "width_cm": 100,
+    "height_cm": 100
+  },
+  "details": {
+    "medium_mn": "Зотон дээр тосон будаг",
+    "medium": "Oil on canvas",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "hue-joint-exhibition"
+  ],
+  "title_mn": "Stillife",
+  "painter": "enkhtaivan-o",
+  "price_display": "enquire",
+  "status": "available",
+  "title": "Stillife",
+  "image": "/images/img_1864.heic"
+}
