@@ -1,0 +1,26 @@
+{
+  "size": {
+    "width_cm": 160,
+    "height_cm": 160,
+    "year": 2025
+  },
+  "details": {
+    "medium": "Oil on canvas",
+    "medium_mn": "Зотон дээр тосон будаг",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  },
+  "exhibitions": [
+    "hue-joint-exhibition"
+  ],
+  "title_mn": "Шунх ",
+  "painter": "enkhtaivan-o",
+  "price_display": "enquire",
+  "status": "available",
+  "title": "Shunkh",
+  "image": "/images/img_1863.heic"
+}
