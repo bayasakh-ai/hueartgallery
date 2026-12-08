@@ -1,0 +1,27 @@
+{
+  "size": {
+    "year": 2026,
+    "width_cm": 80,
+    "height_cm": 100
+  },
+  "details": {
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно",
+    "medium": "Mixed media on canvas",
+    "medium_mn": "Зотон дээр холимог техник",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм "
+  },
+  "exhibitions": [
+    "mongol-2-solo-exhibition-by-tsegmed-ts"
+  ],
+  "title_mn": "Учирах заяа",
+  "price": 0,
+  "painter": "tsegmed",
+  "price_display": "show",
+  "status": "sold",
+  "title": "Meant to meet",
+  "image": "/images/img_1103.jpg"
+}
