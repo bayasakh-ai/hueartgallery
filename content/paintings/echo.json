@@ -1,0 +1,25 @@
+{
+  "size": {
+    "height_cm": 120,
+    "width_cm": 120
+  },
+  "details": {
+    "medium": "Oil on canvas",
+    "medium_mn": "Зотон дээр тосон будаг",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "hue-joint-exhibition"
+  ],
+  "title_mn": "Echo",
+  "painter": "enkhtaivan-o",
+  "price_display": "enquire",
+  "status": "available",
+  "title": "Echo",
+  "image": "/images/att.i9depvedpgi0vhrpv0xaoff88turmtcftmkousm3kle.jpg"
+}
