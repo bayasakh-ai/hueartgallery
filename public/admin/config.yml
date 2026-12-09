@@ -364,3 +364,975 @@ collections:
               - {label: "Ticket price (₮) / Тасалбарын үнэ (₮)", name: "price", widget: "number", value_type: "int", min: 0, required: false, hint: "Only for Paid. / Зөвхөн төлбөртэй үед."}
               - {label: "Note (EN) / Тэмдэглэл (Англи)", name: "note", widget: "string", required: false, hint: "e.g. Children under 12 free"}
               - {label: "Note (MN) / Тэмдэглэл (Монгол)", name: "note_mn", widget: "string", required: false}
+      # BEGIN site labels - made by `npm run sync:labels`, do not edit by hand
+      - name: "site_labels"
+        label: "Site labels / Сайтын бичвэр"
+        file: "content/labels.json"
+        format: "json"
+        description: "The fixed text on the site: menu, buttons, headings, badges, form messages. Leave a box empty to use the built-in text. / Сайтын тогтмол бичвэр: цэс, товч, гарчиг, төлөв, маягтын мэдэгдэл. Хоосон үлдээвэл үндсэн бичвэр харагдана."
+        fields:
+          - label: "Menu & footer / Цэс, хөл хэсэг"
+            name: "nav"
+            widget: "object"
+            collapsed: true
+            required: false
+            fields:
+              - label: "Home / Нүүр"
+                name: "home"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Exhibition / Үзэсгэлэн"
+                name: "events"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Artist / Уран бүтээлч"
+                name: "painters"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Paintings / Уран зураг"
+                name: "paintings"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "About Us / Бидний тухай"
+                name: "about"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Navigate / Цэс"
+                name: "navigate"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Visit / Зочлох"
+                name: "visit"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "All rights reserved. / Бүх эрх хуулиар хамгаалагдсан."
+                name: "allRights"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Language / Хэл"
+                name: "language"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+          - label: "Painting status & price / Зургийн төлөв, үнэ"
+            name: "status"
+            widget: "object"
+            collapsed: true
+            required: false
+            fields:
+              - label: "Available / Худалдаанд байгаа"
+                name: "available"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Reserved / Захиалгатай"
+                name: "reserved"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Sold / Худалдаалагдсан"
+                name: "sold"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Price on request / Үнийг лавлана уу"
+                name: "priceOnRequest"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "{n} work available / {n} бүтээл худалдаанд байна"
+                name: "worksAvailableOne"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false, hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "{n} works available / {n} бүтээл худалдаанд байна"
+                name: "worksAvailableMany"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false, hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "{n} work / {n} бүтээл"
+                name: "worksOne"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false, hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "{n} works / {n} бүтээл"
+                name: "worksMany"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false, hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+          - label: "Home page / Нүүр хуудас"
+            name: "home"
+            widget: "object"
+            collapsed: true
+            required: false
+            fields:
+              - label: "Exhibition Details / Дэлгэрэнгүй"
+                name: "exhibitionDetails"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "View Collection / Цуглуулга үзэх"
+                name: "viewCollection"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Explore Artists / Уран бүтээлчидтэй танилцах"
+                name: "exploreArtists"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Works from the exhibition / Үзэсгэлэнгийн бүтээлүүд"
+                name: "worksFromExhibition"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Show all paintings / Бүх уран зургийг харах"
+                name: "showAllPaintings"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Welcome to {name} / {name}-д тавтай морил"
+                name: "welcomeTo"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false, hint: "Keep as is: {name} = the gallery name. / Хэвээр үлдээнэ: {name} = галерейн нэр."}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Artists / Уран бүтээлчид"
+                name: "artistsEyebrow"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Featured Artists / Онцлох уран бүтээлчид"
+                name: "featuredArtists"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "View All / Бүгдийг үзэх"
+                name: "viewAll"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "View All Artists / Бүх уран бүтээлчид"
+                name: "viewAllArtists"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Available Now / Худалдаанд байгаа"
+                name: "availableNow"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Selected Paintings / Сонгосон бүтээлүүд"
+                name: "selectedPaintings"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "View All Paintings / Бүх уран зураг"
+                name: "viewAllPaintings"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+          - label: "Exhibitions / Үзэсгэлэн"
+            name: "exhibitions"
+            widget: "object"
+            collapsed: true
+            required: false
+            fields:
+              - label: "Exhibitions / Үзэсгэлэнгүүд"
+                name: "exhibitionsEyebrow"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Current, upcoming and past exhibitions at {name}. / {name}-ийн одоо болж буй, удахгүй болох болон өнгөрсөн үзэсгэлэнгүүд."
+                name: "exhibitionsIntro"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false, hint: "Keep as is: {name} = the gallery name. / Хэвээр үлдээнэ: {name} = галерейн нэр."}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Exhibition / Үзэсгэлэн"
+                name: "exhibition"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "All Exhibitions / Бүх үзэсгэлэн"
+                name: "allExhibitions"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Back to Exhibitions / Үзэсгэлэн рүү буцах"
+                name: "backToExhibitions"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Upcoming / Удахгүй болох"
+                name: "timingUpcoming"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "On now / Одоо болж буй"
+                name: "timingCurrent"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Ended / Дууссан"
+                name: "timingPast"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "{timing} Exhibition / {timing} үзэсгэлэн"
+                name: "timedExhibition"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false, hint: "Keep as is: {timing} = Upcoming / On now / Ended. / Хэвээр үлдээнэ: {timing} = Удахгүй болох / Одоо болж буй / Дууссан."}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Dates / Огноо"
+                name: "dates"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Location / Байршил"
+                name: "location"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Gallery / Галерей"
+                name: "galleryEyebrow"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Exhibition Views / Үзэсгэлэнгийн зургууд"
+                name: "exhibitionViews"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Film / Бичлэг"
+                name: "film"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Exhibition Video / Үзэсгэлэнгийн бичлэг"
+                name: "exhibitionVideo"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Opening Video / Нээлтийн бичлэг"
+                name: "openingVideo"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "On View / Дэлгэгдсэн"
+                name: "onView"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Selected Artworks / Сонгосон бүтээлүүд"
+                name: "selectedArtworks"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+          - label: "Artists / Уран бүтээлчид"
+            name: "artists"
+            widget: "object"
+            collapsed: true
+            required: false
+            fields:
+              - label: "The artists shown at {name}. / {name}-д бүтээлээ дэлгэсэн уран бүтээлчид."
+                name: "artistsIntro"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false, hint: "Keep as is: {name} = the gallery name. / Хэвээр үлдээнэ: {name} = галерейн нэр."}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "All Artists / Бүх уран бүтээлч"
+                name: "allArtists"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Back to Artists / Уран бүтээлчид рүү буцах"
+                name: "backToArtists"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Biography / Намтар"
+                name: "biography"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Education / Боловсрол"
+                name: "education"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Artistic Style / Уран бүтээлийн хэв маяг"
+                name: "artisticStyle"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Awards & Recognition / Шагнал, өргөмжлөл"
+                name: "awards"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Artist Statement / Уран бүтээлчийн үг"
+                name: "artistStatement"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Catalogue / Каталог"
+                name: "catalogue"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Gallery of Works / Бүтээлүүд"
+                name: "galleryOfWorks"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Available for Sale / Худалдаанд байгаа"
+                name: "availableForSale"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Current Works / Одоогийн бүтээлүүд"
+                name: "currentWorks"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+          - label: "Paintings & filters / Уран зураг, шүүлтүүр"
+            name: "paintings"
+            widget: "object"
+            collapsed: true
+            required: false
+            fields:
+              - label: "Browse our collection of paintings. Contact the gallery to arrange a viewing or to ask about a work. / Манай уран зургийн цуглуулгатай танилцана уу. Бүтээлийг биечлэн үзэх эсвэл лавлах бол галерейтай холбогдоорой."
+                name: "paintingsIntro"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "All Paintings / Бүх уран зураг"
+                name: "allPaintings"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Back to Paintings / Уран зураг руу буцах"
+                name: "backToPaintings"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Year / Он"
+                name: "year"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Medium / Материал"
+                name: "medium"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Dimensions / Хэмжээ"
+                name: "dimensions"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Frame / Хүрээ"
+                name: "frame"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Signature / Гарын үсэг"
+                name: "signature"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Authenticity / Жинхэнэ эсэх"
+                name: "authenticity"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Price / Үнэ"
+                name: "price"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "About this work / Бүтээлийн тухай"
+                name: "aboutThisWork"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Inquire about this work / Энэ бүтээлийн талаар лавлах"
+                name: "inquire"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "More by this artist / Энэ уран бүтээлчийн бусад бүтээл"
+                name: "moreByArtist"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Related Works / Холбоотой бүтээлүүд"
+                name: "relatedWorks"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Click to enlarge / Томруулж үзэх"
+                name: "openGallery"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Filters / Шүүлтүүр"
+                name: "filters"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Newest first / Шинэ нь эхэндээ"
+                name: "sortNewest"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Oldest first / Хуучин нь эхэндээ"
+                name: "sortOldest"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Price: Low to High / Үнэ: багаас их рүү"
+                name: "sortPriceLow"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Price: High to Low / Үнэ: ихээс бага руу"
+                name: "sortPriceHigh"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Status / Төлөв"
+                name: "status"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "All / Бүгд"
+                name: "all"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "All Mediums / Бүх материал"
+                name: "allMediums"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Price Range / Үнийн хязгаар"
+                name: "priceRange"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "All Prices / Бүх үнэ"
+                name: "allPrices"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Under 2,000,000 ₮ / 2,000,000 ₮-өөс доош"
+                name: "priceUnder2m"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "2,000,000 – 3,500,000 ₮ / 2,000,000 – 3,500,000 ₮"
+                name: "price2mTo35m"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "3,500,000 ₮ and above / 3,500,000 ₮ ба түүнээс дээш"
+                name: "priceOver35m"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Clear filters / Шүүлтүүр арилгах"
+                name: "clearFilters"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "No paintings match your filters. / Шүүлтүүрт тохирох уран зураг олдсонгүй."
+                name: "noMatch"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+          - label: "About & contact form / Бидний тухай, холбоо барих"
+            name: "contact"
+            widget: "object"
+            collapsed: true
+            required: false
+            fields:
+              - label: "Our Story / Бидний түүх"
+                name: "ourStory"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Find Us / Хаяг байршил"
+                name: "findUs"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Get in Touch / Холбогдох"
+                name: "getInTouch"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Contact Us / Бидэнтэй холбогдох"
+                name: "contactUs"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Name / Нэр"
+                name: "name"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Your name / Таны нэр"
+                name: "yourName"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Email / Имэйл"
+                name: "email"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Your email / Таны имэйл"
+                name: "yourEmail"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Phone (optional) / Утас (заавал биш)"
+                name: "phoneOptional"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Your phone number / Таны утасны дугаар"
+                name: "yourPhone"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Message / Мессеж"
+                name: "message"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "How can we help? / Бид танд юугаар туслах вэ?"
+                name: "howCanWeHelp"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Send Message / Илгээх"
+                name: "sendMessage"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Sending... / Илгээж байна..."
+                name: "sending"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Thank you / Баярлалаа"
+                name: "thankYou"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Your message has been received. We'll get back to you soon. / Таны мессежийг хүлээн авлаа. Бид удахгүй хариу өгөх болно."
+                name: "messageReceived"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Send another message / Өөр мессеж илгээх"
+                name: "sendAnother"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Please fill in all fields. / Бүх талбарыг бөглөнө үү."
+                name: "fillAllFields"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Please check your email address. / Имэйл хаягаа шалгана уу."
+                name: "badEmail"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Too many messages. Please wait a minute and try again. / Хэт олон мессеж илгээлээ. Нэг минут хүлээгээд дахин оролдоно уу."
+                name: "tooManyMessages"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Something went wrong. Please try again. / Алдаа гарлаа. Дахин оролдоно уу."
+                name: "sendFailed"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Something went wrong. Please try again or email us at {email}. / Алдаа гарлаа. Дахин оролдох эсвэл {email} хаягаар имэйл илгээнэ үү."
+                name: "sendFailedEmail"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false, hint: "Keep as is: {email} = the gallery email. / Хэвээр үлдээнэ: {email} = галерейн имэйл."}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Hello, I'm interested in \"{title}\". / Сайн байна уу, \"{title}\" бүтээлийг сонирхож байна."
+                name: "inquiryMessage"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false, hint: "Keep as is: {title} = the painting title. / Хэвээр үлдээнэ: {title} = зургийн нэр."}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Hello, I'm interested in \"{title}\" by {painter}. / Сайн байна уу, {painter} зураачийн \"{title}\" бүтээлийг сонирхож байна."
+                name: "inquiryMessageBy"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false, hint: "Keep as is: {title} = the painting title, {painter} = the artist's name. / Хэвээр үлдээнэ: {title} = зургийн нэр, {painter} = уран бүтээлчийн нэр."}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+          - label: "Loading & error messages / Ачаалах, алдааны мэдэгдэл"
+            name: "messages"
+            widget: "object"
+            collapsed: true
+            required: false
+            fields:
+              - label: "Loading / Ачаалж байна"
+                name: "loading"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Something went wrong. Please try again later. / Алдаа гарлаа. Дараа дахин оролдоно уу."
+                name: "errorGeneric"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Exhibition not found. / Үзэсгэлэн олдсонгүй."
+                name: "exhibitionNotFound"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Artist not found. / Уран бүтээлч олдсонгүй."
+                name: "artistNotFound"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Painting not found. / Уран зураг олдсонгүй."
+                name: "paintingNotFound"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+          - label: "Photo viewer & screen-reader text / Зураг үзэгч, дэлгэц уншигчийн бичвэр"
+            name: "other"
+            widget: "object"
+            collapsed: true
+            required: false
+            fields:
+              - label: "Toggle menu / Цэс нээх/хаах"
+                name: "toggleMenu"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Go to slide {n} / {n}-р зураг руу очих"
+                name: "goToSlide"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false, hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Slide {n} / Зураг {n}"
+                name: "slide"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false, hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Previous / Өмнөх"
+                name: "previous"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Next / Дараах"
+                name: "next"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Close / Хаах"
+                name: "close"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Zoom in / Томруулах"
+                name: "zoomIn"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Zoom out / Жижигрүүлэх"
+                name: "zoomOut"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "{n} / {total} / {n} / {total}"
+                name: "photoCount"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false, hint: "Keep as is: {n} = a number, {total} = the number of photos. / Хэвээр үлдээнэ: {n} = тоо, {total} = зургийн тоо."}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Show photo {n} / {n}-р зургийг харах"
+                name: "showPhoto"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false, hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+              - label: "Play video / Бичлэг тоглуулах"
+                name: "playVideo"
+                widget: "object"
+                required: false
+                fields:
+                  - {label: "English / Англи", name: "en", widget: "string", required: false}
+                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}
+      # END site labels

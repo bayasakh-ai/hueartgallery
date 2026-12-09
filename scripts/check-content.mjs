@@ -12,9 +12,13 @@
        npm run check:content -- --fix (turns text into lists, one row per line)
 
   Keep LISTS and OBJECTS in step with public/admin/config.yml.
+
+  It also checks that the "Site labels" admin form and content/labels.json
+  match src/lib/labels-default.json (fix with `npm run sync:labels`).
 */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { readDefaults, configBlock, CONFIG_FILE, CONTENT_FILE } from './sync-labels.mjs';
 
 // Folder collections: path inside each file -> must be a list
 const LISTS = {
@@ -31,6 +35,10 @@ const OBJECTS = {
   'content/exhibitions': ['details', 'floor_plan'],
   'content/site.json': ['opening_hours', 'admission'],
 };
+
+// Site labels: each group, and each label in it, is an object ({en, mn})
+const labelDefaults = readDefaults();
+OBJECTS['content/labels.json'] = Object.keys(labelDefaults);
 
 const fix = process.argv.includes('--fix');
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -72,8 +80,29 @@ for (const target of new Set([...Object.keys(LISTS), ...Object.keys(OBJECTS)])) 
   }
 }
 
+// Site labels in step with the built-in list
+if (!readFileSync(CONFIG_FILE, 'utf8').includes(configBlock(labelDefaults))) {
+  problems.push('public/admin/config.yml: the "Site labels" form is out of date. Run: npm run sync:labels');
+}
+if (existsSync(CONTENT_FILE)) {
+  try {
+    const saved = JSON.parse(readFileSync(CONTENT_FILE, 'utf8'));
+    for (const [group, { labels }] of Object.entries(labelDefaults)) {
+      for (const key of Object.keys(labels)) {
+        const v = isObj(saved[group]) ? saved[group][key] : undefined;
+        if (v === undefined) problems.push(`content/labels.json: "${group}.${key}" is missing. Run: npm run sync:labels`);
+        else if (v !== null && !isObj(v)) problems.push(`content/labels.json: "${group}.${key}" should be a group of fields ({"en", "mn"}), found ${JSON.stringify(v).slice(0, 60)}`);
+      }
+    }
+  } catch {
+    // reported above as invalid JSON
+  }
+} else {
+  problems.push('content/labels.json is missing. Run: npm run sync:labels');
+}
+
 if (problems.length === 0) {
-  console.log('Content OK: every list field is a list.');
+  console.log('Content OK: every list field is a list, and the site labels are in step.');
 } else {
   console.log(problems.join('\n'));
   if (fix) console.log(`\nFixed what could be turned into lists. Run again to check.`);

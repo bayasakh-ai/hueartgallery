@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "check:content": "node scripts/check-content.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.worker.json",
-    "convert:heic": "node scripts/convert-heic.mjs"
+    "convert:heic": "node scripts/convert-heic.mjs",
+    "sync:labels": "node scripts/sync-labels.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0",
