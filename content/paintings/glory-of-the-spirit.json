@@ -1,0 +1,26 @@
+{
+  "size": {
+    "year": 2026,
+    "width_cm": 90,
+    "height_cm": 70
+  },
+  "details": {
+    "medium": "Mixed media on canvas",
+    "medium_mn": "Зотон дээр холимог техник",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  },
+  "exhibitions": [
+    "endless-surroundings-joint-exhibition"
+  ],
+  "title_mn": "Хийморь төгөлдөр",
+  "painter": "tsegmed",
+  "price_display": "show",
+  "status": "sold",
+  "title": "Glory of the Spirit",
+  "image": "/images/img_1160.heic"
+}
