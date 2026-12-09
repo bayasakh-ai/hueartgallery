@@ -1,0 +1,26 @@
+{
+  "size": {
+    "year": 2024,
+    "width_cm": 55,
+    "height_cm": 55
+  },
+  "details": {
+    "medium_mn": "Зотон дээр тос будаг",
+    "medium": "Oil on canvas",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "hue-joint-exhibition"
+  ],
+  "title_mn": "Зун ",
+  "painter": "bold-d",
+  "price_display": "enquire",
+  "status": "available",
+  "title": "Summer",
+  "image": "/images/img_1822.heic"
+}
