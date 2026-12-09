@@ -1,0 +1,23 @@
+{
+  "status": "sold",
+  "price_display": "show",
+  "image": "/images/img_1119.jpg",
+  "title_mn": "Хатан заяа",
+  "painter": "tsegmed",
+  "size": {
+    "year": 2026,
+    "width_cm": 100,
+    "height_cm": 70
+  },
+  "details": {
+    "medium": "Mixed media on canvas",
+    "medium_mn": "Зотон дээр холимог техник",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  },
+  "title": "Royal destiny "
+}
