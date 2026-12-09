@@ -1,0 +1,26 @@
+{
+  "size": {
+    "year": 2025,
+    "width_cm": 150,
+    "height_cm": 105
+  },
+  "details": {
+    "medium": "Acrylic on canvas",
+    "medium_mn": "Зотон дээр акрилик",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  },
+  "exhibitions": [
+    "endless-surroundings-joint-exhibition"
+  ],
+  "title_mn": "Нартай өглөө",
+  "painter": "bazarvaani",
+  "price_display": "show",
+  "status": "sold",
+  "title": "Sunny morning",
+  "image": "/images/img_1798.heic"
+}
