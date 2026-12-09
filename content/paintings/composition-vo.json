@@ -1,0 +1,26 @@
+{
+  "size": {
+    "year": 2016,
+    "width_cm": 60,
+    "height_cm": 30
+  },
+  "details": {
+    "medium_mn": "Зотон дээр тос будаг",
+    "medium": "Oil on canvas",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "hue-joint-exhibition"
+  ],
+  "title_mn": "Composition VO",
+  "painter": "bold-d",
+  "price_display": "enquire",
+  "status": "available",
+  "title": "Composition VO",
+  "image": "/images/img_1818.heic"
+}
