@@ -1,0 +1,27 @@
+{
+  "size": {
+    "year": 2026,
+    "width_cm": 200,
+    "height_cm": 60
+  },
+  "details": {
+    "medium_mn": "Зотон дээр акрилик",
+    "medium": "Acrylic on canvas",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "hues-of-time-solo-exhibition-by-artist-batjin-b"
+  ],
+  "title_mn": "Тэмүүлэл",
+  "price": 0,
+  "painter": "batjin-b",
+  "price_display": "show",
+  "status": "sold",
+  "title": "Pursuit",
+  "image": "/images/img_2002.heic"
+}
