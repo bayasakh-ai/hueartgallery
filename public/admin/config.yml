@@ -364,3 +364,186 @@ collections:
               - {label: "Ticket price (₮) / Тасалбарын үнэ (₮)", name: "price", widget: "number", value_type: "int", min: 0, required: false, hint: "Only for Paid. / Зөвхөн төлбөртэй үед."}
               - {label: "Note (EN) / Тэмдэглэл (Англи)", name: "note", widget: "string", required: false, hint: "e.g. Children under 12 free"}
               - {label: "Note (MN) / Тэмдэглэл (Монгол)", name: "note_mn", widget: "string", required: false}
+      # BEGIN site labels - made by `npm run sync:labels`, do not edit by hand
+      - name: "site_labels"
+        label: "Site labels / Сайтын бичвэр"
+        file: "content/labels.json"
+        format: "json"
+        description: "The fixed text on the site: menu, buttons, headings, badges, form messages. Leave a box empty to use the built-in text. / Сайтын тогтмол бичвэр: цэс, товч, гарчиг, төлөв, маягтын мэдэгдэл. Хоосон үлдээвэл үндсэн бичвэр харагдана."
+        fields:
+          - label: "Menu & footer / Цэс, хөл хэсэг"
+            name: "nav"
+            widget: "label_table"
+            required: false
+            labels:
+              - {key: "home", en: "Home", mn: "Нүүр"}
+              - {key: "events", en: "Exhibition", mn: "Үзэсгэлэн"}
+              - {key: "painters", en: "Artist", mn: "Уран бүтээлч"}
+              - {key: "paintings", en: "Paintings", mn: "Уран зураг"}
+              - {key: "about", en: "About Us", mn: "Бидний тухай"}
+              - {key: "navigate", en: "Navigate", mn: "Цэс"}
+              - {key: "visit", en: "Visit", mn: "Зочлох"}
+              - {key: "allRights", en: "All rights reserved.", mn: "Бүх эрх хуулиар хамгаалагдсан."}
+              - {key: "language", en: "Language", mn: "Хэл"}
+          - label: "Painting status & price / Зургийн төлөв, үнэ"
+            name: "status"
+            widget: "label_table"
+            required: false
+            labels:
+              - {key: "available", en: "Available", mn: "Худалдаанд байгаа"}
+              - {key: "reserved", en: "Reserved", mn: "Захиалгатай"}
+              - {key: "sold", en: "Sold", mn: "Худалдаалагдсан"}
+              - {key: "priceOnRequest", en: "Price on request", mn: "Үнийг лавлана уу"}
+              - {key: "worksAvailableOne", en: "{n} work available", mn: "{n} бүтээл худалдаанд байна", hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+              - {key: "worksAvailableMany", en: "{n} works available", mn: "{n} бүтээл худалдаанд байна", hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+              - {key: "worksOne", en: "{n} work", mn: "{n} бүтээл", hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+              - {key: "worksMany", en: "{n} works", mn: "{n} бүтээл", hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+          - label: "Home page / Нүүр хуудас"
+            name: "home"
+            widget: "label_table"
+            required: false
+            labels:
+              - {key: "exhibitionDetails", en: "Exhibition Details", mn: "Дэлгэрэнгүй"}
+              - {key: "viewCollection", en: "View Collection", mn: "Цуглуулга үзэх"}
+              - {key: "exploreArtists", en: "Explore Artists", mn: "Уран бүтээлчидтэй танилцах"}
+              - {key: "worksFromExhibition", en: "Works from the exhibition", mn: "Үзэсгэлэнгийн бүтээлүүд"}
+              - {key: "showAllPaintings", en: "Show all paintings", mn: "Бүх уран зургийг харах"}
+              - {key: "welcomeTo", en: "Welcome to {name}", mn: "{name}-д тавтай морил", hint: "Keep as is: {name} = the gallery name. / Хэвээр үлдээнэ: {name} = галерейн нэр."}
+              - {key: "artistsEyebrow", en: "Artists", mn: "Уран бүтээлчид"}
+              - {key: "featuredArtists", en: "Featured Artists", mn: "Онцлох уран бүтээлчид"}
+              - {key: "viewAll", en: "View All", mn: "Бүгдийг үзэх"}
+              - {key: "viewAllArtists", en: "View All Artists", mn: "Бүх уран бүтээлчид"}
+              - {key: "availableNow", en: "Available Now", mn: "Худалдаанд байгаа"}
+              - {key: "selectedPaintings", en: "Selected Paintings", mn: "Сонгосон бүтээлүүд"}
+              - {key: "viewAllPaintings", en: "View All Paintings", mn: "Бүх уран зураг"}
+          - label: "Exhibitions / Үзэсгэлэн"
+            name: "exhibitions"
+            widget: "label_table"
+            required: false
+            labels:
+              - {key: "exhibitionsEyebrow", en: "Exhibitions", mn: "Үзэсгэлэнгүүд"}
+              - {key: "exhibitionsIntro", en: "Current, upcoming and past exhibitions at {name}.", mn: "{name}-ийн одоо болж буй, удахгүй болох болон өнгөрсөн үзэсгэлэнгүүд.", hint: "Keep as is: {name} = the gallery name. / Хэвээр үлдээнэ: {name} = галерейн нэр."}
+              - {key: "exhibition", en: "Exhibition", mn: "Үзэсгэлэн"}
+              - {key: "allExhibitions", en: "All Exhibitions", mn: "Бүх үзэсгэлэн"}
+              - {key: "backToExhibitions", en: "Back to Exhibitions", mn: "Үзэсгэлэн рүү буцах"}
+              - {key: "timingUpcoming", en: "Upcoming", mn: "Удахгүй болох"}
+              - {key: "timingCurrent", en: "On now", mn: "Одоо болж буй"}
+              - {key: "timingPast", en: "Ended", mn: "Дууссан"}
+              - {key: "timedExhibition", en: "{timing} Exhibition", mn: "{timing} үзэсгэлэн", hint: "Keep as is: {timing} = Upcoming / On now / Ended. / Хэвээр үлдээнэ: {timing} = Удахгүй болох / Одоо болж буй / Дууссан."}
+              - {key: "dates", en: "Dates", mn: "Огноо"}
+              - {key: "location", en: "Location", mn: "Байршил"}
+              - {key: "galleryEyebrow", en: "Gallery", mn: "Галерей"}
+              - {key: "exhibitionViews", en: "Exhibition Views", mn: "Үзэсгэлэнгийн зургууд"}
+              - {key: "film", en: "Film", mn: "Бичлэг"}
+              - {key: "exhibitionVideo", en: "Exhibition Video", mn: "Үзэсгэлэнгийн бичлэг"}
+              - {key: "openingVideo", en: "Opening Video", mn: "Нээлтийн бичлэг"}
+              - {key: "onView", en: "On View", mn: "Дэлгэгдсэн"}
+              - {key: "selectedArtworks", en: "Selected Artworks", mn: "Сонгосон бүтээлүүд"}
+          - label: "Artists / Уран бүтээлчид"
+            name: "artists"
+            widget: "label_table"
+            required: false
+            labels:
+              - {key: "artistsIntro", en: "The artists shown at {name}.", mn: "{name}-д бүтээлээ дэлгэсэн уран бүтээлчид.", hint: "Keep as is: {name} = the gallery name. / Хэвээр үлдээнэ: {name} = галерейн нэр."}
+              - {key: "allArtists", en: "All Artists", mn: "Бүх уран бүтээлч"}
+              - {key: "backToArtists", en: "Back to Artists", mn: "Уран бүтээлчид рүү буцах"}
+              - {key: "biography", en: "Biography", mn: "Намтар"}
+              - {key: "education", en: "Education", mn: "Боловсрол"}
+              - {key: "artisticStyle", en: "Artistic Style", mn: "Уран бүтээлийн хэв маяг"}
+              - {key: "awards", en: "Awards & Recognition", mn: "Шагнал, өргөмжлөл"}
+              - {key: "artistStatement", en: "Artist Statement", mn: "Уран бүтээлчийн үг"}
+              - {key: "catalogue", en: "Catalogue", mn: "Каталог"}
+              - {key: "galleryOfWorks", en: "Gallery of Works", mn: "Бүтээлүүд"}
+              - {key: "availableForSale", en: "Available for Sale", mn: "Худалдаанд байгаа"}
+              - {key: "currentWorks", en: "Current Works", mn: "Одоогийн бүтээлүүд"}
+          - label: "Paintings & filters / Уран зураг, шүүлтүүр"
+            name: "paintings"
+            widget: "label_table"
+            required: false
+            labels:
+              - {key: "paintingsIntro", en: "Browse our collection of paintings. Contact the gallery to arrange a viewing or to ask about a work.", mn: "Манай уран зургийн цуглуулгатай танилцана уу. Бүтээлийг биечлэн үзэх эсвэл лавлах бол галерейтай холбогдоорой."}
+              - {key: "allPaintings", en: "All Paintings", mn: "Бүх уран зураг"}
+              - {key: "backToPaintings", en: "Back to Paintings", mn: "Уран зураг руу буцах"}
+              - {key: "year", en: "Year", mn: "Он"}
+              - {key: "medium", en: "Medium", mn: "Материал"}
+              - {key: "dimensions", en: "Dimensions", mn: "Хэмжээ"}
+              - {key: "frame", en: "Frame", mn: "Хүрээ"}
+              - {key: "signature", en: "Signature", mn: "Гарын үсэг"}
+              - {key: "authenticity", en: "Authenticity", mn: "Жинхэнэ эсэх"}
+              - {key: "price", en: "Price", mn: "Үнэ"}
+              - {key: "aboutThisWork", en: "About this work", mn: "Бүтээлийн тухай"}
+              - {key: "inquire", en: "Inquire about this work", mn: "Энэ бүтээлийн талаар лавлах"}
+              - {key: "moreByArtist", en: "More by this artist", mn: "Энэ уран бүтээлчийн бусад бүтээл"}
+              - {key: "relatedWorks", en: "Related Works", mn: "Холбоотой бүтээлүүд"}
+              - {key: "openGallery", en: "Click to enlarge", mn: "Томруулж үзэх"}
+              - {key: "filters", en: "Filters", mn: "Шүүлтүүр"}
+              - {key: "sortNewest", en: "Newest first", mn: "Шинэ нь эхэндээ"}
+              - {key: "sortOldest", en: "Oldest first", mn: "Хуучин нь эхэндээ"}
+              - {key: "sortPriceLow", en: "Price: Low to High", mn: "Үнэ: багаас их рүү"}
+              - {key: "sortPriceHigh", en: "Price: High to Low", mn: "Үнэ: ихээс бага руу"}
+              - {key: "status", en: "Status", mn: "Төлөв"}
+              - {key: "all", en: "All", mn: "Бүгд"}
+              - {key: "allMediums", en: "All Mediums", mn: "Бүх материал"}
+              - {key: "priceRange", en: "Price Range", mn: "Үнийн хязгаар"}
+              - {key: "allPrices", en: "All Prices", mn: "Бүх үнэ"}
+              - {key: "priceUnder2m", en: "Under 2,000,000 ₮", mn: "2,000,000 ₮-өөс доош"}
+              - {key: "price2mTo35m", en: "2,000,000 – 3,500,000 ₮", mn: "2,000,000 – 3,500,000 ₮"}
+              - {key: "priceOver35m", en: "3,500,000 ₮ and above", mn: "3,500,000 ₮ ба түүнээс дээш"}
+              - {key: "clearFilters", en: "Clear filters", mn: "Шүүлтүүр арилгах"}
+              - {key: "noMatch", en: "No paintings match your filters.", mn: "Шүүлтүүрт тохирох уран зураг олдсонгүй."}
+          - label: "About & contact form / Бидний тухай, холбоо барих"
+            name: "contact"
+            widget: "label_table"
+            required: false
+            labels:
+              - {key: "ourStory", en: "Our Story", mn: "Бидний түүх"}
+              - {key: "findUs", en: "Find Us", mn: "Хаяг байршил"}
+              - {key: "getInTouch", en: "Get in Touch", mn: "Холбогдох"}
+              - {key: "contactUs", en: "Contact Us", mn: "Бидэнтэй холбогдох"}
+              - {key: "name", en: "Name", mn: "Нэр"}
+              - {key: "yourName", en: "Your name", mn: "Таны нэр"}
+              - {key: "email", en: "Email", mn: "Имэйл"}
+              - {key: "yourEmail", en: "Your email", mn: "Таны имэйл"}
+              - {key: "phoneOptional", en: "Phone (optional)", mn: "Утас (заавал биш)"}
+              - {key: "yourPhone", en: "Your phone number", mn: "Таны утасны дугаар"}
+              - {key: "message", en: "Message", mn: "Мессеж"}
+              - {key: "howCanWeHelp", en: "How can we help?", mn: "Бид танд юугаар туслах вэ?"}
+              - {key: "sendMessage", en: "Send Message", mn: "Илгээх"}
+              - {key: "sending", en: "Sending...", mn: "Илгээж байна..."}
+              - {key: "thankYou", en: "Thank you", mn: "Баярлалаа"}
+              - {key: "messageReceived", en: "Your message has been received. We'll get back to you soon.", mn: "Таны мессежийг хүлээн авлаа. Бид удахгүй хариу өгөх болно."}
+              - {key: "sendAnother", en: "Send another message", mn: "Өөр мессеж илгээх"}
+              - {key: "fillAllFields", en: "Please fill in all fields.", mn: "Бүх талбарыг бөглөнө үү."}
+              - {key: "badEmail", en: "Please check your email address.", mn: "Имэйл хаягаа шалгана уу."}
+              - {key: "tooManyMessages", en: "Too many messages. Please wait a minute and try again.", mn: "Хэт олон мессеж илгээлээ. Нэг минут хүлээгээд дахин оролдоно уу."}
+              - {key: "sendFailed", en: "Something went wrong. Please try again.", mn: "Алдаа гарлаа. Дахин оролдоно уу."}
+              - {key: "sendFailedEmail", en: "Something went wrong. Please try again or email us at {email}.", mn: "Алдаа гарлаа. Дахин оролдох эсвэл {email} хаягаар имэйл илгээнэ үү.", hint: "Keep as is: {email} = the gallery email. / Хэвээр үлдээнэ: {email} = галерейн имэйл."}
+              - {key: "inquiryMessage", en: "Hello, I'm interested in \"{title}\".", mn: "Сайн байна уу, \"{title}\" бүтээлийг сонирхож байна.", hint: "Keep as is: {title} = the painting title. / Хэвээр үлдээнэ: {title} = зургийн нэр."}
+              - {key: "inquiryMessageBy", en: "Hello, I'm interested in \"{title}\" by {painter}.", mn: "Сайн байна уу, {painter} зураачийн \"{title}\" бүтээлийг сонирхож байна.", hint: "Keep as is: {title} = the painting title, {painter} = the artist's name. / Хэвээр үлдээнэ: {title} = зургийн нэр, {painter} = уран бүтээлчийн нэр."}
+          - label: "Loading & error messages / Ачаалах, алдааны мэдэгдэл"
+            name: "messages"
+            widget: "label_table"
+            required: false
+            labels:
+              - {key: "loading", en: "Loading", mn: "Ачаалж байна"}
+              - {key: "errorGeneric", en: "Something went wrong. Please try again later.", mn: "Алдаа гарлаа. Дараа дахин оролдоно уу."}
+              - {key: "exhibitionNotFound", en: "Exhibition not found.", mn: "Үзэсгэлэн олдсонгүй."}
+              - {key: "artistNotFound", en: "Artist not found.", mn: "Уран бүтээлч олдсонгүй."}
+              - {key: "paintingNotFound", en: "Painting not found.", mn: "Уран зураг олдсонгүй."}
+          - label: "Photo viewer & screen-reader text / Зураг үзэгч, дэлгэц уншигчийн бичвэр"
+            name: "other"
+            widget: "label_table"
+            required: false
+            labels:
+              - {key: "toggleMenu", en: "Toggle menu", mn: "Цэс нээх/хаах"}
+              - {key: "goToSlide", en: "Go to slide {n}", mn: "{n}-р зураг руу очих", hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+              - {key: "slide", en: "Slide {n}", mn: "Зураг {n}", hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+              - {key: "previous", en: "Previous", mn: "Өмнөх"}
+              - {key: "next", en: "Next", mn: "Дараах"}
+              - {key: "close", en: "Close", mn: "Хаах"}
+              - {key: "zoomIn", en: "Zoom in", mn: "Томруулах"}
+              - {key: "zoomOut", en: "Zoom out", mn: "Жижигрүүлэх"}
+              - {key: "photoCount", en: "{n} / {total}", mn: "{n} / {total}", hint: "Keep as is: {n} = a number, {total} = the number of photos. / Хэвээр үлдээнэ: {n} = тоо, {total} = зургийн тоо."}
+              - {key: "showPhoto", en: "Show photo {n}", mn: "{n}-р зургийг харах", hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+              - {key: "playVideo", en: "Play video", mn: "Бичлэг тоглуулах"}
+      # END site labels
