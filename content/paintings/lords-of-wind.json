@@ -1,0 +1,25 @@
+{
+  "size": {
+    "width_cm": 50,
+    "height_cm": 150
+  },
+  "details": {
+    "medium_mn": "Зотон дээр тос будаг",
+    "medium": "Oil on canvas",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "hue-joint-exhibition"
+  ],
+  "title_mn": "Салхины эзэд",
+  "painter": "enkhtaivan-o",
+  "price_display": "enquire",
+  "status": "available",
+  "title": "Lords of wind",
+  "image": "/images/img_1869.heic"
+}
