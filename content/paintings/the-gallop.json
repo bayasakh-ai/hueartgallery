@@ -1,0 +1,25 @@
+{
+  "size": {
+    "width_cm": 100,
+    "height_cm": 50
+  },
+  "details": {
+    "medium": "Acrylic on canvas",
+    "medium_mn": "Зотон дээр акрилик",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  },
+  "exhibitions": [
+    "endless-surroundings-joint-exhibition"
+  ],
+  "title_mn": "Төвөргөөн",
+  "painter": "bazarvaani",
+  "price_display": "enquire",
+  "status": "available",
+  "title": "The Gallop",
+  "image": "/images/img_1805.heic"
+}
