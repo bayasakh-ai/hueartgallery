@@ -1,0 +1,25 @@
+{
+  "size": {
+    "width_cm": 80,
+    "height_cm": 60
+  },
+  "details": {
+    "medium": "Acrylic on canvas",
+    "medium_mn": "Зотон дээр акрилик",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  },
+  "exhibitions": [
+    "endless-surroundings-joint-exhibition"
+  ],
+  "title_mn": "Зун",
+  "painter": "bazarvaani",
+  "price_display": null,
+  "status": "sold",
+  "title": "Summer",
+  "image": "/images/img_1804.heic"
+}
