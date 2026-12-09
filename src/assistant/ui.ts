@@ -60,7 +60,7 @@ const strings = {
   chooseArtist: { mn: '— Сонгох —', en: '— Choose —' },
   statusAvailable: { mn: 'Худалдаанд', en: 'For sale' },
   statusReserved: { mn: 'Захиалгатай', en: 'Reserved' },
-  statusSold: { mn: 'Зарагдсан', en: 'Sold' },
+  statusSold: { mn: 'Худалдаалагдсан', en: 'Sold' },
   roleMain: { mn: 'Үндсэн', en: 'Main' },
   roleExtra: { mn: 'Нэмэлт', en: 'Extra' },
   roleIgnore: { mn: 'Ашиглахгүй', en: 'Skip' },

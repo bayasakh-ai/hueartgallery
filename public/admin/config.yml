@@ -101,7 +101,7 @@ collections:
         options:
           - {label: "For sale / Худалдаанд", value: "available"}
           - {label: "Reserved / Захиалгатай", value: "reserved"}
-          - {label: "Sold / Зарагдсан", value: "sold"}
+          - {label: "Sold / Худалдаалагдсан", value: "sold"}
       - {label: "Price ₮ / Үнэ ₮", name: "price", widget: "number", value_type: "int", min: 0, required: false, hint: "Numbers only, e.g. 2500000. Leave empty to show “Price on request”."}
       - label: "Price display / Үнэ харуулах"
         name: "price_display"
