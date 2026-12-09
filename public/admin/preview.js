@@ -16,7 +16,7 @@
   var STRINGS = {
     available: { en: 'Available', mn: 'Худалдаанд байгаа' },
     reserved: { en: 'Reserved', mn: 'Захиалгатай' },
-    sold: { en: 'Sold', mn: 'Зарагдсан' },
+    sold: { en: 'Sold', mn: 'Худалдаалагдсан' },
     priceOnRequest: { en: 'Price on request', mn: 'Үнийг лавлана уу' },
     year: { en: 'Year', mn: 'Он' },
     medium: { en: 'Medium', mn: 'Материал' },
