@@ -9,6 +9,7 @@
                                  an admin box is left empty)
     content/labels.json          what the admin saves
     public/admin/config.yml      the admin form, between the BEGIN/END lines
+    public/admin/labels.js       the table each group is edited in
 
   After adding, removing or moving a label in labels-default.json, run
     npm run sync:labels
@@ -63,18 +64,11 @@ export function configBlock(defaults = readDefaults()) {
     '        fields:',
   ];
   for (const [group, { title, labels }] of Object.entries(defaults)) {
-    L.push(`          - label: ${q(title)}`, `            name: ${q(group)}`, '            widget: "object"', '            collapsed: true', '            required: false', '            fields:');
+    // A table with a row per label (public/admin/labels.js)
+    L.push(`          - label: ${q(title)}`, `            name: ${q(group)}`, '            widget: "label_table"', '            required: false', '            labels:');
     for (const [key, { en, mn }] of Object.entries(labels)) {
       const h = hint(en + mn);
-      L.push(
-        `              - label: ${q(`${en} / ${mn}`)}`,
-        `                name: ${q(key)}`,
-        '                widget: "object"',
-        '                required: false',
-        '                fields:',
-        `                  - {label: "English / Англи", name: "en", widget: "string", required: false${h ? `, hint: ${q(h)}` : ''}}`,
-        '                  - {label: "Mongolian / Монгол", name: "mn", widget: "string", required: false}',
-      );
+      L.push(`              - {key: ${q(key)}, en: ${q(en)}, mn: ${q(mn)}${h ? `, hint: ${q(h)}` : ''}}`);
     }
   }
   L.push(END);
