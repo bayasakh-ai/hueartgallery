@@ -1,0 +1,29 @@
+{
+  "size": {
+    "year": 2025,
+    "width_cm": 150,
+    "height_cm": 100
+  },
+  "photos": [
+    "/images/img_2091.jpg"
+  ],
+  "details": {
+    "medium": "Acrylic on canvas",
+    "medium_mn": "Зотон дээр акрилик",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes ",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  },
+  "exhibitions": [
+    "chinad-mana-joint-exhibition"
+  ],
+  "title_mn": "Цагаан шүхэрт ",
+  "painter": "nurmaajav-t",
+  "price_display": "show",
+  "status": "sold",
+  "title": "White umberella ",
+  "image": "/images/img_4023.jpg"
+}
