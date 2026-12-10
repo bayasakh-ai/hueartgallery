@@ -1,0 +1,22 @@
+{
+  "size": {
+    "year": 2025
+  },
+  "details": {
+    "medium": "Stainless steel",
+    "medium_mn": "Ган",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  },
+  "exhibitions": [
+    "chinad-mana-joint-exhibition"
+  ],
+  "title_mn": "Оргил",
+  "painter": "govisaikahn-b",
+  "price_display": "show",
+  "status": "available",
+  "title": "Orgil",
+  "image": "/images/img_2101.jpg"
+}
