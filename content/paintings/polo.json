@@ -1,0 +1,22 @@
+{
+  "size": {
+    "year": 2023
+  },
+  "details": {
+    "medium": "Bronze",
+    "medium_mn": "Хүрэл",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "hue-joint-exhibition"
+  ],
+  "title_mn": "Поло",
+  "painter": "ochirbold-a",
+  "price_display": "show",
+  "status": "available",
+  "title": "Polo",
+  "image": "/images/img_4307.jpg"
+}
