@@ -1,0 +1,22 @@
+{
+  "size": {
+    "year": 2025,
+    "width_cm": 80,
+    "height_cm": 125
+  },
+  "details": {
+    "medium": "Photograph on canvas",
+    "medium_mn": "Гэрэл зураг",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай"
+  },
+  "exhibitions": [
+    "chinad-mana-joint-exhibition"
+  ],
+  "title_mn": "Цаг хугацааны сүлжээ",
+  "painter": "ganzorig-m",
+  "price_display": "show",
+  "status": "available",
+  "title": "Threads of time",
+  "image": "/images/img_2134.jpg"
+}
