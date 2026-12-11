@@ -1,0 +1,29 @@
+{
+  "size": {
+    "year": 2025,
+    "width_cm": 40,
+    "height_cm": 60
+  },
+  "photos": [
+    "/images/img_6738.jpg"
+  ],
+  "details": {
+    "medium": "Oil on canvas",
+    "medium_mn": "Зотон дээр тосон будаг",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  },
+  "exhibitions": [
+    "unity-joint-exhibition"
+  ],
+  "title_mn": "Сөгд",
+  "painter": "enkhjargal-ts",
+  "price_display": "show",
+  "status": "sold",
+  "title": "To bow",
+  "image": "/images/img_6635.jpg"
+}
