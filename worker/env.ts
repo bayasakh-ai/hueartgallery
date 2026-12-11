@@ -28,6 +28,8 @@ export interface Env {
 
   /** Visit counter: page views from the site; numbers for the admin (worker/stats.ts). */
   STATS?: DurableObjectNamespace<import('./stats').Stats>;
+  /** DecapBridge login service of the admin (config.yml identity_url), to check admin logins. */
+  DECAPBRIDGE_IDENTITY_URL?: string;
   /** Visit counter: per visitor IP address. */
   VISIT_LIMIT?: RateLimit;
 
