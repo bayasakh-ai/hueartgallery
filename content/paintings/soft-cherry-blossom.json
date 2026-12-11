@@ -1,0 +1,31 @@
+{
+  "size": {
+    "year": 2026,
+    "width_cm": 70,
+    "height_cm": 140
+  },
+  "photos": [
+    "/images/img_8331.jpg"
+  ],
+  "details": {
+    "medium_mn": "Зотон дээр тосон будаг",
+    "medium": "Oil on canvas",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "human-flower-solo-exhibition"
+  ],
+  "description_mn": "Сакура цэцэг нь хаврын эхэн сард цэцэглэдэг учир шинэ бүгдийн бэлгэдэл гэж үздэг юм. ",
+  "title_mn": "Намуухан- сакура цэцэг ",
+  "painter": "davaanyam-l",
+  "price_display": "show",
+  "status": "sold",
+  "title": "Soft- cherry blossom",
+  "image": "/images/img_8331.jpg",
+  "description": "As cherry blossoms bloom in early spring, they are regarded as a symbol of new beginnings and renewal."
+}
