@@ -1,0 +1,27 @@
+{
+  "size": {
+    "year": 2026,
+    "width_cm": 90,
+    "height_cm": 110
+  },
+  "details": {
+    "medium_mn": "Зотон дээр тосон будаг",
+    "medium": "Oil on canvas",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "human-flower-solo-exhibition"
+  ],
+  "description_mn": "Цээнэ цэцэг нь аз жаргал, тансаг байдал ба хайр энэрэлийг бэлгэгддэг байна.",
+  "title_mn": "Цээнэ цэцэг ",
+  "painter": "davaanyam-l",
+  "price_display": "show",
+  "status": "sold",
+  "title": "Peony flower",
+  "image": "/images/img_1843.heic"
+}
