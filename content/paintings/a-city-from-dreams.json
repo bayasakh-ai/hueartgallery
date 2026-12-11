@@ -1,0 +1,29 @@
+{
+  "size": {
+    "year": 2025,
+    "width_cm": 40,
+    "height_cm": 60
+  },
+  "photos": [
+    "/images/img_6538.jpg"
+  ],
+  "details": {
+    "medium": "Oil on canvas",
+    "medium_mn": "Зотон дээр тосон будаг",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "unity-joint-exhibition"
+  ],
+  "title_mn": "Зүүдэнд ирдэг хот",
+  "painter": "enkhjargal-ts",
+  "price_display": "show",
+  "status": "sold",
+  "title": "A city from dreams",
+  "image": "/images/img_6539.jpg"
+}
