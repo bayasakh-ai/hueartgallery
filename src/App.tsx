@@ -11,6 +11,7 @@ import PaintingDetailPage from '@/pages/PaintingDetailPage';
 import AboutPage from '@/pages/AboutPage';
 import type { Page } from '@/types';
 import { useLanguage, type StringKey } from '@/lib/i18n';
+import { reportVisit } from '@/lib/visit';
 
 interface Route {
   page: Page;
@@ -80,6 +81,11 @@ function toUrl(page: Page, slug?: string, inquire?: string, exhibition?: string)
 
 function App() {
   const [route, setRoute] = useState<Route>(parseLocation);
+
+  // Visit counter: one page view per page shown (address only, no query).
+  useEffect(() => {
+    reportVisit(window.location.pathname);
+  }, [route.page, route.slug]);
   const { t } = useLanguage();
 
   const navigate = useCallback((page: Page, slug?: string, inquire?: string, exhibition?: string) => {

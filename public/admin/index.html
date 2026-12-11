@@ -122,6 +122,29 @@
           display: none;
         }
       }
+      /* Floating "Statistics" button (website visits, opens in the Hue Assistant). */
+      #hue-stats-link {
+        position: fixed;
+        left: 16px;
+        bottom: 16px;
+        z-index: 2000;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: #2b2320;
+        color: #faf6f1;
+        font: 500 14px/1 system-ui, -apple-system, sans-serif;
+        text-decoration: none;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      }
+      #hue-stats-link:hover {
+        background: #8a3d12;
+      }
+      #hue-stats-link[hidden] {
+        display: none;
+      }
     </style>
   </head>
   <body>
@@ -147,5 +170,18 @@
     <script src="/admin/floorplan.js"></script>
     <!-- Site labels: English and Mongolian side by side in a table. -->
     <script src="/admin/labels.js"></script>
+    <!-- Website visits: opens the statistics in the Hue Assistant (Cloudflare Access login). -->
+    <a id="hue-stats-link" href="/assistant/?view=stats" target="_blank" rel="noopener">📊 Статистик / Statistics</a>
+    <script>
+      // Hidden while an item is being edited, so it never covers the form.
+      (function () {
+        var link = document.getElementById('hue-stats-link');
+        function update() {
+          link.hidden = /\/(entries\/|new)/.test(location.hash);
+        }
+        window.addEventListener('hashchange', update);
+        update();
+      })();
+    </script>
   </body>
 </html>

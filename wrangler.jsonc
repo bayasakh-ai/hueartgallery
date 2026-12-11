@@ -21,7 +21,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/assistant", "/assistant/*", "/api/assistant/*", "/api/v1/enquiry"],
+    "run_worker_first": ["/assistant", "/assistant/*", "/api/assistant/*", "/api/v1/enquiry", "/api/v1/visit"],
   },
   "vars": {
     // Cloudflare Access (SETUP.md, step 4): the team domain, and the AUD tag
@@ -42,7 +42,13 @@
     { "name": "PREPARE_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
     { "name": "SUBMIT_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } },
     { "name": "ENQUIRY_LIMIT", "namespace_id": "1003", "simple": { "limit": 3, "period": 60 } },
+    { "name": "VISIT_LIMIT", "namespace_id": "1004", "simple": { "limit": 60, "period": 60 } },
   ],
+  // Visit counter (worker/stats.ts): one Durable Object with its own SQLite
+  // database, created on deploy (nothing to set up in the dashboard).
+  // Previews leave it out, so they never count or show live numbers.
+  "durable_objects": { "bindings": [{ "name": "STATS", "class_name": "Stats" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stats"] }],
   // Enquiry emails (worker/enquiry.ts). Email Routing must be on for
   // hueartgallery.mn; the Worker can only send to its verified destination
   // addresses. Which one is the GALLERY_INBOX secret (SETUP.md).
