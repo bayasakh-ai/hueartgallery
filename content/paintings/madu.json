@@ -1,0 +1,26 @@
+{
+  "size": {
+    "year": 2025,
+    "width_cm": 150,
+    "height_cm": 120
+  },
+  "details": {
+    "medium": "Ink on paper",
+    "medium_mn": "Цаасан дээр бэх ",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity_mn": "Сертификат олгоно",
+    "authenticity": "Certificate of Authenticity included"
+  },
+  "exhibitions": [
+    "chinad-mana-joint-exhibition"
+  ],
+  "title_mn": "Маду",
+  "painter": "bolortuya-m",
+  "price_display": "enquire",
+  "status": "available",
+  "title": "MADU",
+  "image": "/images/img_2121.jpg"
+}
