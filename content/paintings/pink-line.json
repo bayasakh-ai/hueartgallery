@@ -1,0 +1,29 @@
+{
+  "size": {
+    "year": 2025,
+    "width_cm": 150,
+    "height_cm": 150
+  },
+  "photos": [
+    "/images/img_6459.jpg"
+  ],
+  "details": {
+    "medium": "Oil on canvas",
+    "medium_mn": "Зотон дээр тосон будаг",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "unity-joint-exhibition"
+  ],
+  "title_mn": "Pink line ",
+  "painter": "ser-od-g",
+  "price_display": "show",
+  "status": "sold",
+  "title": "Pink line",
+  "image": "/images/img_6460.jpg"
+}
