@@ -21,7 +21,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/assistant", "/assistant/*", "/api/assistant/*", "/api/v1/enquiry", "/api/v1/visit"],
+    "run_worker_first": ["/assistant", "/assistant/*", "/api/assistant/*", "/api/v1/enquiry", "/api/v1/visit", "/api/v1/stats"],
   },
   "vars": {
     // Cloudflare Access (SETUP.md, step 4): the team domain, and the AUD tag
@@ -35,6 +35,9 @@
     // branch previews work; empty = show only the pull request link.
     "PREVIEW_URL_TEMPLATE": "",
     "CLAUDE_MODEL": "claude-sonnet-5-5",
+    // The admin's DecapBridge login service (public/admin/config.yml
+    // identity_url): the admin's statistics panel is checked against it.
+    "DECAPBRIDGE_IDENTITY_URL": "https://auth.decapbridge.com/sites/cc757d21-403f-4302-9d7b-3c7638a2de0a",
   },
   // Per person (by email): "Prepare" 10 a minute, "Submit" 5 a minute.
   // Enquiry form: 3 messages a minute per visitor IP address.

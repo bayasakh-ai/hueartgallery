@@ -13,7 +13,9 @@
   It also runs for POST /api/v1/enquiry (worker/enquiry.ts): price enquiries
   and contact messages from the website and the app, emailed to the gallery;
   and for POST /api/v1/visit (worker/stats.ts): the site's visit counter,
-  whose numbers GET /api/assistant/stats returns.
+  whose numbers GET /api/assistant/stats returns (Cloudflare Access), and
+  GET /api/v1/stats for the admin panel (its DecapBridge login, see
+  worker/admin-auth.ts).
 */
 import { AccessError, isLocal, staffEmail } from './access';
 import { askClaude, checkResult, UserFacingError, type ArtistRef, type ExhibitionRef, type PrepareContext } from './claude';
@@ -22,6 +24,7 @@ import { mockClaude, MockGitHub } from './mocks';
 import { diagnose } from './diagnose';
 import { enquiry } from './enquiry';
 import { recordVisit } from './stats';
+import { adminEmail } from './admin-auth';
 
 export { Stats } from './stats';
 import type { Env } from './env';
@@ -52,6 +55,7 @@ export default {
     try {
       if (url.pathname === '/api/v1/enquiry') return await enquiry(request, env);
       if (url.pathname === '/api/v1/visit') return await recordVisit(request, env);
+      if (url.pathname === '/api/v1/stats') return await adminStats(request, env);
       if (url.pathname === '/assistant') return Response.redirect(`${url.origin}/assistant/`, 308);
       if (url.pathname.startsWith('/assistant/')) return await page(request, env);
       if (url.pathname.startsWith('/api/assistant/')) return await api(request, env, url);
@@ -68,6 +72,14 @@ export default {
     }
   },
 } satisfies ExportedHandler<Env>;
+
+/** GET /api/v1/stats: the visit statistics for the admin panel (DecapBridge login). */
+async function adminStats(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'GET') return json({ error: 'Not found' }, 404);
+  await adminEmail(request, env);
+  if (!env.STATS) throw new UserFacingError('The visit counter is not set up on this deployment.', 503);
+  return json(await env.STATS.get(env.STATS.idFromName('stats')).summary());
+}
 
 async function page(request: Request, env: Env): Promise<Response> {
   await staffEmail(request, env);

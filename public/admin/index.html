@@ -145,6 +145,61 @@
       #hue-stats-link[hidden] {
         display: none;
       }
+      /* The statistics panel over the admin (public/admin/stats.js). */
+      #hue-stats-panel {
+        position: fixed;
+        inset: 0;
+        z-index: 3000;
+        background: rgba(20, 16, 14, 0.55);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 40px 16px;
+        overflow-y: auto;
+        font: 14px/1.45 system-ui, -apple-system, sans-serif;
+        color: #2b2320;
+      }
+      #hue-stats-panel .hs-box {
+        width: 100%;
+        max-width: 760px;
+        background: #faf6f1;
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        padding: 20px 22px 26px;
+      }
+      #hue-stats-panel .hs-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+      #hue-stats-panel .hs-head > div { display: flex; flex-shrink: 0; }
+      #hue-stats-panel h2 { margin: 0; font: 400 24px/1.2 Georgia, 'Times New Roman', serif; }
+      #hue-stats-panel .hs-btn { border: 1px solid #e8ddd2; background: #fff; border-radius: 8px; width: 36px; height: 36px; margin-left: 6px; font-size: 16px; cursor: pointer; color: #2b2320; }
+      #hue-stats-panel .hs-btn:hover { background: #f3ece3; }
+      #hue-stats-panel .hs-note { margin: 0 0 16px; font-size: 12px; color: #7a6b5f; }
+      #hue-stats-panel .hs-msg { margin: 18px 0 0; }
+      #hue-stats-panel .hs-msg a { color: #8a3d12; }
+      #hue-stats-panel .hs-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+      #hue-stats-panel .hs-card { background: #fff; border: 1px solid #e8ddd2; border-radius: 8px; padding: 12px; }
+      #hue-stats-panel .hs-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #7a6b5f; margin-bottom: 6px; }
+      #hue-stats-panel .hs-big { font: 400 28px/1 Georgia, 'Times New Roman', serif; }
+      #hue-stats-panel .hs-small { font-size: 11px; color: #55483f; margin-top: 3px; }
+      #hue-stats-panel .hs-visitors { font-size: 13px; margin-top: 6px; }
+      #hue-stats-panel .hs-h { margin: 22px 0 8px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #7a6b5f; font-weight: 500; }
+      #hue-stats-panel .hs-chart { display: flex; align-items: flex-end; gap: 3px; height: 150px; background: #fff; border: 1px solid #e8ddd2; border-radius: 8px; padding: 12px; }
+      #hue-stats-panel .hs-col { position: relative; flex: 1; height: 100%; }
+      #hue-stats-panel .hs-bar { position: absolute; bottom: 0; left: 0; right: 0; }
+      #hue-stats-panel .hs-views { background: rgba(201, 122, 46, 0.3); }
+      #hue-stats-panel .hs-vis { background: #8a3d12; }
+      #hue-stats-panel .hs-axis { display: flex; justify-content: space-between; font-size: 11px; color: #7a6b5f; margin: 6px 4px 0; }
+      #hue-stats-panel .hs-legend { display: flex; gap: 16px; font-size: 12px; color: #55483f; margin-top: 8px; }
+      #hue-stats-panel .hs-key { display: inline-block; width: 11px; height: 11px; vertical-align: -1px; margin-right: 4px; }
+      #hue-stats-panel .hs-list { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid #e8ddd2; border-radius: 8px; }
+      #hue-stats-panel .hs-list li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; border-top: 1px solid #e8ddd2; }
+      #hue-stats-panel .hs-list li:first-child { border-top: 0; }
+      #hue-stats-panel .hs-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      #hue-stats-panel .hs-num { color: #55483f; flex-shrink: 0; }
+      @media (max-width: 640px) {
+        #hue-stats-panel { padding: 0; }
+        #hue-stats-panel .hs-box { border-radius: 0; min-height: 100%; padding: 16px; }
+        #hue-stats-panel .hs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
     </style>
   </head>
   <body>
@@ -170,8 +225,10 @@
     <script src="/admin/floorplan.js"></script>
     <!-- Site labels: English and Mongolian side by side in a table. -->
     <script src="/admin/labels.js"></script>
-    <!-- Website visits: opens the statistics in the Hue Assistant (Cloudflare Access login). -->
+    <!-- Website visits: a panel inside the admin (stats.js, checked with the DecapBridge
+         login). Without the script, the link opens the Hue Assistant's statistics page. -->
     <a id="hue-stats-link" href="/assistant/?view=stats" target="_blank" rel="noopener">📊 Статистик / Statistics</a>
+    <script src="/admin/stats.js"></script>
     <script>
       // Hidden while an item is being edited, so it never covers the form.
       (function () {
