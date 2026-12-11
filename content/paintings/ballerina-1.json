@@ -1,0 +1,24 @@
+{
+  "size": {
+    "year": 2025
+  },
+  "details": {
+    "medium": "Bronze",
+    "medium_mn": "Хүрэл",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes ",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "hue-joint-exhibition"
+  ],
+  "title_mn": "Балерина- 1",
+  "painter": "davaasambuu-t",
+  "price_display": "show",
+  "status": "available",
+  "title": "Ballerina-1",
+  "image": "/images/ballerina-3.jpg"
+}
