@@ -1,0 +1,24 @@
+{
+  "size": {
+    "year": 2025
+  },
+  "details": {
+    "medium_mn": "Хүрэл",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "medium": "Bronze",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "hue-joint-exhibition"
+  ],
+  "title_mn": "Говь- 2",
+  "painter": "davaasambuu-t",
+  "price_display": "show",
+  "status": "available",
+  "title": "Gobi- 2",
+  "image": "/images/gobi_1.jpg"
+}
