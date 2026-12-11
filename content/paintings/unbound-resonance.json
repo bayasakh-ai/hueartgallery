@@ -1,0 +1,26 @@
+{
+  "size": {
+    "year": 2018,
+    "width_cm": 260,
+    "height_cm": 120
+  },
+  "details": {
+    "medium_mn": "Зотон дээр тосон будаг",
+    "medium": "Oil on canvas",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "human-flower-solo-exhibition"
+  ],
+  "title_mn": "Задгай анир",
+  "painter": "davaanyam-l",
+  "price_display": "show",
+  "status": "available",
+  "title": "Unbound resonance",
+  "image": "/images/img_8904.heic"
+}
