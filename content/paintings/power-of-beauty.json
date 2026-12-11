@@ -1,0 +1,30 @@
+{
+  "size": {
+    "year": 2025,
+    "width_cm": 120,
+    "height_cm": 150
+  },
+  "photos": [
+    "/images/img_2122.jpg"
+  ],
+  "details": {
+    "medium": "Ink on paper",
+    "medium_mn": "Цаасан дээр бэх ",
+    "frame": "Framed",
+    "frame_mn": "Жаазтай",
+    "signature": "Yes",
+    "signature_mn": "Тийм",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "chinad-mana-joint-exhibition"
+  ],
+  "title_mn": "Гоо хүч ",
+  "price": 18,
+  "painter": "bolortuya-m",
+  "price_display": "show",
+  "status": "sold",
+  "title": "Power of beauty ",
+  "image": "/images/img_2095.jpg"
+}
