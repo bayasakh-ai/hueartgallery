@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Camera, ChevronLeft, ImagePlus, Loader2, Pencil, Plus, X } from 'lucide-react';
+import { Camera, ChevronLeft, ImagePlus, Loader2, Pencil, Plus, X, BarChart3 } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import Preview from './Preview';
+import Stats from './Stats';
 import { clearDraft, loadDraft, saveDraft } from './draft';
 import { PhotoFormatError, processPhoto, toBase64, type Photo } from './photos';
 import { makeT, type T, type UiLang } from './ui';
@@ -206,6 +207,16 @@ export default function App() {
     }
   };
 
+  // Website visits: a separate screen (also opened from the admin: ?view=stats).
+  const [view, setView] = useState<'work' | 'stats'>(() =>
+    new URLSearchParams(window.location.search).get('view') === 'stats' ? 'stats' : 'work',
+  );
+  const showStats = (on: boolean) => {
+    setView(on ? 'stats' : 'work');
+    window.history.replaceState(null, '', on ? '/assistant/?view=stats' : '/assistant/');
+    window.scrollTo(0, 0);
+  };
+
   const begin = (kind: Kind, mode: Mode) => {
     setError('');
     setWork({ ...EMPTY, kind, mode, step: mode === 'edit' ? 'pick' : 'compose' });
@@ -215,7 +226,12 @@ export default function App() {
     <div className="min-h-screen bg-cream text-ink pb-32">
       <header className="sticky top-0 z-20 bg-cream/95 backdrop-blur border-b border-line">
         <div className="max-w-xl mx-auto flex items-center gap-3 px-4 h-14">
-          {work.step !== 'home' && work.step !== 'done' && (
+          {view === 'stats' && (
+            <button onClick={() => showStats(false)} className="-ml-2 p-2" aria-label={t('back')}>
+              <ChevronLeft size={22} />
+            </button>
+          )}
+          {view === 'work' && work.step !== 'home' && work.step !== 'done' && (
             <button
               onClick={() => update({ step: work.step === 'review' || work.step === 'questions' ? 'compose' : work.step === 'compose' && work.mode === 'edit' ? 'pick' : 'home' })}
               className="-ml-2 p-2"
@@ -245,27 +261,28 @@ export default function App() {
           </div>
         )}
 
-        {work.step === 'home' && (
-          <Home t={t} email={email} draft={draft} onBegin={begin} onResume={() => draft && (setWork(draft), setDraft(null))} />
+        {view === 'stats' && <Stats t={t} uiLang={uiLang} />}
+        {view === 'work' && work.step === 'home' && (
+          <Home t={t} email={email} draft={draft} onBegin={begin} onResume={() => draft && (setWork(draft), setDraft(null))} onStats={() => showStats(true)} />
         )}
-        {work.step === 'pick' && (
+        {view === 'work' && work.step === 'pick' && (
           <Pick t={t} uiLang={uiLang} kind={work.kind} onKind={(kind) => update({ kind })} onPick={(existing) => update({ existing, step: 'compose' })} />
         )}
-        {work.step === 'compose' && (
+        {view === 'work' && work.step === 'compose' && (
           <Compose t={t} work={work} busy={busy} onNotes={(notes) => update({ notes, result: null })} onFiles={addFiles}
             onRemove={(id) => update({ photos: work.photos.filter((p) => p.id !== id), result: null })}
             onPrepare={() => prepare([])} onCancel={() => startOver()} />
         )}
-        {work.step === 'questions' && work.result && (
+        {view === 'work' && work.step === 'questions' && work.result && (
           <Questions t={t} uiLang={uiLang} result={work.result} busy={busy === 'prepare'}
             onAnswer={(answers) => prepare([...work.answers.filter((a) => !answers.some((b) => b.id === a.id)), ...answers])} />
         )}
-        {work.step === 'review' && (
+        {view === 'work' && work.step === 'review' && (
           <Review t={t} uiLang={uiLang} work={work} artists={artists} exhibitions={exhibitions} busy={busy === 'submit'}
             onFields={(fields) => update({ fields })} onRoles={(roles) => update({ roles })}
             onSubmit={submit} onAgain={() => update({ step: 'compose' })} />
         )}
-        {work.step === 'done' && done && <Done t={t} done={done} onNew={() => startOver(false)} />}
+        {view === 'work' && work.step === 'done' && done && <Done t={t} done={done} onNew={() => startOver(false)} />}
       </main>
     </div>
   );
@@ -273,7 +290,7 @@ export default function App() {
 
 // ------------------------------------------------------------------ home
 
-function Home({ t, email, draft, onBegin, onResume }: { t: T; email: string; draft: Work | null; onBegin: (k: Kind, m: Mode) => void; onResume: () => void }) {
+function Home({ t, email, draft, onBegin, onResume, onStats }: { t: T; email: string; draft: Work | null; onBegin: (k: Kind, m: Mode) => void; onResume: () => void; onStats: () => void }) {
   const tiles: [Kind, Mode, string][] = [
     ['painting', 'new', t('newPainting')],
     ['artist', 'new', t('newArtist')],
@@ -298,6 +315,10 @@ function Home({ t, email, draft, onBegin, onResume }: { t: T; email: string; dra
           </button>
         ))}
       </div>
+      <button onClick={onStats} className="w-full mt-3 flex items-center gap-3 p-4 bg-white border border-line active:bg-cream-dark text-left">
+        <BarChart3 size={22} className="text-accent" />
+        <span className="font-serif-display text-xl">{t('statsButton')}</span>
+      </button>
     </div>
   );
 }

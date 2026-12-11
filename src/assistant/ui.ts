@@ -86,6 +86,23 @@ const strings = {
   },
   tooMany: { mn: 'Хамгийн ихдээ {max} зураг.', en: 'At most {max} photos.' },
   langSwitch: { mn: 'EN', en: 'MN' },
+  statsButton: { mn: 'Вэбсайтын хандалт', en: 'Website visits' },
+  statsTitle: { mn: 'Вэбсайтын хандалт', en: 'Website visits' },
+  statsToday: { mn: 'Өнөөдөр', en: 'Today' },
+  stats7: { mn: 'Сүүлийн 7 хоног', en: 'Last 7 days' },
+  stats30: { mn: 'Сүүлийн 30 хоног', en: 'Last 30 days' },
+  statsAll: { mn: 'Нийт', en: 'All time' },
+  statsViews: { mn: 'хуудас үзсэн', en: 'page views' },
+  statsVisitors: { mn: 'зочин', en: 'visitors' },
+  statsSince: { mn: '{day}-аас хойш тоолж байна', en: 'Counting since {day}' },
+  statsNone: { mn: 'Одоогоор хандалт алга', en: 'No visits yet' },
+  statsPrivacy: { mn: 'Күүки ашиглахгүй, IP хаяг хадгалахгүй', en: 'No cookies, no IP addresses stored' },
+  statsRefresh: { mn: 'Шинэчлэх', en: 'Refresh' },
+  statsChartLabel: { mn: 'Сүүлийн 30 хоногийн өдөр тутмын хандалт', en: 'Daily visits, last 30 days' },
+  statsPages: { mn: 'Хамгийн их үзсэн хуудсууд (30 хоног)', en: 'Most visited pages (30 days)' },
+  statsCountries: { mn: 'Улс орон (30 хоног)', en: 'Countries (30 days)' },
+  statsHome: { mn: 'Нүүр хуудас', en: 'Home page' },
+  statsAbout: { mn: 'Бидний тухай', en: 'About' },
 } satisfies Record<string, Record<UiLang, string>>;
 
 export type UiKey = keyof typeof strings;

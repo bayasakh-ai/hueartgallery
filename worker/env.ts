@@ -26,6 +26,11 @@ export interface Env {
   /** Enquiries: per visitor IP address. */
   ENQUIRY_LIMIT?: RateLimit;
 
+  /** Visit counter: page views from the site; numbers for the admin (worker/stats.ts). */
+  STATS?: DurableObjectNamespace<import('./stats').Stats>;
+  /** Visit counter: per visitor IP address. */
+  VISIT_LIMIT?: RateLimit;
+
   /** Sends enquiry emails (Email Routing "send_email" binding). */
   EMAIL?: SendEmail;
   /**

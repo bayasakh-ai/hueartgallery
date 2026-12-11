@@ -11,7 +11,9 @@
     POST /api/assistant/submit      reviewed fields + photos -> branch + pull request
 
   It also runs for POST /api/v1/enquiry (worker/enquiry.ts): price enquiries
-  and contact messages from the website and the app, emailed to the gallery.
+  and contact messages from the website and the app, emailed to the gallery;
+  and for POST /api/v1/visit (worker/stats.ts): the site's visit counter,
+  whose numbers GET /api/assistant/stats returns.
 */
 import { AccessError, isLocal, staffEmail } from './access';
 import { askClaude, checkResult, UserFacingError, type ArtistRef, type ExhibitionRef, type PrepareContext } from './claude';
@@ -19,6 +21,9 @@ import { GitHub, type NewFile } from './github';
 import { mockClaude, MockGitHub } from './mocks';
 import { diagnose } from './diagnose';
 import { enquiry } from './enquiry';
+import { recordVisit } from './stats';
+
+export { Stats } from './stats';
 import type { Env } from './env';
 import {
   FIELDS,
@@ -46,6 +51,7 @@ export default {
     const url = new URL(request.url);
     try {
       if (url.pathname === '/api/v1/enquiry') return await enquiry(request, env);
+      if (url.pathname === '/api/v1/visit') return await recordVisit(request, env);
       if (url.pathname === '/assistant') return Response.redirect(`${url.origin}/assistant/`, 308);
       if (url.pathname.startsWith('/assistant/')) return await page(request, env);
       if (url.pathname.startsWith('/api/assistant/')) return await api(request, env, url);
@@ -77,6 +83,10 @@ async function api(request: Request, env: Env, url: URL): Promise<Response> {
   const route = url.pathname.slice('/api/assistant/'.length);
 
   if (request.method === 'GET' && route === 'me') return json({ email });
+  if (request.method === 'GET' && route === 'stats') {
+    if (!env.STATS) throw new UserFacingError('The visit counter is not set up on this deployment.', 503);
+    return json(await env.STATS.get(env.STATS.idFromName('stats')).summary());
+  }
   if (request.method === 'GET' && route === 'items') {
     const kind = url.searchParams.get('kind') as Kind;
     if (!KINDS.includes(kind)) throw new UserFacingError('Unknown kind.');
