@@ -1,0 +1,22 @@
+{
+  "status": "available",
+  "price_display": "enquire",
+  "image": "/images/img_2213.jpg",
+  "title_mn": "Түмэг агт ",
+  "painter": "bazarvaani",
+  "size": {
+    "width_cm": 70,
+    "height_cm": 140
+  },
+  "details": {
+    "medium": "Acrylic on canvas",
+    "medium_mn": "Зотон дээр акрилик",
+    "frame_mn": "Жаазгүй",
+    "frame": "Unframed",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "title": "A Herd of Geldings"
+}
