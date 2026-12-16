@@ -1,0 +1,22 @@
+{
+  "status": "available",
+  "price_display": "enquire",
+  "image": "/images/img_2202.jpg",
+  "title_mn": "Уяан дээр ",
+  "painter": "bazarvaani",
+  "size": {
+    "width_cm": 140,
+    "height_cm": 70
+  },
+  "details": {
+    "medium_mn": "Зотон дээр акрилик",
+    "medium": "Acrylic on canvas",
+    "frame": "Unframed",
+    "frame_mn": "Жаазгүй",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "title": "Uyaan deer"
+}
