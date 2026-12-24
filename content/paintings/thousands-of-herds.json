@@ -1,0 +1,26 @@
+{
+  "size": {
+    "year": 2026,
+    "width_cm": 600,
+    "height_cm": 250
+  },
+  "details": {
+    "medium": "Oil on canvas",
+    "medium_mn": "Зотон дээр тосон будаг ",
+    "frame_mn": "Жаазгүй",
+    "frame": "Unframed",
+    "signature": "Yes",
+    "signature_mn": "Тийм ",
+    "authenticity": "Certificate of Authenticity included",
+    "authenticity_mn": "Сертификат олгоно"
+  },
+  "exhibitions": [
+    "thousands-of-herds"
+  ],
+  "title_mn": "Түмэн сүрэг ",
+  "painter": "bazarvaani",
+  "price_display": "enquire",
+  "status": "available",
+  "title": "Thousands of Herds",
+  "image": "/images/4011e96e-8138-49c0-8b94-85b20319efb0.png"
+}
