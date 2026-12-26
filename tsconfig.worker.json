@@ -11,5 +11,5 @@
     "strict": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["worker", "src/assistant/shared.ts"]
+  "include": ["worker", "src/assistant/shared.ts", "src/assistant/certificates-shared.ts"]
 }

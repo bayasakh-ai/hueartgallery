@@ -5,8 +5,8 @@ Claude turns them into a new painting, artist or exhibition (or a change to an e
 in English and Mongolian, and the page sends it to GitHub as a **pull request**. Nothing goes
 on the site until you merge that pull request.
 
-It runs inside the site's existing Cloudflare Worker (`hueartgallery`). Only `/assistant`
-and `/api/assistant/...` go through the Worker code (`worker/`). The public site and `/admin`
+It runs inside the site's existing Cloudflare Worker (`hueartgallery`). Only `/assistant`,
+`/api/assistant/...` and a few `/api/v1/...` addresses go through the Worker code (`worker/`). The public site and `/admin`
 are served exactly as before.
 
 You need to do four things once, in this order:
@@ -247,6 +247,35 @@ have no secrets, so the form there always says it can't send.
 Local test: `npx wrangler dev --var GALLERY_INBOX:you@example.com`; each email is saved as an
 `.eml` file under `.wrangler/tmp/email/` instead of being sent (or add `--var DEV_MOCK:1` to
 print it in the terminal).
+
+## Certificates of authenticity
+
+Staff make a certificate for each sold painting at `/assistant/?view=certificates` (the
+**Сертификат** button on the assistant's first page), behind the same login. Nothing to set up:
+the database is created by the first deploy.
+
+1. **Шинэ / New** → choose the painting (details and photos come from the site; both can be
+   changed) → buyer's name, date → **Сертификат үүсгэх / Create certificate**.
+2. The certificate gets the next number of its year (`HUE-2026-0001`, `HUE-2026-0002`, …) and
+   its own QR code. **QR татах / Download QR** saves it for printing. Print the number too.
+3. The buyer scans the QR code (`https://hueartgallery.mn/c/<code>`) and types the number. The
+   page shows the certificate and photos only if both match.
+
+- **Why both:** numbers in order are easy to guess, so each QR code holds its own random code.
+  After 5 wrong numbers a QR code is locked for 15 minutes. A complete photocopy still
+  verifies; **Checks** in the list shows how often a certificate was opened.
+- **Edit** keeps the number and QR code (they are already printed). **Reissue** cancels a
+  certificate and makes a copy with a new number and QR code (lost paper, new owner; then edit
+  the name). **Cancel** can't be undone; numbers are never used again.
+- **Printed QR codes only work while the gallery keeps hueartgallery.mn** and `/c/...` works.
+- **Where it is kept:** a private database in Cloudflare (Durable Object `Certificates`,
+  `worker/certificates.ts`), photos included, not in this public repository. Don't rename or
+  delete that class in `wrangler.jsonc`: the certificates would go with it. Branch previews
+  have no certificates.
+- The texts of the buyer's page are in the admin: Site Settings → Site labels →
+  **Certificate check**.
+
+Local test: run the command under "Local testing" with `--local-upstream localhost:8787` added.
 
 ## Troubleshooting
 

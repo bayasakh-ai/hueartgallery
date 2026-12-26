@@ -33,6 +33,11 @@ export interface Env {
   /** Visit counter: per visitor IP address. */
   VISIT_LIMIT?: RateLimit;
 
+  /** Certificates of authenticity (worker/certificates.ts). */
+  CERTIFICATES?: DurableObjectNamespace<import('./certificates').Certificates>;
+  /** Certificate checks: per visitor IP address. */
+  CERTIFICATE_LIMIT?: RateLimit;
+
   /** Sends enquiry emails (Email Routing "send_email" binding). */
   EMAIL?: SendEmail;
   /**

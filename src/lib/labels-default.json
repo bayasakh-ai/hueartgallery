@@ -490,6 +490,107 @@
       }
     }
   },
+  "certificate": {
+    "title": "Certificate check / Сертификат шалгах",
+    "labels": {
+      "certTitle": {
+        "en": "Verify your certificate",
+        "mn": "Сертификат шалгах"
+      },
+      "certIntro": {
+        "en": "Enter the number printed on your certificate.",
+        "mn": "Сертификат дээрх дугаарыг оруулна уу."
+      },
+      "certNumber": {
+        "en": "Certificate number",
+        "mn": "Сертификатын дугаар"
+      },
+      "certHint": {
+        "en": "The number is printed above the QR code.",
+        "mn": "Дугаар нь QR кодын дээр бичигдсэн байгаа."
+      },
+      "certCheck": {
+        "en": "Verify",
+        "mn": "Шалгах"
+      },
+      "certHelp": {
+        "en": "Need help?",
+        "mn": "Тусламж хэрэгтэй юу?"
+      },
+      "certWrong": {
+        "en": "This number does not match. Please check your certificate and try again.",
+        "mn": "Дугаар таарахгүй байна. Сертификат дээрх дугаараа дахин шалгана уу."
+      },
+      "certTriesLeft": {
+        "en": "Tries left: {n}",
+        "mn": "Үлдсэн оролдлого: {n}"
+      },
+      "certLocked": {
+        "en": "Too many tries. Please try again in {n} min.",
+        "mn": "Хэт олон удаа оролдлоо. {n} минутын дараа дахин оролдоно уу."
+      },
+      "certUnknown": {
+        "en": "This QR code is not a HUE Art Gallery certificate. Please contact the gallery.",
+        "mn": "Энэ QR код HUE Арт Галерейн сертификатад хамаарахгүй байна. Галерейтай холбогдоно уу."
+      },
+      "certError": {
+        "en": "The check did not work. Check your internet connection and try again.",
+        "mn": "Шалгаж чадсангүй. Интернэт холболтоо шалгаад дахин оролдоно уу."
+      },
+      "certVerified": {
+        "en": "Verified",
+        "mn": "Баталгаажсан"
+      },
+      "certIssuedBy": {
+        "en": "Certificate issued by HUE Art Gallery",
+        "mn": "HUE Арт Галерейгаас олгосон сертификат"
+      },
+      "certHeading": {
+        "en": "Certificate of Authenticity",
+        "mn": "Жинхэнэ бүтээлийн сертификат"
+      },
+      "certArtwork": {
+        "en": "Artwork",
+        "mn": "Бүтээл"
+      },
+      "certEdition": {
+        "en": "Edition",
+        "mn": "Хувь"
+      },
+      "certOriginal": {
+        "en": "Original, 1 of 1",
+        "mn": "Эх бүтээл, 1/1"
+      },
+      "certBuyer": {
+        "en": "Buyer",
+        "mn": "Худалдан авагч"
+      },
+      "certIssued": {
+        "en": "Issued",
+        "mn": "Олгосон огноо"
+      },
+      "certDirector": {
+        "en": "B.Batjin",
+        "mn": "Б.Батжин"
+      },
+      "certDirectorRole": {
+        "en": "Director, HUE Art Gallery",
+        "mn": "Захирал, HUE Арт Галерей"
+      },
+      "certCancelled": {
+        "en": "No longer valid",
+        "mn": "Хүчингүй сертификат"
+      },
+      "certCancelledText": {
+        "en": "The gallery has cancelled this certificate. Please contact the gallery for details.",
+        "mn": "Галерей энэ сертификатыг хүчингүй болгосон. Дэлгэрэнгүйг галерейгаас лавлана уу."
+      },
+      "certCall": {
+        "en": "Call the gallery",
+        "mn": "Галерей руу залгах"
+      }
+    }
+  },
   "messages": {
     "title": "Loading & error messages / Ачаалах, алдааны мэдэгдэл",
     "labels": {

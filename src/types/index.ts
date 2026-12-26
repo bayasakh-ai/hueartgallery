@@ -113,4 +113,5 @@ export type Page =
   | 'about'
   | 'event-detail'
   | 'painter-detail'
-  | 'painting-detail';
+  | 'painting-detail'
+  | 'certificate';

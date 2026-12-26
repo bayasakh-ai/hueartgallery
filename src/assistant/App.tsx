@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Camera, ChevronLeft, ImagePlus, Loader2, Pencil, Plus, X, BarChart3 } from 'lucide-react';
+import { Camera, ChevronLeft, ImagePlus, Loader2, Pencil, Plus, X, BadgeCheck, BarChart3 } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import Preview from './Preview';
 import Stats from './Stats';
+import Certificates from './Certificates';
 import { clearDraft, loadDraft, saveDraft } from './draft';
 import { PhotoFormatError, processPhoto, toBase64, type Photo } from './photos';
 import { makeT, type T, type UiLang } from './ui';
@@ -22,6 +23,8 @@ import {
 } from './shared';
 
 type Step = 'home' | 'pick' | 'compose' | 'questions' | 'review' | 'done';
+
+type View = 'work' | 'stats' | 'certificates';
 
 interface Work {
   step: Step;
@@ -207,13 +210,14 @@ export default function App() {
     }
   };
 
-  // Website visits: a separate screen (also opened from the admin: ?view=stats).
-  const [view, setView] = useState<'work' | 'stats'>(() =>
-    new URLSearchParams(window.location.search).get('view') === 'stats' ? 'stats' : 'work',
-  );
-  const showStats = (on: boolean) => {
-    setView(on ? 'stats' : 'work');
-    window.history.replaceState(null, '', on ? '/assistant/?view=stats' : '/assistant/');
+  // Website visits and certificates: separate screens (?view=stats, ?view=certificates).
+  const [view, setView] = useState<View>(() => {
+    const v = new URLSearchParams(window.location.search).get('view');
+    return v === 'stats' || v === 'certificates' ? v : 'work';
+  });
+  const show = (v: View) => {
+    setView(v);
+    window.history.replaceState(null, '', v === 'work' ? '/assistant/' : `/assistant/?view=${v}`);
     window.scrollTo(0, 0);
   };
 
@@ -222,12 +226,14 @@ export default function App() {
     setWork({ ...EMPTY, kind, mode, step: mode === 'edit' ? 'pick' : 'compose' });
   };
 
+  const width = view === 'certificates' ? 'max-w-[1080px]' : 'max-w-xl';
+
   return (
     <div className="min-h-screen bg-cream text-ink pb-32">
       <header className="sticky top-0 z-20 bg-cream/95 backdrop-blur border-b border-line">
-        <div className="max-w-xl mx-auto flex items-center gap-3 px-4 h-14">
-          {view === 'stats' && (
-            <button onClick={() => showStats(false)} className="-ml-2 p-2" aria-label={t('back')}>
+        <div className={`${width} mx-auto flex items-center gap-3 px-4 h-14`}>
+          {view !== 'work' && (
+            <button onClick={() => show('work')} className="-ml-2 p-2" aria-label={t('back')}>
               <ChevronLeft size={22} />
             </button>
           )}
@@ -242,16 +248,19 @@ export default function App() {
           )}
           <img src="/images/header_logo.png" alt="" className="h-7 w-auto" />
           <span className="font-serif-display text-xl">{t('appName')}</span>
-          <button
-            onClick={() => setUiLang(uiLang === 'mn' ? 'en' : 'mn')}
-            className="ml-auto text-xs tracking-[0.15em] font-body border border-ink/30 px-3 py-1.5"
-          >
-            {t('langSwitch')}
-          </button>
+          {/* The certificates screen shows both languages at once. */}
+          {view !== 'certificates' && (
+            <button
+              onClick={() => setUiLang(uiLang === 'mn' ? 'en' : 'mn')}
+              className="ml-auto text-xs tracking-[0.15em] font-body border border-ink/30 px-3 py-1.5"
+            >
+              {t('langSwitch')}
+            </button>
+          )}
         </div>
       </header>
 
-      <main className="max-w-xl mx-auto px-4 pt-6">
+      <main className={`${width} mx-auto px-4 pt-6`}>
         {error && (
           <div role="alert" className="mb-5 border border-accent/40 bg-accent/10 text-accent px-4 py-3 text-sm flex gap-3">
             <span className="flex-1">{error}</span>
@@ -262,8 +271,9 @@ export default function App() {
         )}
 
         {view === 'stats' && <Stats t={t} uiLang={uiLang} />}
+        {view === 'certificates' && <Certificates />}
         {view === 'work' && work.step === 'home' && (
-          <Home t={t} email={email} draft={draft} onBegin={begin} onResume={() => draft && (setWork(draft), setDraft(null))} onStats={() => showStats(true)} />
+          <Home t={t} email={email} draft={draft} onBegin={begin} onResume={() => draft && (setWork(draft), setDraft(null))} onStats={() => show('stats')} onCertificates={() => show('certificates')} />
         )}
         {view === 'work' && work.step === 'pick' && (
           <Pick t={t} uiLang={uiLang} kind={work.kind} onKind={(kind) => update({ kind })} onPick={(existing) => update({ existing, step: 'compose' })} />
@@ -290,7 +300,7 @@ export default function App() {
 
 // ------------------------------------------------------------------ home
 
-function Home({ t, email, draft, onBegin, onResume, onStats }: { t: T; email: string; draft: Work | null; onBegin: (k: Kind, m: Mode) => void; onResume: () => void; onStats: () => void }) {
+function Home({ t, email, draft, onBegin, onResume, onStats, onCertificates }: { t: T; email: string; draft: Work | null; onBegin: (k: Kind, m: Mode) => void; onResume: () => void; onStats: () => void; onCertificates: () => void }) {
   const tiles: [Kind, Mode, string][] = [
     ['painting', 'new', t('newPainting')],
     ['artist', 'new', t('newArtist')],
@@ -315,6 +325,10 @@ function Home({ t, email, draft, onBegin, onResume, onStats }: { t: T; email: st
           </button>
         ))}
       </div>
+      <button onClick={onCertificates} className="w-full mt-3 flex items-center gap-3 p-4 bg-white border border-line active:bg-cream-dark text-left">
+        <BadgeCheck size={22} className="text-accent" />
+        <span className="font-serif-display text-xl">{t('certificatesButton')}</span>
+      </button>
       <button onClick={onStats} className="w-full mt-3 flex items-center gap-3 p-4 bg-white border border-line active:bg-cream-dark text-left">
         <BarChart3 size={22} className="text-accent" />
         <span className="font-serif-display text-xl">{t('statsButton')}</span>

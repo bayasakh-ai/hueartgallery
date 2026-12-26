@@ -48,6 +48,8 @@ function initialLang(): Lang {
   } catch {
     // storage blocked - fall back to English
   }
+  // The certificate page (opened by the QR code on a printed certificate) starts in Mongolian.
+  if (window.location.pathname.startsWith('/c/')) return 'mn';
   return 'en';
 }
 
