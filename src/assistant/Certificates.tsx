@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, ImagePlus, Loader2, X } from 'lucide-react';
 import { certificatesApi } from './certificates-api';
+import type { CertificateLang, MadeCertificate } from './certificate-pdf';
 import { qrPath } from './qr';
 import { certificatePhoto, PhotoFormatError, toBase64 } from './photos';
 import {
@@ -176,38 +177,83 @@ function downloadSvg(c: StaffCertificate) {
   download(`${c.number}-QR.svg`, new Blob([svg], { type: 'image/svg+xml' }));
 }
 
+const LANG_KEY = 'hue-certificate-lang';
+
+/** The certificate as it will be printed, drawn from the same shapes as its PDF. */
+function CertificatePreview({ made, label }: { made: MadeCertificate; label: string }) {
+  return (
+    <svg viewBox="0 0 620 877" role="img" aria-label={label} className="block w-full" style={{ fontFamily: `'${made.font}'`, fontKerning: 'none' }}>
+      {made.shapes.map((s, i) => {
+        switch (s.kind) {
+          case 'text': return <text key={i} x={s.x} y={s.y} fontSize={s.size} fontWeight={s.weight} fill={s.color} style={{ whiteSpace: 'pre' }}>{s.text}</text>;
+          case 'rect': return <rect key={i} x={s.x} y={s.y} width={s.width} height={s.height} fill={s.color} />;
+          case 'image': return <image key={i} href={s.href} x={s.x} y={s.y} width={s.width} height={s.height} preserveAspectRatio="none" />;
+          case 'line': return <path key={i} d={s.d} fill="none" stroke={s.color} strokeWidth={s.width} opacity={s.opacity} />;
+          case 'fill': return <path key={i} d={s.d} transform={`translate(${s.x} ${s.y}) scale(${s.scale})`} shapeRendering="crispEdges" />;
+        }
+      })}
+    </svg>
+  );
+}
+
 function Detail({ c, busy, onEdit, onAct, onError, onClose }: {
   c: StaffCertificate; busy: boolean; onEdit: () => void; onAct: (a: 'cancel' | 'reissue') => void; onError: (m: string) => void; onClose: () => void;
 }) {
-  const { path, size } = qrPath(c.code);
+  const [lang, setLang] = useState<CertificateLang>(() => (localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'mn'));
   const [withPhoto, setWithPhoto] = useState(true);
-  const [making, setMaking] = useState(false);
+  const [made, setMade] = useState<(MadeCertificate & { url: string }) | null>(null);
+  const [making, setMaking] = useState(true);
 
-  const downloadPdf = async () => {
-    onError('');
+  // The PDF is made again whenever a choice changes; the preview shows that same PDF.
+  useEffect(() => {
+    if (c.cancelled) return;
+    let current = true;
+    let url = '';
     setMaking(true);
-    try {
-      const { certificatePdf } = await import('./certificate-pdf');
-      download(`${c.number}.pdf`, await certificatePdf(c, withPhoto));
-    } catch (e) {
-      console.error(e);
-      onError('PDF үүсгэж чадсангүй. Хуудсаа дахин ачаалаад оролдоно уу. / The PDF could not be made. Reload the page and try again.');
-      window.scrollTo(0, 0);
-    } finally {
-      setMaking(false);
-    }
+    import('./certificate-pdf')
+      .then((m) => m.makeCertificate(c, lang, withPhoto))
+      .then((result) => {
+        if (!current) return;
+        url = URL.createObjectURL(result.pdf);
+        setMade({ ...result, url });
+        setMaking(false);
+      })
+      .catch((e) => {
+        if (!current) return;
+        console.error(e);
+        setMade(null);
+        setMaking(false);
+        onError('Сертификатын PDF үүсгэж чадсангүй. Хуудсаа дахин ачаалаад оролдоно уу. / The certificate PDF could not be made. Reload the page and try again.');
+      });
+    return () => {
+      current = false;
+      if (url) setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    };
+  }, [c, lang, withPhoto, onError]);
+
+  const chooseLang = (l: CertificateLang) => {
+    setLang(l);
+    localStorage.setItem(LANG_KEY, l);
   };
   return (
-    <section className="relative flex flex-wrap items-center gap-8 mb-10 p-5 sm:p-7 bg-white border border-[#d9c6b3]">
+    <section className="relative flex flex-wrap items-start gap-8 mb-10 p-5 sm:p-7 bg-white border border-[#d9c6b3]">
       <button onClick={onClose} aria-label="Хаах / Close" className="absolute top-1 right-1 p-3"><X size={20} /></button>
       {!c.cancelled && (
-        <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`QR ${c.number}`} shapeRendering="crispEdges" className="w-[180px] h-[180px] flex-none">
-          <path d={path} />
-        </svg>
+        <div className="w-full sm:w-[340px] flex-none pt-8 sm:pt-0">
+          <div className="relative aspect-[620/877] bg-white border border-line">
+            {made && (
+              <a href={made.url} target="_blank" rel="noreferrer" title="Томруулах / Enlarge" className={making ? 'opacity-40' : ''}>
+                <CertificatePreview made={made} label={`Сертификат / Certificate ${c.number}`} />
+              </a>
+            )}
+            {making && <Loader2 className="absolute inset-0 m-auto animate-spin text-ink-muted" />}
+          </div>
+          {made && <a href={made.url} target="_blank" rel="noreferrer" className="min-h-[44px] inline-flex items-center text-[15px] underline underline-offset-4">Томруулах / Enlarge</a>}
+        </div>
       )}
       <div className="flex-1 basis-[300px] min-w-0">
         <h2 className="pr-8 text-[32px] leading-[1.15] font-medium">
-          {c.cancelled ? 'Хүчингүй болсон / Cancelled' : 'Сертификат бэлэн / Certificate ready'}
+          {c.cancelled ? 'Хүчингүй болсон / Cancelled' : 'Сертификат / Certificate'}
         </h2>
         <p className="mt-2 text-xl font-semibold">{c.number}</p>
         <p className="mb-4">{[both(c.title_mn, c.title), both(c.artist_mn, c.artist), c.buyer].filter(Boolean).join(', ')}</p>
@@ -215,19 +261,25 @@ function Detail({ c, busy, onEdit, onAct, onError, onClose }: {
           c.replaced_by && <p className="text-ink-soft">Оронд нь олгосон / Replaced by: <strong>{c.replaced_by}</strong></p>
         ) : (
           <>
-            <p className="mb-5 text-ink-soft">Энэ QR код зөвхөн энэ сертификатад зориулагдсан. / This QR code is only for this certificate.</p>
+            <fieldset className="mb-3">
+              <legend className="mb-1.5 text-sm font-medium">Сертификатын хэл <span className="font-normal text-ink-muted">/ Certificate language</span></legend>
+              <div className="inline-flex border border-ink">
+                {([['mn', 'Монгол'], ['en', 'English']] as const).map(([l, name]) => (
+                  <button key={l} type="button" aria-pressed={lang === l} onClick={() => chooseLang(l)} className={`min-h-[44px] px-6 text-[15px] font-medium ${lang === l ? 'bg-ink text-cream' : 'bg-white'}`}>{name}</button>
+                ))}
+              </div>
+            </fieldset>
+            <label className="flex items-center gap-2.5 min-h-[44px] mb-3 text-[15px]">
+              <input type="checkbox" checked={withPhoto} onChange={(e) => setWithPhoto(e.target.checked)} className="w-5 h-5 accent-ink" />
+              Бүтээлийн зурагтай / With a photo of the painting
+            </label>
             <div className="flex flex-wrap gap-3">
-              <button onClick={downloadPdf} disabled={making} className={primary}>
-                {making && <Loader2 size={18} className="animate-spin" />}
-                Сертификат татах (PDF) / Download certificate (PDF)
+              <button onClick={() => made && download(`${c.number}-${lang.toUpperCase()}.pdf`, made.pdf)} disabled={making || !made} className={primary}>
+                PDF татах / Download PDF
               </button>
               <button onClick={() => downloadPng(c)} className={secondary}>QR татах / Download QR</button>
             </div>
-            <label className="flex items-center gap-2.5 min-h-[44px] mt-1 text-[15px]">
-              <input type="checkbox" checked={withPhoto} onChange={(e) => setWithPhoto(e.target.checked)} className="w-5 h-5 accent-ink" />
-              Эхний зургийг PDF дээр оруулах / Show the first photo on the PDF
-            </label>
-            <div className="flex flex-wrap gap-x-6 mt-1 text-[15px]">
+            <div className="flex flex-wrap gap-x-6 mt-3 text-[15px]">
               <a href={`/c/${c.code}`} target="_blank" rel="noreferrer" className="min-h-[44px] inline-flex items-center underline underline-offset-4">Хуудсыг нээх / Open page</a>
               <button onClick={() => downloadSvg(c)} className="min-h-[44px] underline underline-offset-4">QR (SVG)</button>
               <button disabled={busy} onClick={onEdit} className="min-h-[44px] underline underline-offset-4">Засах / Edit</button>
