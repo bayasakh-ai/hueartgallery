@@ -253,7 +253,7 @@ function Detail({ c, busy, onEdit, onAct, onError, onClose }: {
       )}
       <div className="flex-1 basis-[300px] min-w-0">
         <h2 className="pr-8 text-[32px] leading-[1.15] font-medium">
-          {c.cancelled ? 'Хүчингүй болсон / Cancelled' : 'Сертификат бэлэн / Certificate ready'}
+          {c.cancelled ? 'Хүчингүй болсон / Cancelled' : 'Сертификат / Certificate'}
         </h2>
         <p className="mt-2 text-xl font-semibold">{c.number}</p>
         <p className="mb-4">{[both(c.title_mn, c.title), both(c.artist_mn, c.artist), c.buyer].filter(Boolean).join(', ')}</p>
