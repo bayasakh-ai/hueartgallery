@@ -122,12 +122,18 @@
           display: none;
         }
       }
-      /* Floating "Statistics" button (website visits, opens in the Hue Assistant). */
-      #hue-stats-link {
+      /* Floating "Certificates" and "Statistics" buttons. */
+      #hue-links {
         position: fixed;
         left: 16px;
         bottom: 16px;
         z-index: 2000;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        max-width: calc(100vw - 32px);
+      }
+      #hue-links a {
         display: inline-flex;
         align-items: center;
         gap: 8px;
@@ -139,10 +145,10 @@
         text-decoration: none;
         box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
       }
-      #hue-stats-link:hover {
+      #hue-links a:hover {
         background: #8a3d12;
       }
-      #hue-stats-link[hidden] {
+      #hue-links[hidden] {
         display: none;
       }
       /* The statistics panel over the admin (public/admin/stats.js). */
@@ -227,12 +233,16 @@
     <script src="/admin/labels.js"></script>
     <!-- Website visits: a panel inside the admin (stats.js, checked with the DecapBridge
          login). Without the script, the link opens the Hue Assistant's statistics page. -->
-    <a id="hue-stats-link" href="/assistant/?view=stats" target="_blank" rel="noopener">📊 Статистик / Statistics</a>
+    <div id="hue-links">
+      <a id="hue-stats-link" href="/assistant/?view=stats" target="_blank" rel="noopener">📊 Статистик / Statistics</a>
+      <!-- Certificates of authenticity (admin/certificates/, uses this same login). -->
+      <a href="/admin/certificates/">📜 Сертификат / Certificates</a>
+    </div>
     <script src="/admin/stats.js"></script>
     <script>
-      // Hidden while an item is being edited, so it never covers the form.
+      // Hidden while an item is being edited, so they never cover the form.
       (function () {
-        var link = document.getElementById('hue-stats-link');
+        var link = document.getElementById('hue-links');
         function update() {
           link.hidden = /\/(entries\/|new)/.test(location.hash);
         }

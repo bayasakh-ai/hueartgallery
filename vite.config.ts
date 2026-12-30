@@ -215,10 +215,12 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      // The site, and the Hue Assistant page (/assistant/, see SETUP.md).
+      // The site, the Hue Assistant page (/assistant/, see SETUP.md), and the
+      // certificates page of the admin (the admin itself is in public/admin).
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         assistant: fileURLToPath(new URL('./assistant/index.html', import.meta.url)),
+        certificates: fileURLToPath(new URL('./admin/certificates/index.html', import.meta.url)),
       },
     },
   },

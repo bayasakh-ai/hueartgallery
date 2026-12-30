@@ -49,3 +49,20 @@ export async function adminEmail(request: Request, env: Env): Promise<string> {
   confirmed.set(token, { email, until: now + REMEMBER_MS });
   return email;
 }
+
+/**
+  The email of an admin who may use certificates. They hold buyers' names, so
+  a confirmed admin login is not enough: the email must also be on the
+  gallery's own list (secret CERTIFICATE_STAFF). No list, no access.
+*/
+export async function certificateAdmin(request: Request, env: Env): Promise<string> {
+  const email = await adminEmail(request, env);
+  const staff = (env.CERTIFICATE_STAFF ?? '').toLowerCase().split(/[\s,;]+/).filter(Boolean);
+  if (!staff.length) {
+    throw new UserFacingError('Сертификатын ажилтнуудын жагсаалтыг (CERTIFICATE_STAFF) Cloudflare дээр тохируулаагүй байна. / The certificate staff list (CERTIFICATE_STAFF) is not set in Cloudflare yet. See SETUP.md.', 503);
+  }
+  if (!staff.includes(email)) {
+    throw new UserFacingError(`${email}: сертификатын жагсаалтад байхгүй байна. / This email is not on the certificate staff list.`, 403);
+  }
+  return email;
+}

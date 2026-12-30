@@ -21,7 +21,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/assistant", "/assistant/*", "/api/assistant/*", "/api/v1/enquiry", "/api/v1/visit", "/api/v1/stats", "/api/v1/certificate", "/api/v1/certificate/*"],
+    "run_worker_first": ["/assistant", "/assistant/*", "/api/assistant/*", "/api/v1/enquiry", "/api/v1/visit", "/api/v1/stats", "/api/v1/certificate", "/api/v1/certificate/*", "/api/v1/certificates", "/api/v1/certificates/*"],
   },
   "vars": {
     // Cloudflare Access (SETUP.md, step 4): the team domain, and the AUD tag
@@ -90,5 +90,5 @@
     "send_email": [{ "name": "EMAIL" }],
   },
   // Secrets, set with `npx wrangler secret put` (never in this file):
-  //   ANTHROPIC_API_KEY, GITHUB_TOKEN, GALLERY_INBOX
+  //   ANTHROPIC_API_KEY, GITHUB_TOKEN, GALLERY_INBOX, CERTIFICATE_STAFF
 }

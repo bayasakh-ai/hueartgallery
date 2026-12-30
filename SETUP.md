@@ -250,14 +250,22 @@ print it in the terminal).
 
 ## Certificates of authenticity
 
-Staff make a certificate for each sold painting at `/assistant/?view=certificates` (the
-**Сертификат** button on the assistant's first page), behind the same login. Nothing to set up:
-the database is created by the first deploy.
+Staff make a certificate for each sold painting in the admin: **Сертификат / Certificates**, at
+the bottom left (`/admin/certificates/`), with the admin login. The same screen is in the
+assistant (`/assistant/?view=certificates`). The database is created by the first deploy.
+
+**Set up once:** certificates hold buyers' names, so the admin login alone is not enough; the
+email must also be on a list. In Cloudflare: Workers & Pages → `hueartgallery` → Settings →
+Variables and Secrets → Add → type **Secret**, name `CERTIFICATE_STAFF`, value the staff's admin
+login emails separated by commas. Change it there when someone joins or leaves. Until it is set,
+nobody can open certificates in the admin.
 
 1. **Шинэ / New** → choose the painting (details and photos come from the site; both can be
    changed) → buyer's name, date → **Сертификат үүсгэх / Create certificate**.
 2. The certificate gets the next number of its year (`HUE-2026-0001`, `HUE-2026-0002`, …) and
-   its own QR code. **QR татах / Download QR** saves it for printing. Print the number too.
+   its own QR code. **Сертификат татах (PDF) / Download certificate (PDF)** saves the whole
+   certificate as one A4 page, ready to print at 100% size; the checkbox under it puts the first
+   photo on it or leaves it out. **QR татах / Download QR** saves only the code.
 3. The buyer scans the QR code (`https://hueartgallery.mn/c/<code>`) and types the number. The
    page shows the certificate and photos only if both match.
 
@@ -276,6 +284,7 @@ the database is created by the first deploy.
   **Certificate check**.
 
 Local test: run the command under "Local testing" with `--local-upstream localhost:8787` added.
+The PDF's design is `src/assistant/certificate-pdf/`.
 
 ## Troubleshooting
 
