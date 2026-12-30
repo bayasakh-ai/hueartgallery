@@ -9,6 +9,7 @@ import PainterDetailPage from '@/pages/PainterDetailPage';
 import PaintingsPage from '@/pages/PaintingsPage';
 import PaintingDetailPage from '@/pages/PaintingDetailPage';
 import AboutPage from '@/pages/AboutPage';
+import CertificatePage from '@/pages/CertificatePage';
 import type { Page } from '@/types';
 import { useLanguage, type StringKey } from '@/lib/i18n';
 import { reportVisit } from '@/lib/visit';
@@ -28,6 +29,8 @@ interface Route {
     /paintings  /paintings?exhibition=<slug>  /paintings/<slug>  /about
     /p/<slug>   short painting link printed as a QR code next to the work
                 (shows /paintings/<slug>; the mobile app opens these itself)
+    /c/<code>   certificate check, opened by the QR code on a printed
+                certificate (worker/certificates.ts); not linked from the site
   Links can be shared, and the browser's Back button and Refresh work.
   (netlify.toml sends every unknown path to index.html so refresh works live.)
 */
@@ -60,6 +63,7 @@ function parseLocation(): Route {
     window.history.replaceState(null, '', `/paintings/${encodeURIComponent(slug)}`);
     return { page: 'painting-detail', slug };
   }
+  if (section === 'c') return { page: 'certificate', slug: slug ?? '' };
   if (slug && DETAIL[section]) return { page: DETAIL[section], slug };
   if (LIST[section]) {
     const query = new URLSearchParams(window.location.search);
@@ -84,7 +88,8 @@ function App() {
 
   // Visit counter: one page view per page shown (address only, no query).
   useEffect(() => {
-    reportVisit(window.location.pathname);
+    // The certificate's code is a secret: count the page without it.
+    reportVisit(route.page === 'certificate' ? '/c' : window.location.pathname);
   }, [route.page, route.slug]);
   const { t } = useLanguage();
 
@@ -117,6 +122,8 @@ function App() {
     if (route.page === 'home') document.title = 'Hue Art Gallery';
     else if (name) document.title = `${t(name)} - Hue Art Gallery`;
   }, [route.page, t]);
+
+  if (route.page === 'certificate') return <CertificatePage code={route.slug ?? ''} />;
 
   const renderPage = () => {
     switch (route.page) {

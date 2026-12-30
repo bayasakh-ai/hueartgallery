@@ -1,3 +1,4 @@
+import { CERT_LIMITS } from './certificates-shared';
 import { LIMITS } from './shared';
 
 /*
@@ -34,7 +35,7 @@ function toBlob(canvas: HTMLCanvasElement, type: string, quality: number): Promi
   return new Promise((resolve) => canvas.toBlob(resolve, type, quality));
 }
 
-async function encode(img: HTMLImageElement, maxSide: number): Promise<Blob> {
+async function encode(img: HTMLImageElement, maxSide: number, maxBytes = LIMITS.photoBytes): Promise<Blob> {
   const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(img.naturalWidth * scale);
@@ -42,11 +43,11 @@ async function encode(img: HTMLImageElement, maxSide: number): Promise<Blob> {
   const ctx = canvas.getContext('2d')!;
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-  for (const quality of [0.85, 0.75, 0.6]) {
+  for (const quality of [0.85, 0.75, 0.6, 0.45]) {
     // A browser that can't make WebP silently returns PNG instead: then use JPEG.
     let blob = await toBlob(canvas, 'image/webp', quality);
     if (!blob || blob.type !== 'image/webp') blob = await toBlob(canvas, 'image/jpeg', quality);
-    if (blob && blob.size <= LIMITS.photoBytes) return blob;
+    if (blob && blob.size <= maxBytes) return blob;
   }
   throw new PhotoFormatError('too large');
 }
@@ -60,6 +61,17 @@ export async function processPhoto(file: File): Promise<Photo> {
   }
   const [full, small] = await Promise.all([encode(img, LIMITS.fullPx), encode(img, LIMITS.claudePx)]);
   return { id: crypto.randomUUID(), name: file.name, full, small };
+}
+
+/** One photo for a certificate (longest side up to 2000px, small enough for its database). */
+export async function certificatePhoto(file: Blob, name: string): Promise<Blob> {
+  let img: HTMLImageElement;
+  try {
+    img = await loadImage(file);
+  } catch {
+    throw new PhotoFormatError(name);
+  }
+  return encode(img, LIMITS.fullPx, CERT_LIMITS.photoBytes);
 }
 
 /** Base64 without the "data:...;base64," prefix. */

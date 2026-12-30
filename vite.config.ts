@@ -196,7 +196,7 @@ function contentData(): Plugin {
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
-        source: `User-agent: *\nDisallow: /admin/\nDisallow: /assistant/\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+        source: `User-agent: *\nDisallow: /admin/\nDisallow: /assistant/\nDisallow: /api/\nDisallow: /c/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
       });
     },
   };

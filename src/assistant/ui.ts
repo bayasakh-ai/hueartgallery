@@ -86,6 +86,7 @@ const strings = {
   },
   tooMany: { mn: 'Хамгийн ихдээ {max} зураг.', en: 'At most {max} photos.' },
   langSwitch: { mn: 'EN', en: 'MN' },
+  certificatesButton: { mn: 'Сертификат', en: 'Certificates' },
   statsButton: { mn: 'Вэбсайтын хандалт', en: 'Website visits' },
   statsTitle: { mn: 'Вэбсайтын хандалт', en: 'Website visits' },
   statsToday: { mn: 'Өнөөдөр', en: 'Today' },
@@ -102,6 +103,7 @@ const strings = {
   statsPages: { mn: 'Хамгийн их үзсэн хуудсууд (30 хоног)', en: 'Most visited pages (30 days)' },
   statsCountries: { mn: 'Улс орон (30 хоног)', en: 'Countries (30 days)' },
   statsHome: { mn: 'Нүүр хуудас', en: 'Home page' },
+  statsCertificate: { mn: 'Сертификат шалгах', en: 'Certificate check' },
   statsAbout: { mn: 'Бидний тухай', en: 'About' },
 } satisfies Record<string, Record<UiLang, string>>;
 

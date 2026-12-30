@@ -520,6 +520,35 @@ collections:
               - {key: "sendFailedEmail", en: "Something went wrong. Please try again or email us at {email}.", mn: "Алдаа гарлаа. Дахин оролдох эсвэл {email} хаягаар имэйл илгээнэ үү.", hint: "Keep as is: {email} = the gallery email. / Хэвээр үлдээнэ: {email} = галерейн имэйл."}
               - {key: "inquiryMessage", en: "Hello, I'm interested in \"{title}\".", mn: "Сайн байна уу, \"{title}\" бүтээлийг сонирхож байна.", hint: "Keep as is: {title} = the painting title. / Хэвээр үлдээнэ: {title} = зургийн нэр."}
               - {key: "inquiryMessageBy", en: "Hello, I'm interested in \"{title}\" by {painter}.", mn: "Сайн байна уу, {painter} зураачийн \"{title}\" бүтээлийг сонирхож байна.", hint: "Keep as is: {title} = the painting title, {painter} = the artist's name. / Хэвээр үлдээнэ: {title} = зургийн нэр, {painter} = уран бүтээлчийн нэр."}
+          - label: "Certificate check / Сертификат шалгах"
+            name: "certificate"
+            widget: "label_table"
+            required: false
+            labels:
+              - {key: "certTitle", en: "Verify your certificate", mn: "Сертификат шалгах"}
+              - {key: "certIntro", en: "Enter the number printed on your certificate.", mn: "Сертификат дээрх дугаарыг оруулна уу."}
+              - {key: "certNumber", en: "Certificate number", mn: "Сертификатын дугаар"}
+              - {key: "certHint", en: "The number is printed above the QR code.", mn: "Дугаар нь QR кодын дээр бичигдсэн байгаа."}
+              - {key: "certCheck", en: "Verify", mn: "Шалгах"}
+              - {key: "certHelp", en: "Need help?", mn: "Тусламж хэрэгтэй юу?"}
+              - {key: "certWrong", en: "This number does not match. Please check your certificate and try again.", mn: "Дугаар таарахгүй байна. Сертификат дээрх дугаараа дахин шалгана уу."}
+              - {key: "certTriesLeft", en: "Tries left: {n}", mn: "Үлдсэн оролдлого: {n}", hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+              - {key: "certLocked", en: "Too many tries. Please try again in {n} min.", mn: "Хэт олон удаа оролдлоо. {n} минутын дараа дахин оролдоно уу.", hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+              - {key: "certUnknown", en: "This QR code is not a HUE Art Gallery certificate. Please contact the gallery.", mn: "Энэ QR код HUE Арт Галерейн сертификатад хамаарахгүй байна. Галерейтай холбогдоно уу."}
+              - {key: "certError", en: "The check did not work. Check your internet connection and try again.", mn: "Шалгаж чадсангүй. Интернэт холболтоо шалгаад дахин оролдоно уу."}
+              - {key: "certVerified", en: "Verified", mn: "Баталгаажсан"}
+              - {key: "certIssuedBy", en: "Certificate issued by HUE Art Gallery", mn: "HUE Арт Галерейгаас олгосон сертификат"}
+              - {key: "certHeading", en: "Certificate of Authenticity", mn: "Жинхэнэ бүтээлийн сертификат"}
+              - {key: "certArtwork", en: "Artwork", mn: "Бүтээл"}
+              - {key: "certEdition", en: "Edition", mn: "Хувь"}
+              - {key: "certOriginal", en: "Original, 1 of 1", mn: "Эх бүтээл, 1/1"}
+              - {key: "certBuyer", en: "Buyer", mn: "Худалдан авагч"}
+              - {key: "certIssued", en: "Issued", mn: "Олгосон огноо"}
+              - {key: "certDirector", en: "B.Batjin", mn: "Б.Батжин"}
+              - {key: "certDirectorRole", en: "Director, HUE Art Gallery", mn: "Захирал, HUE Арт Галерей"}
+              - {key: "certCancelled", en: "No longer valid", mn: "Хүчингүй сертификат"}
+              - {key: "certCancelledText", en: "The gallery has cancelled this certificate. Please contact the gallery for details.", mn: "Галерей энэ сертификатыг хүчингүй болгосон. Дэлгэрэнгүйг галерейгаас лавлана уу."}
+              - {key: "certCall", en: "Call the gallery", mn: "Галерей руу залгах"}
           - label: "Loading & error messages / Ачаалах, алдааны мэдэгдэл"
             name: "messages"
             widget: "label_table"

@@ -66,6 +66,7 @@ export default function Stats({ t, uiLang }: { t: T; uiLang: UiLang }) {
       '/painters': t('artists'),
       '/events': t('events'),
       '/about': t('statsAbout'),
+      '/c': t('statsCertificate'),
     };
     return fixed[path] ?? names[decodeURIComponent(path)] ?? names[path] ?? decodeURIComponent(path);
   };

@@ -15,7 +15,8 @@
   and for POST /api/v1/visit (worker/stats.ts): the site's visit counter,
   whose numbers GET /api/assistant/stats returns (Cloudflare Access), and
   GET /api/v1/stats for the admin panel (its DecapBridge login, see
-  worker/admin-auth.ts).
+  worker/admin-auth.ts); and for certificates (worker/certificates.ts):
+  /api/v1/certificate* for buyers, /api/assistant/certificates* for staff.
 */
 import { AccessError, isLocal, staffEmail } from './access';
 import { askClaude, checkResult, UserFacingError, type ArtistRef, type ExhibitionRef, type PrepareContext } from './claude';
@@ -25,8 +26,11 @@ import { diagnose } from './diagnose';
 import { enquiry } from './enquiry';
 import { recordVisit } from './stats';
 import { adminEmail } from './admin-auth';
+import { certificatePublic, certificateStaff } from './certificates';
+import { CERT_LIMITS } from '../src/assistant/certificates-shared';
 
 export { Stats } from './stats';
+export { Certificates } from './certificates';
 import type { Env } from './env';
 import {
   FIELDS,
@@ -56,6 +60,7 @@ export default {
       if (url.pathname === '/api/v1/enquiry') return await enquiry(request, env);
       if (url.pathname === '/api/v1/visit') return await recordVisit(request, env);
       if (url.pathname === '/api/v1/stats') return await adminStats(request, env);
+      if (url.pathname === '/api/v1/certificate' || url.pathname.startsWith('/api/v1/certificate/')) return await certificatePublic(request, env, url);
       if (url.pathname === '/assistant') return Response.redirect(`${url.origin}/assistant/`, 308);
       if (url.pathname.startsWith('/assistant/')) return await page(request, env);
       if (url.pathname.startsWith('/api/assistant/')) return await api(request, env, url);
@@ -99,6 +104,8 @@ async function api(request: Request, env: Env, url: URL): Promise<Response> {
     if (!env.STATS) throw new UserFacingError('The visit counter is not set up on this deployment.', 503);
     return json(await env.STATS.get(env.STATS.idFromName('stats')).summary());
   }
+  const certificates = /^certificates(\/.*)?$/.exec(route);
+  if (request.method === 'GET' && certificates) return json(await certificateStaff(env, email, certificates[1] ?? '', null));
   if (request.method === 'GET' && route === 'items') {
     const kind = url.searchParams.get('kind') as Kind;
     if (!KINDS.includes(kind)) throw new UserFacingError('Unknown kind.');
@@ -119,11 +126,13 @@ async function api(request: Request, env: Env, url: URL): Promise<Response> {
   if (origin && origin !== url.origin) throw new UserFacingError('Wrong origin.', 403);
   if (!(request.headers.get('Content-Type') ?? '').startsWith('application/json')) throw new UserFacingError('Expected JSON.', 415);
   const declared = Number(request.headers.get('Content-Length') ?? '0');
-  if (declared > LIMITS.requestBytes) throw new UserFacingError('Too much data: use fewer or smaller photos.', 413);
+  const maxBytes = certificates ? CERT_LIMITS.requestBytes : LIMITS.requestBytes;
+  if (declared > maxBytes) throw new UserFacingError('Too much data: use fewer or smaller photos.', 413);
   const raw = await request.text();
-  if (raw.length > LIMITS.requestBytes) throw new UserFacingError('Too much data: use fewer or smaller photos.', 413);
+  if (raw.length > maxBytes) throw new UserFacingError('Too much data: use fewer or smaller photos.', 413);
   const body = JSON.parse(raw);
 
+  if (certificates) return json(await certificateStaff(env, email, certificates[1] ?? '', body ?? {}));
   if (route === 'prepare') {
     const { success } = await env.PREPARE_LIMIT.limit({ key: email });
     if (!success) throw new UserFacingError('Too many requests: wait a minute and try again.', 429);
