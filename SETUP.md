@@ -263,9 +263,9 @@ nobody can open certificates in the admin.
 1. **Шинэ / New** → choose the painting (details and photos come from the site; both can be
    changed) → buyer's name, date → **Сертификат үүсгэх / Create certificate**.
 2. The certificate gets the next number of its year (`HUE-2026-0001`, `HUE-2026-0002`, …) and
-   its own QR code. **Сертификат татах (PDF) / Download certificate (PDF)** saves the whole
-   certificate as one A4 page, ready to print at 100% size; the checkbox under it puts the first
-   photo on it or leaves it out. **QR татах / Download QR** saves only the code.
+   its own QR code. The page shows a preview of the paper certificate. Choose **Монгол** or
+   **English**, and with or without the painting's first photo; **PDF татах / Download PDF**
+   saves exactly that as one A4 page, to print at 100% size. **QR татах / Download QR** saves only the code.
 3. The buyer scans the QR code (`https://hueartgallery.mn/c/<code>`) and types the number. The
    page shows the certificate and photos only if both match.
 
