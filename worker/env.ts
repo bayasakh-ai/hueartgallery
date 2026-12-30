@@ -35,6 +35,12 @@ export interface Env {
 
   /** Certificates of authenticity (worker/certificates.ts). */
   CERTIFICATES?: DurableObjectNamespace<import('./certificates').Certificates>;
+  /**
+    Secret: emails, separated by commas, that may use certificates in the
+    admin. Without it nobody can (they hold buyers' names). Kept out of the
+    repo, which is public.
+  */
+  CERTIFICATE_STAFF?: string;
   /** Certificate checks: per visitor IP address. */
   CERTIFICATE_LIMIT?: RateLimit;
 

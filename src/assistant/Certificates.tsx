@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, ImagePlus, Loader2, X } from 'lucide-react';
+import { certificatesApi } from './certificates-api';
 import { qrPath } from './qr';
 import { certificatePhoto, PhotoFormatError, toBase64 } from './photos';
 import {
@@ -12,8 +13,9 @@ import {
 } from './certificates-shared';
 
 /*
-  Certificates of authenticity (?view=certificates): make one for a sold
-  painting, download its QR code for printing, and see, edit, cancel or
+  Certificates of authenticity (/admin/certificates/ and the assistant's
+  ?view=certificates): make one for a sold painting, download it as a PDF to
+  print, or only its QR code, and see, edit, cancel or
   reissue the ones made before. Every label is in both languages.
   Saved by worker/certificates.ts in a private database, not in the repository.
 */
@@ -25,23 +27,6 @@ const EMPTY: CertificateFields = {
 
 /** Mongolia's date today, as YYYY-MM-DD. */
 const today = () => new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
-
-async function api<R>(path: string, body?: unknown): Promise<R> {
-  let res: Response;
-  try {
-    res = await fetch(`/api/assistant/certificates${path}`, {
-      method: body ? 'POST' : 'GET',
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
-      body: body ? JSON.stringify(body) : undefined,
-      credentials: 'same-origin',
-    });
-  } catch {
-    throw new Error('Интернэт холболтоо шалгана уу. / Check your internet connection.');
-  }
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error((data as { error?: string }).error || `Error ${res.status}`);
-  return data as R;
-}
 
 const both = (mn: string, en: string) => (mn && en && mn !== en ? `${mn} / ${en}` : mn || en);
 const btn = 'min-h-[48px] px-5 inline-flex items-center justify-center gap-2 text-[15px] font-medium disabled:opacity-50';
@@ -66,7 +51,7 @@ export default function Certificates() {
 
   const load = useCallback(async () => {
     try {
-      setList((await api<StaffList>('')).certificates);
+      setList((await certificatesApi<StaffList>('')).certificates);
     } catch (e) {
       setError((e as Error).message);
     }
@@ -90,7 +75,7 @@ export default function Certificates() {
     setBusy(true);
     setError('');
     try {
-      saved(await api<StaffCertificate>(`/${c.id}/${action}`, {}));
+      saved(await certificatesApi<StaffCertificate>(`/${c.id}/${action}`, {}));
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -117,7 +102,7 @@ export default function Certificates() {
   return (
     <div className="font-normal">
       {alert}
-      {open && <Detail c={open} busy={busy} onEdit={() => setForm(open)} onAct={(a) => act(open, a)} onClose={() => setOpen(null)} />}
+      {open && <Detail key={open.id} c={open} busy={busy} onEdit={() => setForm(open)} onAct={(a) => act(open, a)} onError={setError} onClose={() => setOpen(null)} />}
 
       <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
         <h1 className="text-[30px] leading-[1.15] font-medium">Олгосон сертификатууд / Issued certificates</h1>
@@ -191,10 +176,27 @@ function downloadSvg(c: StaffCertificate) {
   download(`${c.number}-QR.svg`, new Blob([svg], { type: 'image/svg+xml' }));
 }
 
-function Detail({ c, busy, onEdit, onAct, onClose }: {
-  c: StaffCertificate; busy: boolean; onEdit: () => void; onAct: (a: 'cancel' | 'reissue') => void; onClose: () => void;
+function Detail({ c, busy, onEdit, onAct, onError, onClose }: {
+  c: StaffCertificate; busy: boolean; onEdit: () => void; onAct: (a: 'cancel' | 'reissue') => void; onError: (m: string) => void; onClose: () => void;
 }) {
   const { path, size } = qrPath(c.code);
+  const [withPhoto, setWithPhoto] = useState(true);
+  const [making, setMaking] = useState(false);
+
+  const downloadPdf = async () => {
+    onError('');
+    setMaking(true);
+    try {
+      const { certificatePdf } = await import('./certificate-pdf');
+      download(`${c.number}.pdf`, await certificatePdf(c, withPhoto));
+    } catch (e) {
+      console.error(e);
+      onError('PDF үүсгэж чадсангүй. Хуудсаа дахин ачаалаад оролдоно уу. / The PDF could not be made. Reload the page and try again.');
+      window.scrollTo(0, 0);
+    } finally {
+      setMaking(false);
+    }
+  };
   return (
     <section className="relative flex flex-wrap items-center gap-8 mb-10 p-5 sm:p-7 bg-white border border-[#d9c6b3]">
       <button onClick={onClose} aria-label="Хаах / Close" className="absolute top-1 right-1 p-3"><X size={20} /></button>
@@ -215,9 +217,17 @@ function Detail({ c, busy, onEdit, onAct, onClose }: {
           <>
             <p className="mb-5 text-ink-soft">Энэ QR код зөвхөн энэ сертификатад зориулагдсан. / This QR code is only for this certificate.</p>
             <div className="flex flex-wrap gap-3">
-              <button onClick={() => downloadPng(c)} className={primary}>QR татах / Download QR</button>
+              <button onClick={downloadPdf} disabled={making} className={primary}>
+                {making && <Loader2 size={18} className="animate-spin" />}
+                Сертификат татах (PDF) / Download certificate (PDF)
+              </button>
+              <button onClick={() => downloadPng(c)} className={secondary}>QR татах / Download QR</button>
             </div>
-            <div className="flex flex-wrap gap-x-6 mt-3 text-[15px]">
+            <label className="flex items-center gap-2.5 min-h-[44px] mt-1 text-[15px]">
+              <input type="checkbox" checked={withPhoto} onChange={(e) => setWithPhoto(e.target.checked)} className="w-5 h-5 accent-ink" />
+              Эхний зургийг PDF дээр оруулах / Show the first photo on the PDF
+            </label>
+            <div className="flex flex-wrap gap-x-6 mt-1 text-[15px]">
               <a href={`/c/${c.code}`} target="_blank" rel="noreferrer" className="min-h-[44px] inline-flex items-center underline underline-offset-4">Хуудсыг нээх / Open page</a>
               <button onClick={() => downloadSvg(c)} className="min-h-[44px] underline underline-offset-4">QR (SVG)</button>
               <button disabled={busy} onClick={onEdit} className="min-h-[44px] underline underline-offset-4">Засах / Edit</button>
@@ -362,7 +372,7 @@ function CertificateForm({ existing, onSaved, onError, onCancel }: {
         fields,
         photos: await Promise.all(photos.map(async (p): Promise<PhotoInput> => (p.blob ? { media_type: p.blob.type, data: await toBase64(p.blob) } : { url: p.src }))),
       };
-      onSaved(await api<StaffCertificate>(existing ? `/${existing.id}` : '', body));
+      onSaved(await certificatesApi<StaffCertificate>(existing ? `/${existing.id}` : '', body));
     } catch (err) {
       onError((err as Error).message);
       window.scrollTo(0, 0);

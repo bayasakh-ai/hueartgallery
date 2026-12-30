@@ -20,7 +20,8 @@ import {
     POST /api/v1/certificate               { code, number } -> the certificate, if both match
     GET  /api/v1/certificate/photo/<key>   a photo; the key is only given out with the certificate
 
-  Staff (behind Cloudflare Access, called from worker/index.ts):
+  Staff (called from worker/index.ts; the same under /api/v1/certificates for
+  the admin's login instead of Cloudflare Access):
     GET  /api/assistant/certificates               the list
     POST /api/assistant/certificates               create
     POST /api/assistant/certificates/<id>          save changes
@@ -85,7 +86,7 @@ export async function certificatePublic(request: Request, env: Env, url: URL): P
 
 // ---------------------------------------------------------------- staff
 
-/** `route` is the part after /api/assistant/certificates; `body` is null for GET. */
+/** `route` is the part after .../certificates; `body` is null for GET. */
 export async function certificateStaff(env: Env, email: string, route: string, body: unknown): Promise<unknown> {
   const db = store(env);
   if (body === null) {

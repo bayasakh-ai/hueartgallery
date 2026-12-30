@@ -16,7 +16,8 @@
   whose numbers GET /api/assistant/stats returns (Cloudflare Access), and
   GET /api/v1/stats for the admin panel (its DecapBridge login, see
   worker/admin-auth.ts); and for certificates (worker/certificates.ts):
-  /api/v1/certificate* for buyers, /api/assistant/certificates* for staff.
+  /api/v1/certificate* for buyers; for staff /api/v1/certificates* (admin
+  login) and /api/assistant/certificates* (Cloudflare Access).
 */
 import { AccessError, isLocal, staffEmail } from './access';
 import { askClaude, checkResult, UserFacingError, type ArtistRef, type ExhibitionRef, type PrepareContext } from './claude';
@@ -25,7 +26,7 @@ import { mockClaude, MockGitHub } from './mocks';
 import { diagnose } from './diagnose';
 import { enquiry } from './enquiry';
 import { recordVisit } from './stats';
-import { adminEmail } from './admin-auth';
+import { adminEmail, certificateAdmin } from './admin-auth';
 import { certificatePublic, certificateStaff } from './certificates';
 import { CERT_LIMITS } from '../src/assistant/certificates-shared';
 
@@ -60,6 +61,7 @@ export default {
       if (url.pathname === '/api/v1/enquiry') return await enquiry(request, env);
       if (url.pathname === '/api/v1/visit') return await recordVisit(request, env);
       if (url.pathname === '/api/v1/stats') return await adminStats(request, env);
+      if (/^\/api\/v1\/certificates(\/|$)/.test(url.pathname)) return await adminCertificates(request, env, url);
       if (url.pathname === '/api/v1/certificate' || url.pathname.startsWith('/api/v1/certificate/')) return await certificatePublic(request, env, url);
       if (url.pathname === '/assistant') return Response.redirect(`${url.origin}/assistant/`, 308);
       if (url.pathname.startsWith('/assistant/')) return await page(request, env);
@@ -84,6 +86,28 @@ async function adminStats(request: Request, env: Env): Promise<Response> {
   await adminEmail(request, env);
   if (!env.STATS) throw new UserFacingError('The visit counter is not set up on this deployment.', 503);
   return json(await env.STATS.get(env.STATS.idFromName('stats')).summary());
+}
+
+/** /api/v1/certificates*: certificates for the admin panel (DecapBridge login, and on the staff list). */
+async function adminCertificates(request: Request, env: Env, url: URL): Promise<Response> {
+  const email = await certificateAdmin(request, env);
+  const route = url.pathname.slice('/api/v1/certificates'.length);
+  if (request.method === 'GET') return json(await certificateStaff(env, email, route, null));
+  if (request.method !== 'POST') return json({ error: 'Not found' }, 404);
+  return json(await certificateStaff(env, email, route, (await jsonBody(request, url, CERT_LIMITS.requestBytes)) ?? {}));
+}
+
+/** The JSON a page of this site posted. */
+async function jsonBody(request: Request, url: URL, maxBytes: number) {
+  // Only this site may post here (blocks forms on other sites riding on the Access cookie).
+  const origin = request.headers.get('Origin');
+  if (origin && origin !== url.origin) throw new UserFacingError('Wrong origin.', 403);
+  if (!(request.headers.get('Content-Type') ?? '').startsWith('application/json')) throw new UserFacingError('Expected JSON.', 415);
+  const declared = Number(request.headers.get('Content-Length') ?? '0');
+  if (declared > maxBytes) throw new UserFacingError('Too much data: use fewer or smaller photos.', 413);
+  const raw = await request.text();
+  if (raw.length > maxBytes) throw new UserFacingError('Too much data: use fewer or smaller photos.', 413);
+  return JSON.parse(raw);
 }
 
 async function page(request: Request, env: Env): Promise<Response> {
@@ -121,16 +145,7 @@ async function api(request: Request, env: Env, url: URL): Promise<Response> {
   }
 
   if (request.method !== 'POST') return json({ error: 'Not found' }, 404);
-  // Only this page may post here (blocks forms on other sites riding on the Access cookie).
-  const origin = request.headers.get('Origin');
-  if (origin && origin !== url.origin) throw new UserFacingError('Wrong origin.', 403);
-  if (!(request.headers.get('Content-Type') ?? '').startsWith('application/json')) throw new UserFacingError('Expected JSON.', 415);
-  const declared = Number(request.headers.get('Content-Length') ?? '0');
-  const maxBytes = certificates ? CERT_LIMITS.requestBytes : LIMITS.requestBytes;
-  if (declared > maxBytes) throw new UserFacingError('Too much data: use fewer or smaller photos.', 413);
-  const raw = await request.text();
-  if (raw.length > maxBytes) throw new UserFacingError('Too much data: use fewer or smaller photos.', 413);
-  const body = JSON.parse(raw);
+  const body = await jsonBody(request, url, certificates ? CERT_LIMITS.requestBytes : LIMITS.requestBytes);
 
   if (certificates) return json(await certificateStaff(env, email, certificates[1] ?? '', body ?? {}));
   if (route === 'prepare') {
