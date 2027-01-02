@@ -28,7 +28,6 @@
     aboutThisWork: { en: 'About this work', mn: 'Бүтээлийн тухай' },
     inquire: { en: 'Inquire about this work', mn: 'Энэ бүтээлийн талаар лавлах' },
     openGallery: { en: 'Click to enlarge', mn: 'Томруулж үзэх' },
-    wallOpen: { en: 'View on your wall', mn: 'Ханандаа өлгөж үзэх' },
     biography: { en: 'Biography', mn: 'Намтар' },
     education: { en: 'Education', mn: 'Боловсрол' },
     artisticStyle: { en: 'Artistic Style', mn: 'Уран бүтээлийн хэв маяг' },
@@ -286,10 +285,7 @@
                 (i === self.state.photo ? 'ring-2 ring-ink' : 'opacity-60 hover:opacity-100'),
             }, h('img', { src: src, alt: '', className: 'w-full h-full object-cover' }));
           })
-        ),
-        // Only works with a width and a height get the button (src/lib/wall.ts, canHang).
-        v.width > 0 && v.height > 0 && h('div', { className: 'mt-4 w-full text-center px-8 py-3.5 text-xs tracking-[0.2em] uppercase font-body border border-ink text-ink' },
-          tr(this.props.lang, 'wallOpen'))
+        )
       );
     },
   });

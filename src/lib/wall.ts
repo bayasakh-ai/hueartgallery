@@ -33,6 +33,30 @@ export interface Lens {
 /** Maps element pixels to picture pixels: columns for u, v and the origin, each [x, y, w]. */
 export type Projection = [Vec, Vec, Vec];
 
+// ---------- who sees it ----------
+
+/** false: only staff who opened the test link see the button. Set to true to show it to everyone. */
+const PUBLIC = false;
+const TEST_KEY = 'hue-wall-test';
+
+/*
+  Staff test link: any page with ?wall=test (e.g. /paintings?wall=test) turns
+  the button on in that browser, and ?wall=off turns it off again.
+*/
+function testing(): boolean {
+  const asked = new URLSearchParams(window.location.search).get('wall');
+  try {
+    if (asked === 'test') localStorage.setItem(TEST_KEY, '1');
+    if (asked === 'off') localStorage.removeItem(TEST_KEY);
+    return localStorage.getItem(TEST_KEY) === '1';
+  } catch {
+    return asked === 'test'; // storage blocked
+  }
+}
+
+/** Is "View on your wall" switched on for this visitor? Read once, when the site opens. */
+export const WALL_ON = testing() || PUBLIC;
+
 // ---------- vectors and rotations ----------
 
 const add = (a: Vec, b: Vec, k = 1): Vec => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];

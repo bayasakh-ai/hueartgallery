@@ -24,7 +24,9 @@ Mobile app data: read-only JSON at `/api/v1/` (built by `scripts/app-api.ts`), d
 
 "View on your wall" on a painting's page (`src/components/WallView.tsx`, geometry in
 `src/lib/wall.ts`): the phone's camera, or the room pictures in `public/rooms/` on a computer.
-It shows for works that have a width and a height. The rooms are 3D renders made for this site
+It shows for works that have a width and a height. For now only staff see it, after opening
+`/paintings?wall=test` (`?wall=off` hides it again); set `PUBLIC` in `src/lib/wall.ts` to show it to all.
+The rooms are 3D renders made for this site
 with Blender (`scripts/rooms.py`), so their scale is known: if you replace one, update `ROOMS`.
 
 Colors and fonts: top of `src/index.css` (the DESIGN TOKENS block).
