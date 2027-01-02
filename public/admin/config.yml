@@ -491,6 +491,41 @@ collections:
               - {key: "priceOver35m", en: "3,500,000 ₮ and above", mn: "3,500,000 ₮ ба түүнээс дээш"}
               - {key: "clearFilters", en: "Clear filters", mn: "Шүүлтүүр арилгах"}
               - {key: "noMatch", en: "No paintings match your filters.", mn: "Шүүлтүүрт тохирох уран зураг олдсонгүй."}
+          - label: "View on your wall / Ханандаа өлгөж үзэх"
+            name: "wall"
+            widget: "label_table"
+            required: false
+            labels:
+              - {key: "wallOpen", en: "View on your wall", mn: "Ханандаа өлгөж үзэх"}
+              - {key: "wallSet", en: "Set on wall", mn: "Ханан дээр тогтоох"}
+              - {key: "wallMove", en: "Move", mn: "Зөөх"}
+              - {key: "wallReset", en: "Reset", mn: "Дахин байрлуулах"}
+              - {key: "wallCapture", en: "Capture", mn: "Зураг авах"}
+              - {key: "wallCamera", en: "Camera", mn: "Камер"}
+              - {key: "wallRooms", en: "Rooms", mn: "Өрөөнүүд"}
+              - {key: "wallLiving", en: "Living room", mn: "Зочны өрөө"}
+              - {key: "wallBedroom", en: "Bedroom", mn: "Унтлагын өрөө"}
+              - {key: "wallHallway", en: "Hallway", mn: "Коридор"}
+              - {key: "wallHall", en: "Gallery hall", mn: "Галерейн танхим"}
+              - {key: "wallOwnPhoto", en: "Your photo", mn: "Өөрийн зураг"}
+              - {key: "wallLarger", en: "Larger", mn: "Томруулах"}
+              - {key: "wallSmaller", en: "Smaller", mn: "Жижигрүүлэх"}
+              - {key: "wallLifeSize", en: "Life size", mn: "Бодит хэмжээ"}
+              - {key: "wallShownAt", en: "Shown at {n}%", mn: "Бодит хэмжээний {n}%", hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+              - {key: "wallStarting", en: "Please allow the camera. The picture stays on your phone.", mn: "Камерыг зөвшөөрнө үү. Дүрс зөвхөн таны утсанд харагдана."}
+              - {key: "wallHint", en: "Move with one finger, resize with two. Life size about {n} m from the wall.", mn: "Нэг хуруугаар зөөж, хоёр хуруугаар хэмжээг өөрчилнө. Хананаас {n} м орчим зайд бодит хэмжээгээрээ харагдана.", hint: "Keep as is: {n} = a number. / Хэвээр үлдээнэ: {n} = тоо."}
+              - {key: "wallIsSet", en: "Set on the wall. Turn your phone slowly to look around.", mn: "Ханан дээр тогтлоо. Утсаа аажуу эргүүлж хараарай."}
+              - {key: "wallIsFrozen", en: "Picture held still. Tap Move to go on.", mn: "Дүрсийг түр зогсоолоо. Үргэлжлүүлэх бол «Зөөх» дээр дарна уу."}
+              - {key: "wallHintRoom", en: "Drag the painting to move it. Scroll or pinch to resize.", mn: "Зургийг чирж зөөнө. Гүйлгэх эсвэл хоёр хуруугаар хэмжээг өөрчилнө."}
+              - {key: "wallHintPhoto", en: "Resize the painting to fit your wall.", mn: "Зургийн хэмжээг ханандаа тааруулна уу."}
+              - {key: "wallCameraBlocked", en: "The camera is blocked. Allow it for this site in your browser settings, or try a room below.", mn: "Камер хаалттай байна. Хөтчийн тохиргооноос энэ сайтад зөвшөөрөх эсвэл доорх өрөөнөөс сонгоно уу."}
+              - {key: "wallCameraNone", en: "The camera can't be used here. Open this page in Safari or Chrome, or try a room below.", mn: "Энд камер ашиглах боломжгүй байна. Энэ хуудсыг Safari эсвэл Chrome-оор нээх, эсвэл доорх өрөөнөөс сонгоно уу."}
+              - {key: "wallPhotoBad", en: "This photo can't be opened. Please try a JPG or PNG.", mn: "Энэ зургийг нээж чадсангүй. JPG эсвэл PNG зураг сонгоно уу."}
+              - {key: "wallCaptureFailed", en: "The picture could not be made. Please try again.", mn: "Зураг авч чадсангүй. Дахин оролдоно уу."}
+              - {key: "wallYourPicture", en: "Your picture", mn: "Таны зураг"}
+              - {key: "wallSave", en: "Save", mn: "Хадгалах"}
+              - {key: "wallShare", en: "Share", mn: "Хуваалцах"}
+              - {key: "wallBack", en: "Back", mn: "Буцах"}
           - label: "About & contact form / Бидний тухай, холбоо барих"
             name: "contact"
             widget: "label_table"
