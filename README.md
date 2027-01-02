@@ -22,6 +22,11 @@ item in English and Mongolian, and it arrives as a pull request. Page: `assistan
 Mobile app data: read-only JSON at `/api/v1/` (built by `scripts/app-api.ts`), described in
 [API.md](API.md). Short QR links `/p/<painting>` open the painting's page.
 
+"View on your wall" on a painting's page (`src/components/WallView.tsx`, geometry in
+`src/lib/wall.ts`): the phone's camera, or the room pictures in `public/rooms/` on a computer.
+It shows for works that have a width and a height. The rooms are 3D renders made for this site
+with Blender (`scripts/rooms.py`), so their scale is known: if you replace one, update `ROOMS`.
+
 Colors and fonts: top of `src/index.css` (the DESIGN TOKENS block).
 Contact form: Netlify Forms (declared in `index.html`, sent from `src/pages/AboutPage.tsx`).
 

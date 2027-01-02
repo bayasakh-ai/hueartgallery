@@ -7,9 +7,11 @@ import { PaintingCard } from '@/components/Cards';
 import LoadingScreen from '@/components/LoadingScreen';
 import ErrorState from '@/components/ErrorState';
 import { useScrollToTop } from '@/hooks/useScrollToTop';
-import { useState } from 'react';
-import { Mail, ZoomIn } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Mail, Sofa, ZoomIn } from 'lucide-react';
 import Lightbox from '@/components/Lightbox';
+import WallView from '@/components/WallView';
+import { askForMotion, canHang, isHandheld } from '@/lib/wall';
 
 interface PaintingDetailPageProps {
   slug: string;
@@ -33,6 +35,32 @@ export default function PaintingDetailPage({ slug, onBack, onNavigate, onInquire
     setPhoto(0);
     setViewer(null);
   }
+
+  // "View on your wall" fills the screen, so the phone's Back button should
+  // close it, not leave the page: it gets its own step in the history.
+  const [onWall, setOnWall] = useState(false);
+  const wallOpen = useRef(false);
+  const openWall = () => {
+    if (isHandheld()) askForMotion(); // iPhones only ask right after a tap
+    window.history.pushState(null, '', window.location.href);
+    wallOpen.current = true;
+    setOnWall(true);
+  };
+  const closeWall = useCallback(() => {
+    if (!wallOpen.current) return;
+    wallOpen.current = false;
+    setOnWall(false);
+    window.history.back();
+  }, []);
+  useEffect(() => {
+    const onPop = () => {
+      wallOpen.current = false;
+      setOnWall(false);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
   useDocumentTitle(painting ? `${painting.title} - ${gallery?.site.name}` : undefined);
 
   if (loading) return <LoadingScreen />;
@@ -92,6 +120,15 @@ export default function PaintingDetailPage({ slug, onBack, onNavigate, onInquire
                   </button>
                 ))}
               </div>
+            )}
+            {canHang(painting) && (
+              <button
+                onClick={openWall}
+                className="mt-4 w-full inline-flex items-center justify-center gap-2 px-8 py-3.5 text-xs tracking-[0.2em] uppercase font-body border border-ink text-ink hover:bg-ink hover:text-cream transition-all duration-300"
+              >
+                <Sofa size={16} />
+                {t('wallOpen')}
+              </button>
             )}
           </div>
 
@@ -176,6 +213,7 @@ export default function PaintingDetailPage({ slug, onBack, onNavigate, onInquire
       {viewer !== null && (
         <Lightbox images={painting.images} alt={painting.title} start={viewer} onClose={() => setViewer(null)} />
       )}
+      {onWall && canHang(painting) && <WallView painting={painting} onClose={closeWall} />}
     </div>
   );
 }
