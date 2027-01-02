@@ -11,7 +11,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Mail, Sofa, ZoomIn } from 'lucide-react';
 import Lightbox from '@/components/Lightbox';
 import WallView from '@/components/WallView';
-import { askForMotion, canHang, isHandheld } from '@/lib/wall';
+import { askForMotion, canHang, isHandheld, WALL_ON } from '@/lib/wall';
 
 interface PaintingDetailPageProps {
   slug: string;
@@ -121,7 +121,7 @@ export default function PaintingDetailPage({ slug, onBack, onNavigate, onInquire
                 ))}
               </div>
             )}
-            {canHang(painting) && (
+            {WALL_ON && canHang(painting) && (
               <button
                 onClick={openWall}
                 className="mt-4 w-full inline-flex items-center justify-center gap-2 px-8 py-3.5 text-xs tracking-[0.2em] uppercase font-body border border-ink text-ink hover:bg-ink hover:text-cream transition-all duration-300"
